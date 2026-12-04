@@ -1,8 +1,9 @@
 # JetEngine content schema (proposed)
 
-> **Proposal, unverified.** Field types and REST output must be confirmed on a
-> real JetEngine installation (see `jetengine-integration.md`). Update the
-> "Expected API response" and "Normalization" columns with observed data.
+> **Status:** Services, Projects, project taxonomies and Site settings are
+> **configured** in the development installation (2026-12-04) as documented
+> below. Pages/sections and navigation are still **proposals**. REST value
+> formats for repeaters and switchers still need checking with real content.
 
 Conventions: field names in `snake_case`, prefixed per content type where
 helpful. All fields listed are exposed to REST unless marked private.
@@ -39,28 +40,29 @@ Core fields (`title`, `slug`, `content`, `excerpt`, `date`, `modified`,
 `featured_media`) plus the SEO fields above. `content.rendered` is sanitized →
 `Post.html`.
 
-## Site settings (JetEngine Options Page "Site settings", slug `site-settings`)
+## Site settings — configured (Options Page `site-settings`)
 
-| Label | Name | Type | Req. | Notes |
+Admin: `wp-admin/admin.php?page=site-settings`. Storage: default (array in one
+option). Access: `manage_options`. Fields have "Show in Rest API" on, which only
+exposes them via authenticated `/wp/v2/settings` — see
+`jetengine-integration.md` for the public endpoint decision.
+
+| Label | Name | JetEngine type | Req. | Normalization → `SiteSettings` |
 |---|---|---|---|---|
-| Company name | `company_name` | Text | yes | |
-| Logo | `logo` | Media | no | |
-| Email | `contact_email` | Text (email) | no | |
-| Phone | `contact_phone` | Text | no | |
-| Addresses | `addresses` | Repeater (label, street, postal_code, city, country) | no | |
-| Opening hours | `opening_hours` | Repeater (days, hours) | no | |
-| Social links | `social_links` | Repeater (platform select, url) | no | |
-| Title template | `seo_title_template` | Text | yes | Must contain `%s` |
-| Default description | `seo_default_description` | Textarea | no | |
-| Default social image | `seo_default_image` | Media | no | |
-| Global CTA | `global_cta_label`, `global_cta_url` | Text | no | |
-| Legal links | `legal_links` | Repeater (label, url) | no | |
-| Organization number | `organization_number` | Text | no | |
-| Tagline | `tagline` | Text | no | |
-| Structured data type | `structured_data_type` | Select (`Organization`, `Person`) | no | Default `Organization` |
+| Företagsnamn | `company_name` | Text | yes | `companyName` |
+| Yrkestitel / tagline | `tagline` | Text | no | `tagline` |
+| E-post | `contact_email` | Text | no | `contact.email` |
+| Telefon | `contact_phone` | Text | no | `contact.phone` |
+| SEO-titelmall | `seo_title_template` | Text | (validated) | `defaultSeo.titleTemplate`, must contain `%s` |
+| Standardbeskrivning (SEO) | `seo_default_description` | Textarea | no | `defaultSeo.description` |
+| Standardbild för delning | `seo_default_image` | Media, value format "Array with media ID and URL" | no | `defaultSeo.image` (alt from media library) |
+| Global knapp – text | `global_cta_label` | Text | no | `globalCta.label` |
+| Global knapp – länk | `global_cta_url` | Text | no | `globalCta.href` (validated link) |
+| Typ av aktör | `structured_data_type` | Select: `Organization` (default), `Person` | no | `structuredDataType` |
+| Sociala medier | `social_links` | Repeater (`platform` text, `url`) | no | `socialLinks[]`; `platform` lowercased, unknown → `other` |
 
-REST exposure of Options Pages must be verified; a read-only custom endpoint
-returning only these approved fields may be needed.
+Not yet modelled in WordPress: addresses, opening hours, logo, legal links,
+organization number. Add when needed (the Astro model already supports them).
 
 ## Navigation
 
@@ -69,34 +71,40 @@ publicly without authentication in all versions — verify), or a repeater on th
 settings Options Page (`primary_nav`, `footer_nav`: label, url, children).
 Decide after testing.
 
-## Services (JetEngine CPT `services`, REST base `services`)
+## Services — configured (CPT `services`, REST `GET /wp/v2/services`)
 
-| Label | Name | Type | Req. | Notes / normalization |
-|---|---|---|---|---|
-| Title | (core) `title` | core | yes | → `Service.title` |
-| Slug | (core) `slug` | core | yes | |
-| Summary | `service_summary` | Textarea | yes | Plain text |
-| Highlights | `service_highlights` | Repeater (`text`) | no | → `string[]` |
-| Technologies | `service_technologies` | Repeater (`text`) or taxonomy | no | → `string[]` |
-| Order | (core) `menu_order` | core | no | Display order |
+Supports: title, featured image, page attributes (`menu_order`). No archive.
+All fields "Show in Rest API" → `meta.<name>`.
 
-## Projects (JetEngine CPT `projects`, REST base `projects`)
+| Label | Name | JetEngine type | Req. | REST schema | Normalization → `Service` |
+|---|---|---|---|---|---|
+| (core) Title | `title` | core | yes | `title.rendered` | `title` (decode entities) |
+| (core) Slug | `slug` | core | yes | `slug` | `slug` |
+| Sammanfattning | `service_summary` | Textarea | yes | string | `summary` |
+| Typiska uppdrag | `service_highlights` | Repeater (`text`) | no | object | rows → `highlights: string[]` |
+| Teknik och plattformar | `service_technologies` | Repeater (`text`) | no | object | rows → `technologies: string[]` |
+| (core) Order | `menu_order` | core | no | integer | sort order |
 
-| Label | Name | Type | Req. | Notes / normalization |
-|---|---|---|---|---|
-| Title | (core) `title` | core | yes | |
-| Slug | (core) `slug` | core | yes | Single segment, `/projekt/<slug>/` |
-| Summary | `project_summary` | Textarea | yes | |
-| Category | taxonomy `project_category` | Taxonomy (single) | yes | → `{ slug, label }` |
-| Tags | taxonomy `project_tag` or repeater | Taxonomy / Repeater | no | → `string[]` |
-| Industry | `project_industry` | Text | no | |
-| Challenge | `project_challenge` | Textarea | no | |
-| Highlights | `project_highlights` | Repeater (`text`) | no | → `string[]` |
-| Outcome | `project_outcome` | Text | no | Only stated, real results |
-| Links | `project_links` | Repeater (`label`, `url`) | no | → `Link[]`, `external: true` for absolute URLs |
-| Image | (core) `featured_media` | core | no | → `MediaAsset` (needs `_embed` or a media lookup — verify) |
-| Featured | `project_featured` | Switcher | no (off) | → boolean |
-| Order | (core) `menu_order` | core | no | → `order` |
+## Projects — configured (CPT `projects`, REST `GET /wp/v2/projects`)
+
+Supports: title, featured image, page attributes. No archive. All fields
+"Show in Rest API".
+
+| Label | Name | JetEngine type | Req. | REST schema | Normalization → `Project` |
+|---|---|---|---|---|---|
+| (core) Title | `title` | core | yes | `title.rendered` | `title` |
+| (core) Slug | `slug` | core | yes | `slug` | `slug` (single segment) |
+| Sammanfattning | `project_summary` | Textarea | yes | string | `summary` |
+| Bransch | `project_industry` | Text | no | string | `industry` (empty → undefined) |
+| Utmaningen | `project_challenge` | Textarea | no | string | `challenge` |
+| Resultat | `project_outcome` | Text | no | string | `outcome` |
+| Utvalt projekt | `project_featured` | Switcher | no | **string** | `featured: boolean` (explicit conversion) |
+| Det här byggdes | `project_highlights` | Repeater (`text`) | no | object | `highlights: string[]` |
+| Länkar | `project_links` | Repeater (`label`, `url`) | no | object | `links: Link[]`, `external: true` for http(s) |
+| (core) Featured image | `featured_media` | core | no | integer (media id) | `image: MediaAsset` (needs `_embed` or media lookup) |
+| (core) Order | `menu_order` | core | no | integer | `order` |
+| Category | taxonomy `project_category` | hierarchical | yes (editorial) | term ids | first term → `{ slug, label }` |
+| Tags | taxonomy `project_tag` | flat | no | term ids | term names → `tags: string[]` |
 
 ## Later content types (only when required)
 

@@ -1,8 +1,8 @@
 # WordPress + JetEngine integration (Phase 4 plan)
 
-> Status: **installation available, content model not configured.** Sections
-> below "Verified installation" were checked against the real site; everything
-> else is still a plan to verify.
+> Status: **content model configured in wp-admin (2026-12-04), no content
+> yet, provider not implemented.** "Verified" sections were checked against the
+> real site; everything else is still a plan to verify.
 
 ## Verified installation (public, unauthenticated reads, 2026-12-04)
 
@@ -14,30 +14,60 @@ Development CMS on a Cloudways temporary app URL (the URL lives in `.env` as
 | WordPress | 7.1.5 |
 | Theme | Twenty Twenty-Five (frontend not used by Astro) |
 | JetEngine | Active; REST namespaces `jet-engine/v1`, `jet-engine/v2`, plus `croco/v1` |
-| Permalinks | Pretty (`/sample-page/`), so `/wp-json/` routes work |
-| Content | Fresh install: page `sample-page` (id 2), post `hello-world` (id 1), no media |
-| Post types | Core only — no JetEngine CPTs yet |
-| Taxonomies | Core only (`category`, `post_tag`) |
-| Page `meta` in REST | `{ "footnotes": "" }` — no custom meta exposed yet |
+| Permalinks | Pretty, so `/wp-json/` routes work |
+| Site settings | Title "Johan Blomdahl", timezone `Europe/Stockholm` |
+| Indexing | "Discourage search engines" on: pages send `noindex, nofollow` (meta + `X-Robots-Tag`). `/wp-json/` unaffected |
+| Page cache | Cloudways cache in front of the frontend (`X-Cache: HIT/MISS`); changes can take a while to show on cached URLs |
 | Collection headers | `X-WP-Total`, `X-WP-TotalPages`; CORS also exposes `Jet-Query-Total`, `Jet-Query-Pages` |
 | Auth | Application Passwords enabled |
-| JetEngine admin API | `jet-engine/v2/get-post-types` etc. return **401** without auth (correct) |
+| JetEngine admin API | `jet-engine/v2/*` returns **401** without auth (correct) |
 | JetEngine MCP | `jet-engine/v1/mcp` exists, returns **401** without auth |
-| Site settings | Title is the hostname; timezone is UTC (offset 0, no `timezone_string`) |
-| Indexing | Frontend is indexable (no `noindex`), `robots.txt` allows all, core sitemap at `/wp-sitemap.xml` |
+| Content | Still only the sample page and "Hello world" post |
 
 `jet-engine/v2` contains routes for managing post types, taxonomies, meta
-boxes, relations, options pages and queries (`add-post-type`,
-`add-meta-box`, `add-options-page`, …). Their request formats are not
-verified; until they are, configure JetEngine in wp-admin.
+boxes, relations, options pages and queries. Their request formats are not
+verified; configuration so far was done in wp-admin.
 
-### To fix in WordPress before integrating
+## Configured content model (verified via public REST schema)
 
-- Settings → General: set a site title and timezone `Europe/Stockholm`.
-- Stop indexing of the CMS frontend (Settings → Reading → discourage search
-  engines, or a `noindex` header) — without blocking `/wp-json/` or
-  `/wp-content/uploads/`.
+Created in wp-admin. Details of each field are in `jetengine-content-schema.md`.
+
+| Object | Slug / REST route | Notes |
+|---|---|---|
+| Post type "Projekt" (JetEngine id 1) | `projects` → `GET /wp/v2/projects` | Supports title, thumbnail, page-attributes (`menu_order`). No archive. Taxonomies `project_category`, `project_tag` |
+| Post type "Tjänster" (JetEngine id 2) | `services` → `GET /wp/v2/services` | Same supports, no archive |
+| Taxonomy "Projektkategorier" | `project_category` → `GET /wp/v2/project_category` | Hierarchical |
+| Taxonomy "Projekttaggar" | `project_tag` → `GET /wp/v2/project_tag` | Flat |
+| Options page "Webbplatsinställningar" (JetEngine id 3) | admin `?page=site-settings` | Storage: default (one option, array). Access: `manage_options` |
+
+Meta fields appear under `meta` in the post REST response. Schema types as
+reported by `OPTIONS /wp/v2/<type>`:
+
+- Text/textarea fields → `string`.
+- **Switcher (`project_featured`) → `string`**, not boolean. Expected values
+  (e.g. `"true"`/`"false"`) must be checked with real content; the mapper
+  must convert explicitly.
+- **Repeaters → `object` with `additionalProperties`**, default `[]`. Rows are
+  probably keyed objects (`{ "item-0": { "text": "…" } }`), not arrays.
+  Verify with real content; the mapper must sort/convert to arrays.
+
+### Site settings are not publicly readable
+
+The options page fields have "Show in Rest API" enabled, but this exposes them
+only through core `GET /wp/v2/settings`, which requires `manage_options`
+(returns **401** without auth). For the public build there are two options:
+
+1. Small read-only plugin endpoint (preferred), e.g.
+   `GET /wp-json/headless/v1/site-settings`, returning only the approved
+   public fields, with `permission_callback => '__return_true'`.
+2. Authenticated build-time request with an Application Password stored as a
+   CI secret (exposes admin-level credentials to CI; less preferred).
+
+### Still to do in WordPress
+
 - Delete the sample page and post when real content exists.
+- Enter content (services, projects, categories, site settings), then save
+  real REST responses as fixtures.
 
 ## Boundary
 
