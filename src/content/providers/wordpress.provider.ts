@@ -1,30 +1,100 @@
+import type { z } from 'zod';
 import type { Navigation, Page, Post, Project, Service, SiteSettings } from '@/types/content';
 import type { WordPressClient } from '@/lib/wordpress/client';
-import { ContentSourceError } from '../errors';
+import { wpEndpoints } from '@/lib/wordpress/endpoints';
+import { mapWordPressProject } from '@/lib/wordpress/mappers/project';
+import { mapWordPressService } from '@/lib/wordpress/mappers/service';
+import { wpProjectSchema, wpServiceSchema } from '@/lib/wordpress/schemas';
+import { ContentSourceError, ContentValidationError } from '../errors';
+import { assertUniqueSlugs, validateProject, validateService, type ValidationWarning } from '../validation';
 import type { ContentProvider } from './types';
 
+const defaultWarn: ValidationWarning = (message) => console.warn(`[wordpress] ${message}`);
+
 /**
- * WordPress + JetEngine content provider — NOT IMPLEMENTED (Phase 4).
+ * WordPress + JetEngine content provider.
  *
- * The response shapes of JetEngine fields, repeaters, relations and options
- * pages depend on the actual installation. Each method will be implemented
- * after inspecting real API responses, following docs/jetengine-integration.md:
+ *   client.getAll  →  raw schema (lib/wordpress/schemas)  →  mapper  →  validation.ts  →  model
  *
- *   client.get / client.getAll  →  mappers (lib/wordpress/mappers)  →  validation.ts  →  model
+ * Implemented: services and projects (formats verified, see
+ * docs/jetengine-integration.md). Not implemented yet: pages, posts,
+ * navigation and site settings — those methods throw, so a full
+ * CONTENT_SOURCE=wordpress build fails loudly instead of mixing in mock data.
  *
- * Until then every method throws, so CONTENT_SOURCE=wordpress fails the build
- * loudly instead of silently publishing mock data.
+ * Entries that fail validation (for example a project without category) are
+ * skipped with a build warning, like invalid page sections.
  */
 export class WordPressContentProvider implements ContentProvider {
-  constructor(private readonly client: WordPressClient) {}
+  private projectsRequest?: Promise<Project[]>;
+  private servicesRequest?: Promise<Service[]>;
+
+  constructor(
+    private readonly client: WordPressClient,
+    private readonly warn: ValidationWarning = defaultWarn,
+  ) {}
 
   private notImplemented(method: string): never {
-    // `client` is held for the real implementation.
-    void this.client;
     throw new ContentSourceError(
       `WordPressContentProvider.${method}() is not implemented yet. ` +
-        'Set CONTENT_SOURCE=mock, or implement the provider (see docs/jetengine-integration.md).',
+        'Set CONTENT_SOURCE=mock, or implement it (see docs/jetengine-integration.md).',
     );
+  }
+
+  /** Validates, maps and checks each raw entry; skips invalid ones with a warning. */
+  private normalizeEntries<TRaw extends { slug?: unknown; id?: unknown }, TModel>(
+    label: string,
+    items: unknown[],
+    rawSchema: z.ZodType<TRaw>,
+    map: (raw: TRaw) => unknown,
+    validate: (input: unknown) => TModel,
+  ): TModel[] {
+    const result: TModel[] = [];
+    for (const item of items) {
+      const raw = rawSchema.safeParse(item);
+      const ref = describe(item);
+      if (!raw.success) {
+        this.warn(`skipped ${label} ${ref}: unexpected response shape\n  - ${raw.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('\n  - ')}`);
+        continue;
+      }
+      try {
+        result.push(validate(map(raw.data)));
+      } catch (error) {
+        if (!(error instanceof ContentValidationError)) throw error;
+        this.warn(`skipped ${label} ${ref}: ${error.message}`);
+      }
+    }
+    return result;
+  }
+
+  getProjects(): Promise<Project[]> {
+    this.projectsRequest ??= this.client
+      .getAll(wpEndpoints.projects, {
+        orderby: 'menu_order',
+        order: 'asc',
+        _embed: 'wp:term,wp:featuredmedia',
+      })
+      .then((items) => {
+        const projects = this.normalizeEntries('project', items, wpProjectSchema, mapWordPressProject, validateProject);
+        assertUniqueSlugs(projects, 'project');
+        return projects.sort((a, b) => a.order - b.order);
+      });
+    return this.projectsRequest;
+  }
+
+  async getProject(slug: string): Promise<Project | null> {
+    const projects = await this.getProjects();
+    return projects.find((project) => project.slug === slug) ?? null;
+  }
+
+  getServices(): Promise<Service[]> {
+    this.servicesRequest ??= this.client
+      .getAll(wpEndpoints.services, { orderby: 'menu_order', order: 'asc' })
+      .then((items) => {
+        const services = this.normalizeEntries('service', items, wpServiceSchema, mapWordPressService, validateService);
+        assertUniqueSlugs(services, 'service');
+        return services;
+      });
+    return this.servicesRequest;
   }
 
   async getHomepage(): Promise<Page> {
@@ -54,16 +124,9 @@ export class WordPressContentProvider implements ContentProvider {
   async getSiteSettings(): Promise<SiteSettings> {
     return this.notImplemented('getSiteSettings');
   }
+}
 
-  async getServices(): Promise<Service[]> {
-    return this.notImplemented('getServices');
-  }
-
-  async getProjects(): Promise<Project[]> {
-    return this.notImplemented('getProjects');
-  }
-
-  async getProject(_slug: string): Promise<Project | null> {
-    return this.notImplemented('getProject');
-  }
+function describe(item: unknown): string {
+  const record = (typeof item === 'object' && item !== null ? item : {}) as { id?: unknown; slug?: unknown };
+  return `"${String(record.slug ?? '?')}" (id ${String(record.id ?? '?')})`;
 }

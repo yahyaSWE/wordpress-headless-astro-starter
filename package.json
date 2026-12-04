@@ -12,6 +12,7 @@
     "check": "astro check",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:integration": "vitest run tests/integration",
     "astro": "astro"
   },
   "dependencies": {

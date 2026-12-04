@@ -1,16 +1,20 @@
 /**
  * WordPress REST routes, relative to `${WORDPRESS_URL}/wp-json`.
  *
- * Only WordPress core routes are listed. JetEngine routes (CPT/CCT endpoints,
- * Query Builder, Options Pages) depend on how the installation is configured and
- * must be added only after inspecting real responses. See
- * docs/jetengine-integration.md.
+ * Core routes plus custom post types and taxonomies registered with JetEngine
+ * and verified on the development installation (docs/jetengine-integration.md).
+ * Add routes here only after inspecting real responses.
  */
-export const wpCoreEndpoints = {
+export const wpEndpoints = {
   pages: '/wp/v2/pages',
   posts: '/wp/v2/posts',
   media: '/wp/v2/media',
-  categories: '/wp/v2/categories',
+  // JetEngine CPTs (verified)
+  projects: '/wp/v2/projects',
+  services: '/wp/v2/services',
+  // JetEngine taxonomies (verified)
+  projectCategories: '/wp/v2/project_category',
+  projectTags: '/wp/v2/project_tag',
 } as const;
 
 /** WordPress core caps `per_page` at 100. */

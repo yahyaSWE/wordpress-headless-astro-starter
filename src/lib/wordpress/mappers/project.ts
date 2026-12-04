@@ -1,0 +1,51 @@
+import type { Link, Project } from '@/types/content';
+import type { WpProject } from '../schemas';
+import { isExternalHref } from '@/lib/utils/url';
+import {
+  embeddedImage,
+  embeddedTerms,
+  optionalText,
+  renderedText,
+  repeaterRows,
+  repeaterTexts,
+  switcherToBoolean,
+} from './shared';
+
+/**
+ * Maps a WordPress `projects` post (requested with
+ * `_embed=wp:term,wp:featuredmedia`) to the internal Project model.
+ *
+ * The result is not trusted yet: the provider validates it with
+ * projectSchema. A missing category, for example, fails validation there.
+ */
+export function mapWordPressProject(raw: WpProject): Partial<Project> {
+  const category = embeddedTerms(raw._embedded, 'project_category')[0];
+
+  return {
+    id: `wp-project-${raw.id}`,
+    slug: raw.slug,
+    title: renderedText(raw.title.rendered),
+    summary: optionalText(raw.meta.project_summary) ?? '',
+    category: category ? { slug: category.slug, label: category.name } : undefined,
+    tags: embeddedTerms(raw._embedded, 'project_tag').map((term) => term.name),
+    industry: optionalText(raw.meta.project_industry),
+    challenge: optionalText(raw.meta.project_challenge),
+    highlights: repeaterTexts(raw.meta.project_highlights, 'text'),
+    outcome: optionalText(raw.meta.project_outcome),
+    links: mapLinks(raw.meta.project_links),
+    image: raw.featured_media > 0 ? embeddedImage(raw._embedded) : undefined,
+    featured: switcherToBoolean(raw.meta.project_featured),
+    order: raw.menu_order,
+    seo: {},
+  };
+}
+
+function mapLinks(value: WpProject['meta']['project_links']): Link[] {
+  return repeaterRows(value).flatMap((row) => {
+    const label = typeof row.label === 'string' ? optionalText(row.label) : undefined;
+    // URLs are stored HTML-encoded (`&amp;`, verified); optionalText decodes them.
+    const href = typeof row.url === 'string' ? optionalText(row.url) : undefined;
+    if (!label || !href) return [];
+    return [{ label, href, external: isExternalHref(href) }];
+  });
+}

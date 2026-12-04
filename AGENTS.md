@@ -34,7 +34,8 @@ TypeScript is pinned to 6.x because `@astrojs/check` does not support 7.x yet.
 ```sh
 npm run dev       # http://localhost:4321
 npm run check     # astro check (type checking for .astro and .ts)
-npm test          # vitest run
+npm test          # vitest run (live integration tests skipped)
+npm run test:integration  # with WORDPRESS_URL set: read the real CMS
 npm run build     # static build to dist/
 npm run preview   # serve dist/
 ```
@@ -58,7 +59,7 @@ src/
     section-data.ts Loads entries referenced by collection sections (services, projects)
     mock/          Local structured content (Swedish placeholder text)
   lib/
-    wordpress/     REST client + core endpoints. All WordPress specifics stay here
+    wordpress/     REST client, endpoints, raw response schemas, mappers. All WordPress specifics stay here
     seo/           resolveSeo, canonical handling, JSON-LD builders
     utils/         URL helpers
   components/
@@ -70,7 +71,8 @@ src/
   layouts/         BaseLayout (html/head/header/footer), PageLayout (sections)
   pages/           index, [...slug] (generic pages), projekt/[slug], 404, robots.txt
   styles/          global.css (Tailwind + token mapping), tokens.css
-tests/unit/        Vitest tests
+tests/unit/        Vitest tests (WordPress ones use tests/fixtures/wordpress/)
+tests/integration/ Live CMS tests, skipped unless WORDPRESS_URL is set
 docs/              Architecture and integration docs
 ```
 
@@ -153,7 +155,10 @@ the code needing them is written. No empty placeholder modules.
 ## Testing
 
 - Unit-test business logic, validation, mappers and SEO helpers in `tests/unit/`.
-- Inject `fetch` into the WordPress client in tests; never call real services.
+- Inject `fetch` into the WordPress client in unit tests; use the saved fixtures
+  in `tests/fixtures/wordpress/` (real responses, host replaced by
+  `cms.example.test`). Refresh them when the content model changes.
+- Live tests are read-only and opt-in (`WORDPRESS_URL`); never write to the CMS from tests.
 - Never send real quote requests, emails or CRM records from tests.
 
 ## Astro documentation

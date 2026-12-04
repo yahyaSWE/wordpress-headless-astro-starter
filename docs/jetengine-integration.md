@@ -1,7 +1,8 @@
 # WordPress + JetEngine integration (Phase 4 plan)
 
-> Status: **content model configured and sample content entered
-> (2026-12-04); provider not implemented.** "Verified" sections were checked against the
+> Status: **content model configured, sample content entered, provider
+> implemented for projects and services (2026-12-04).** Pages, posts,
+> navigation and site settings are not implemented yet. "Verified" sections were checked against the
 > real site; everything else is still a plan to verify.
 
 ## Verified installation (public, unauthenticated reads, 2026-12-04)
@@ -88,9 +89,22 @@ All WordPress-specific code lives in:
   (default 10 s), `X-WP-Total`/`X-WP-TotalPages` pagination, `per_page=100`,
   typed `WordPressRequestError` with status and URL.
 - `src/lib/wordpress/endpoints.ts` — WordPress **core** routes only.
-- `src/lib/wordpress/mappers/` — to be created: one mapper per model, input
-  `unknown`, output the normalized model.
-- `src/content/providers/wordpress.provider.ts` — stub that throws for now.
+- `src/lib/wordpress/schemas.ts` — Zod schemas for the raw responses (verified
+  fields only).
+- `src/lib/wordpress/mappers/` — `shared.ts` (entity decoding, repeaters,
+  switchers, embedded terms/media), `project.ts`, `service.ts`.
+- `src/content/providers/wordpress.provider.ts` — `getProjects`, `getProject`,
+  `getServices` implemented (one request per collection per build, cached);
+  all other methods throw `ContentSourceError`.
+
+Pipeline per entry: raw schema → mapper → `validateProject`/`validateService`.
+Entries that fail are skipped with a `[wordpress]` build warning (same policy
+as invalid page sections); HTTP and network errors fail the build.
+
+Tests: `tests/unit/wordpress-mappers.test.ts` and
+`tests/unit/wordpress-provider.test.ts` run against the saved fixtures.
+`npm run test:integration` with `WORDPRESS_URL` set reads the live API and
+fails on any validation warning.
 
 UI components and pages must not change when the provider is implemented.
 

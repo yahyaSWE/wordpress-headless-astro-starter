@@ -30,7 +30,7 @@ from `CONTENT_SOURCE` and `WORDPRESS_URL` (read via `astro:env/server`).
 | Provider | Status | Notes |
 |---|---|---|
 | `MockContentProvider` | Implemented | Serves `src/content/mock/*`, runs it through the same validation as CMS data |
-| `WordPressContentProvider` | Stub | Every method throws `ContentSourceError` until Phase 4 |
+| `WordPressContentProvider` | Partial | Projects and services implemented and tested against real responses; pages, posts, navigation and settings throw `ContentSourceError` |
 
 The factory never falls back between sources. `CONTENT_SOURCE=wordpress`
 without `WORDPRESS_URL` — or with the stub provider — fails the build.
@@ -94,9 +94,8 @@ yet, because nothing needs them:
 | `src/components/interactive/` | First React island |
 | `src/types/{products,pricing,quotes}.ts` | Product catalog / Phase 3 |
 | `src/layouts/BlogLayout.astro`, `src/pages/blogg/` | Blog is required |
-| `src/lib/wordpress/mappers/` | Phase 4, from real API responses |
 | `wordpress/jetengine/`, `wordpress/plugins/headless-integration/` | Phase 4, from a real installation |
-| `tests/integration/`, `tests/e2e/` (Playwright) | Integrations and user journeys exist |
+| `tests/e2e/` (Playwright) | User journeys need browser coverage |
 | `.github/workflows/` | Phase 5 (CI/CD) |
 | `docs/configurator.md`, `docs/pricing-engine.md`, `docs/quote-workflow.md` | Phase 3 design work |
 
