@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import contract from '../fixtures/wordpress/site-settings.contract.json';
+import live from '../fixtures/wordpress/site-settings.json';
 import { ContentValidationError } from '@/content/errors';
 import { WordPressContentProvider } from '@/content/providers/wordpress.provider';
 import { validateSiteSettings } from '@/content/validation';
@@ -8,9 +9,9 @@ import { mapWordPressSiteSettings } from '@/lib/wordpress/mappers/site-settings'
 import { wpSiteSettingsSchema } from '@/lib/wordpress/schemas';
 
 /**
- * site-settings.contract.json is written from the plugin source
- * (wordpress/plugins/headless-integration), not captured from a live site.
- * Replace it with a real response once the plugin is installed.
+ * site-settings.json is a real response from the installed plugin (host
+ * replaced). site-settings.contract.json is hand-written from the plugin source
+ * to cover fields the live options page doesn't fill yet (image, CTA, …).
  */
 const map = (input: unknown) => validateSiteSettings(mapWordPressSiteSettings(wpSiteSettingsSchema.parse(input)));
 
@@ -20,6 +21,14 @@ function providerReturning(body: unknown, status = 200) {
 }
 
 describe('mapWordPressSiteSettings', () => {
+  it('maps the real plugin response (partly filled options page)', () => {
+    const settings = map(live);
+    expect(settings.companyName).toBe('Johan Blomdahl');
+    expect(settings.defaultSeo.titleTemplate).toBe('%s | Johan Blomdahl');
+    expect(settings.socialLinks).toEqual([{ platform: 'linkedin', url: live.social_links[0]!.url }]);
+    expect(settings.globalCta).toBeUndefined();
+  });
+
   it('maps the plugin contract to valid SiteSettings', () => {
     const settings = map(contract);
     expect(settings).toMatchObject({

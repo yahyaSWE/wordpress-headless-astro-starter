@@ -82,9 +82,14 @@ fields only, sanitized in PHP. Contract and install steps:
   An invalid or missing response **fails the build** (settings are needed on
   every page).
 - Not managed in WordPress yet (empty lists): addresses, opening hours, legal links.
-- Status: written and unit-tested against a contract fixture written from the
-  plugin source. **Not yet installed or verified on the real site.** PHP was not
-  linted locally (no PHP/Docker available at the time).
+- Status: **installed, active and verified** on the development site
+  (2026-12-04). Real response saved as `tests/fixtures/wordpress/site-settings.json`;
+  `site-settings.contract.json` (hand-written) covers fields not filled yet.
+  `npm run test:integration` passes against the live site.
+- Install note: package with `npm run package:plugin`. A first upload zipped
+  with Windows `Compress-Archive` failed ("Plugin file does not exist") because
+  of backslash paths; an inactive broken copy
+  (`headless-integration-<random>/`) may remain in the plugin list and can be deleted.
 
 ### Still to do in WordPress
 
