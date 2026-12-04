@@ -30,10 +30,13 @@ when not set. All values are sanitized in PHP; the Astro side validates again.
 
 ## Install
 
-1. Zip the `headless-integration` folder (the folder itself, containing
-   `headless-integration.php`).
+1. Build the zip: `npm run package:plugin` → `wordpress/build/headless-integration.zip`.
+   Don't zip the folder with Windows' "Send to → Compressed folder" or
+   `Compress-Archive`: they can write `\` path separators, which WordPress on
+   Linux extracts as literal file names ("Plugin file does not exist").
 2. wp-admin → Plugins → Add New → Upload Plugin → choose the zip → Install →
-   Activate.
+   Activate. When updating, delete the old copy first (or choose "Replace
+   current with uploaded").
 3. Check: open `https://<cms>/wp-json/headless/v1/site-settings` — it should
    return JSON.
 

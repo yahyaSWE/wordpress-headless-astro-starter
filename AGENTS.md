@@ -36,6 +36,7 @@ npm run dev       # http://localhost:4321
 npm run check     # astro check (type checking for .astro and .ts)
 npm test          # vitest run (live integration tests skipped)
 npm run test:integration  # with WORDPRESS_URL set: read the real CMS
+npm run package:plugin    # zip wordpress/plugins/headless-integration for upload
 npm run build     # static build to dist/
 npm run preview   # serve dist/
 ```
