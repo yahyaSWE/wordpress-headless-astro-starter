@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/*
+ * Map design tokens to Tailwind utilities. `inline` keeps the var() reference
+ * so overriding a token in tokens.css re-themes every utility.
+ */
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-on-primary: var(--brand-on-primary);
+  --color-secondary: var(--brand-secondary);
+  --color-on-secondary: var(--brand-on-secondary);
+  --color-accent: var(--brand-accent);
+
+  --color-background: var(--surface-background);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-foreground: var(--text-default);
+  --color-muted: var(--text-muted);
+  --color-inverse: var(--text-inverse);
+  --color-border: var(--border-default);
+  --color-focus: var(--focus-ring);
+
+  --font-body: var(--typeface-body);
+  --font-heading: var(--typeface-heading);
+
+  --radius-sm: var(--shape-radius-sm);
+  --radius-md: var(--shape-radius-md);
+  --radius-lg: var(--shape-radius-lg);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+
+  --container-site: var(--layout-container-max);
+  --container-narrow: var(--layout-container-narrow);
+  --spacing-section: var(--layout-section-space);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-body text-foreground antialiased;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-foreground;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  img {
+    height: auto;
+  }
+}
+
+/* Typography for trusted or sanitized HTML from the content source. */
+@layer components {
+  .prose-content > * + * {
+    margin-top: 1em;
+  }
+  .prose-content h2 {
+    @apply mt-10 text-2xl font-semibold;
+  }
+  .prose-content h3 {
+    @apply mt-8 text-xl font-semibold;
+  }
+  .prose-content a {
+    @apply text-primary underline underline-offset-2;
+  }
+  .prose-content ul {
+    @apply list-disc pl-6;
+  }
+  .prose-content ol {
+    @apply list-decimal pl-6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

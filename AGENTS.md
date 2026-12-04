@@ -1,0 +1,160 @@
+# AGENTS.md
+
+Shared instructions for AI coding agents and developers. This is the single
+source of truth for project rules; `CLAUDE.md` only points here. Detailed
+background lives in `docs/`.
+
+## What this project is
+
+A reusable, static-first Astro foundation for client websites. WordPress with
+Crocoblock JetEngine will become the headless CMS (and backend for forms and
+quote requests). Until then everything runs on typed local mock data.
+
+Current phase: **Phase 1 – technical foundation** (done). Do not start Phase 2+
+work (branding, product catalog, configurator, pricing, quotes, WordPress
+integration) without actual requirements.
+
+## Stack
+
+- Astro 7 (static output), TypeScript (strict, `noUncheckedIndexedAccess`)
+- Tailwind CSS 4 via `@tailwindcss/vite`; design tokens in `src/styles/tokens.css`
+- React 19 for interactive islands only (none exist yet)
+- Zod 4 for runtime validation of content
+- Vitest for unit tests
+- Not used: ACF, Elementor, JetEngine listings/templates for rendering
+
+TypeScript is pinned to 6.x because `@astrojs/check` does not support 7.x yet.
+
+## Commands
+
+```sh
+npm run dev       # http://localhost:4321
+npm run check     # astro check (type checking for .astro and .ts)
+npm test          # vitest run
+npm run build     # static build to dist/
+npm run preview   # serve dist/
+```
+
+Run `npm run check`, `npm test` and `npm run build` before declaring work done.
+
+For a background dev server: `npx astro dev --background`, then
+`npx astro dev stop|status|logs`.
+
+## Directory map
+
+```text
+src/
+  config/          site.ts (language, locale), features.ts (feature flags)
+  types/           Normalized models: content.ts, sections.ts, seo.ts
+  content/
+    index.ts       `content` — the only import pages use for data
+    providers/     ContentProvider interface, mock + WordPress providers, factory
+    schemas/       Zod schemas, typed against src/types (compiler catches drift)
+    validation.ts  Validates provider output; drops invalid sections with warnings
+    mock/          Local structured content (Swedish placeholder text)
+  lib/
+    wordpress/     REST client + core endpoints. All WordPress specifics stay here
+    seo/           resolveSeo, canonical handling, JSON-LD builders
+    utils/         URL helpers
+  components/
+    ui/            Primitives: Button, Card, Container, SectionWrapper, Breadcrumb
+    layout/        Header, Footer
+    sections/      One component per section type + SectionRenderer
+    seo/           SeoHead, JsonLd
+  layouts/         BaseLayout (html/head/header/footer), PageLayout (sections)
+  pages/           index, [...slug] (generic pages), 404, robots.txt
+  styles/          global.css (Tailwind + token mapping), tokens.css
+tests/unit/        Vitest tests
+docs/              Architecture and integration docs
+```
+
+Add directories from the target structure in `docs/architecture.md` only when
+the code needing them is written. No empty placeholder modules.
+
+## Architecture rules
+
+1. **Data flow:** source → provider → validation → typed model → page → component.
+   Components receive typed props; they never fetch data or know about WordPress.
+2. **Pages read content only through `content` from `@/content`.** The source is
+   chosen by `CONTENT_SOURCE`; switching it must not require UI changes.
+3. **Never silently fall back to mock data.** Provider/config errors fail the build
+   with a clear message (`ContentSourceError`, `ContentValidationError`).
+4. **All WordPress/JetEngine specifics stay in `src/lib/wordpress/` and
+   `src/content/providers/wordpress.provider.ts`.** Raw response shapes never leave
+   the mapper layer.
+5. **Do not invent WordPress/JetEngine endpoints, response shapes or export files.**
+   Build them from a real installation's responses (Phase 4).
+6. **Read-only content and write operations are separate.** Quote/contact
+   submission gets its own service interface (e.g. `QuoteService`) in
+   `src/features/`, never methods on `ContentProvider`.
+7. **Static first.** No SSR, no server endpoints, no Node backend unless a
+   requirement justifies it — document the hosting impact if introduced.
+8. **Minimal JavaScript.** Astro components by default. React islands only for real
+   interactivity, with the lightest fitting directive (`client:visible`/`client:idle`
+   before `client:load`). Prefer native HTML (`<details>`, forms) where it works.
+9. **Feature modules** (`src/features/<name>/`) own their components, engine, types
+   and services, expose an `index.ts`, and do not import from unrelated features.
+   Business logic (pricing, rules) is pure TypeScript, independent of React.
+
+## Content models and sections
+
+- Models live in `src/types/`. Every model has a Zod schema in
+  `src/content/schemas/` annotated as `z.ZodType<Model>`.
+- Sections are a discriminated union on `type` with an optional, predefined
+  `variant`. To add one: type in `types/sections.ts` → schema in
+  `schemas/sections.ts` (`sectionSchemas`) → component in `components/sections/` →
+  case in `SectionRenderer.astro`. The compiler flags missing pieces.
+- No arbitrary CSS, classes or code from the CMS. Presentation options are
+  enums mapped to classes in components.
+- A hero placed first renders the page `<h1>`; otherwise PageLayout renders it.
+  Other sections use `<h2>`/`<h3>`.
+- Page `slug` is the full path without slashes (`tjanster/montering`). Use
+  `pagePath()` to build links (trailing slash — `trailingSlash: 'always'`).
+- HTML fields (`RichTextSection.html`, `Post.html`) must be trusted repository
+  content or sanitized by the provider before they enter the model.
+
+## Coding conventions
+
+- English for code, identifiers, comments and docs. Swedish (`sv`) for
+  user-facing text by default.
+- Import with the `@/` alias (`@/types/content`).
+- No `any`. Parse unknown external data with Zod.
+- Descriptive names, small single-purpose functions, composition over inheritance.
+- Brand values only in `src/styles/tokens.css`; components use token-mapped
+  Tailwind utilities (`bg-primary`, `text-muted`, `max-w-site`, `py-section`).
+- Do not add dependencies without a concrete need; consult official docs first.
+- Do not change unrelated functionality or remove working features silently.
+
+## Security
+
+- Never commit secrets; `.env` is git-ignored, `.env.example` documents variables.
+- Env vars are declared in `astro.config.mjs` (`env.schema`). Server-only values use
+  `context: 'server'`; only deliberately public values use `context: 'client'`.
+- Authenticated WordPress requests run only at build time / server-side.
+- Validate all external data; links are restricted to safe protocols.
+- Client-side prices and validation are indicative only; the backend recalculates
+  and validates authoritatively. Never ship internal costs or margins to the browser.
+- Quote records are private; never expose them through public endpoints.
+- See `docs/security.md`.
+
+## Pricing and quotes (when Phase 3 starts)
+
+- Money in integer minor units (öre); explicit rounding rules.
+- Pricing returns a structured `PricingResult` with breakdown and `pricingVersion`.
+- Rules are declarative, typed and versioned; never evaluate code stored in the CMS.
+- Mock quote services must be clearly simulated: no real emails or records.
+
+## Testing
+
+- Unit-test business logic, validation, mappers and SEO helpers in `tests/unit/`.
+- Inject `fetch` into the WordPress client in tests; never call real services.
+- Never send real quote requests, emails or CRM records from tests.
+
+## Astro documentation
+
+- Routing: https://docs.astro.build/en/guides/routing/
+- Components: https://docs.astro.build/en/basics/astro-components/
+- Framework components / islands: https://docs.astro.build/en/guides/framework-components/
+- Environment variables: https://docs.astro.build/en/guides/environment-variables/
+- Styling / Tailwind: https://docs.astro.build/en/guides/styling/
+- i18n: https://docs.astro.build/en/guides/internationalization/

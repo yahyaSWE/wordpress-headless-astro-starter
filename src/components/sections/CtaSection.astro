@@ -1,0 +1,40 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import type { CtaSection } from '@/types/sections';
+
+interface Props {
+  section: CtaSection;
+}
+
+const { section } = Astro.props;
+const emphasis = section.variant === 'emphasis';
+const headingId = `${section.id}-heading`;
+---
+
+<SectionWrapper id={section.id} tone={emphasis ? 'primary' : 'muted'} labelledBy={headingId}>
+  <Container class="text-center">
+    <h2 id={headingId} class:list={['text-3xl font-bold', emphasis && 'text-on-primary']}>
+      {section.title}
+    </h2>
+    {
+      section.description && (
+        <p class:list={['mx-auto mt-4 max-w-2xl text-lg', emphasis ? 'opacity-90' : 'text-muted']}>
+          {section.description}
+        </p>
+      )
+    }
+    {
+      section.actions.length > 0 && (
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          {section.actions.map((action) => (
+            <Button href={action.href} variant={action.variant} external={action.external} inverse={emphasis}>
+              {action.label}
+            </Button>
+          ))}
+        </div>
+      )
+    }
+  </Container>
+</SectionWrapper>

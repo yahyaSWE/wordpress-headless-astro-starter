@@ -1,0 +1,36 @@
+---
+import type { ButtonVariant } from '@/types/content';
+
+interface Props {
+  href: string;
+  variant?: ButtonVariant;
+  /** Use on dark (primary-tone) backgrounds. */
+  inverse?: boolean;
+  external?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'primary', inverse = false, external = false, class: className } = Astro.props;
+
+const variants = {
+  primary: inverse
+    ? 'bg-on-primary text-primary hover:bg-secondary'
+    : 'bg-primary text-on-primary hover:bg-primary-hover',
+  secondary: inverse
+    ? 'border border-current text-on-primary hover:bg-white/10'
+    : 'border border-primary text-primary hover:bg-secondary',
+} as const;
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 font-semibold no-underline transition-colors duration-150',
+    variants[variant],
+    className,
+  ]}
+  {...external && { target: '_blank', rel: 'noopener noreferrer' }}
+>
+  <slot />
+  {external && <span class="sr-only">(öppnas i ny flik)</span>}
+</a>

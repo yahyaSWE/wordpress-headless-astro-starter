@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { content } from '@/content';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { breadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo/jsonld';
+import { pagePath } from '@/lib/utils/url';
+import type { Page } from '@/types/content';
+
+/** Generic route for every content page except the homepage. */
+export const getStaticPaths = (async () => {
+  const [pages, homepage] = await Promise.all([content.getPages(), content.getHomepage()]);
+  return pages
+    .filter((page) => page.slug !== homepage.slug)
+    .map((page) => ({ params: { slug: page.slug }, props: { page, allPages: pages } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page;
+  allPages: Page[];
+}
+
+const { page, allPages } = Astro.props;
+const site = Astro.site ?? new URL(Astro.url.origin);
+
+// Breadcrumbs follow the slug hierarchy ("tjanster/montering" → Tjänster › Montering).
+const segments = page.slug.split('/');
+const breadcrumbs: BreadcrumbItem[] = [{ label: 'Start', href: '/' }];
+segments.forEach((_, index) => {
+  const slug = segments.slice(0, index + 1).join('/');
+  const match = allPages.find((candidate) => candidate.slug === slug);
+  if (match) breadcrumbs.push({ label: match.title, href: pagePath(slug) });
+});
+---
+
+<PageLayout page={page} breadcrumbs={breadcrumbs} jsonLd={[breadcrumbJsonLd(breadcrumbs, site)]} />

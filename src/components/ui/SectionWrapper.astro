@@ -1,0 +1,29 @@
+---
+/**
+ * Vertical rhythm and background for a page section. Tone is a predefined
+ * presentation option, never free-form CSS from the CMS.
+ */
+interface Props {
+  id: string;
+  tone?: 'default' | 'muted' | 'primary';
+  /** Accessible name for the region (usually the section heading id). */
+  labelledBy?: string;
+  class?: string;
+}
+
+const { id, tone = 'default', labelledBy, class: className } = Astro.props;
+
+const toneClasses = {
+  default: 'bg-background text-foreground',
+  muted: 'bg-surface-muted text-foreground',
+  primary: 'bg-primary text-on-primary',
+} as const;
+---
+
+<section
+  id={id}
+  aria-labelledby={labelledBy}
+  class:list={['py-section scroll-mt-20', toneClasses[tone], className]}
+>
+  <slot />
+</section>

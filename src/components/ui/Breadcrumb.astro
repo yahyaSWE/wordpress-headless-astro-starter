@@ -1,0 +1,31 @@
+---
+import type { BreadcrumbItem } from '@/lib/seo/jsonld';
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Brödsmulor" class="text-sm text-muted">
+  <ol class="flex flex-wrap items-center gap-2">
+    {
+      items.map((item, index) => {
+        const isCurrent = index === items.length - 1;
+        return (
+          <li class="flex items-center gap-2">
+            {index > 0 && <span aria-hidden="true">/</span>}
+            {isCurrent ? (
+              <span aria-current="page">{item.label}</span>
+            ) : (
+              <a href={item.href} class="underline-offset-2 hover:underline">
+                {item.label}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

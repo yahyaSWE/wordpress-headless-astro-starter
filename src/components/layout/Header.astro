@@ -1,0 +1,73 @@
+---
+import Container from '@/components/ui/Container.astro';
+import type { NavigationItem, SiteSettings } from '@/types/content';
+
+interface Props {
+  settings: SiteSettings;
+  items: NavigationItem[];
+}
+
+const { settings, items } = Astro.props;
+const currentPath = Astro.url.pathname;
+const isCurrent = (href: string) => href === currentPath;
+---
+
+<header class="border-b border-border bg-background">
+  <Container class="flex min-h-16 items-center justify-between gap-6">
+    <a href="/" class="text-lg font-bold text-foreground no-underline">
+      {
+        settings.logo ? (
+          <img
+            src={settings.logo.url}
+            alt={settings.companyName}
+            width={settings.logo.width}
+            height={settings.logo.height}
+            class="h-8 w-auto"
+          />
+        ) : (
+          settings.companyName
+        )
+      }
+    </a>
+
+    {
+      items.length > 0 && (
+        <nav aria-label="Huvudmeny">
+          {/* Desktop */}
+          <ul class="hidden items-center gap-6 md:flex">
+            {items.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isCurrent(item.href) ? 'page' : undefined}
+                  class="font-medium text-foreground underline-offset-4 hover:underline aria-[current=page]:text-primary aria-[current=page]:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {/* Mobile: native disclosure, no JavaScript required. Submenus come with the real navigation design. */}
+          <details class="relative md:hidden">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center rounded-md border border-border px-4 font-medium [&::-webkit-details-marker]:hidden">
+              Meny
+            </summary>
+            <ul class="absolute right-0 z-10 mt-2 w-56 rounded-md border border-border bg-background p-2 shadow-md">
+              {items.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isCurrent(item.href) ? 'page' : undefined}
+                    class="block rounded-sm px-3 py-2 hover:bg-surface-muted aria-[current=page]:font-semibold aria-[current=page]:text-primary"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </nav>
+      )
+    }
+  </Container>
+</header>

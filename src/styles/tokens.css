@@ -1,0 +1,45 @@
+/*
+ * Design tokens. This is the only place brand values are defined.
+ * A new client theme overrides these custom properties; components use the
+ * Tailwind utilities mapped to them in global.css (bg-primary, text-muted, ...).
+ *
+ * Values below are a neutral placeholder theme, not a brand decision.
+ */
+:root {
+  /* Colors */
+  --brand-primary: #1f4e79;
+  --brand-primary-hover: #183d5f;
+  --brand-on-primary: #ffffff;
+  --brand-secondary: #e8eef4;
+  --brand-on-secondary: #10273c;
+  --brand-accent: #c2410c;
+
+  --surface-background: #ffffff;
+  --surface-muted: #f4f5f7;
+  --surface-inverse: #14181f;
+  --text-default: #1a1d23;
+  --text-muted: #4f5663;
+  --text-inverse: #f5f6f8;
+  --border-default: #d9dde3;
+  --focus-ring: #c2410c;
+
+  /* Typography */
+  --typeface-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --typeface-heading: var(--typeface-body);
+
+  /* Shape and depth */
+  --shape-radius-sm: 0.25rem;
+  --shape-radius-md: 0.5rem;
+  --shape-radius-lg: 1rem;
+  --elevation-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --elevation-md: 0 4px 16px rgb(0 0 0 / 0.08);
+
+  /* Layout */
+  --layout-container-max: 72rem;
+  --layout-container-narrow: 46rem;
+  --layout-section-space: clamp(3rem, 6vw, 6rem);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+}

@@ -1,0 +1,60 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import type { HeroSection } from '@/types/sections';
+
+interface Props {
+  section: HeroSection;
+  /** The first hero on a page carries the page's <h1>. */
+  isPageHeading: boolean;
+}
+
+const { section, isPageHeading } = Astro.props;
+const variant = section.variant ?? 'centered';
+const Heading = isPageHeading ? 'h1' : 'h2';
+const headingId = `${section.id}-heading`;
+const isSplit = variant === 'split' && section.image;
+---
+
+<SectionWrapper id={section.id} tone="muted" labelledBy={headingId}>
+  <Container
+    width={isSplit ? 'site' : 'narrow'}
+    class={isSplit ? 'grid items-center gap-10 md:grid-cols-2' : 'text-center'}
+  >
+    <div>
+      {
+        section.eyebrow && (
+          <p class="mb-3 text-sm font-semibold tracking-wide text-primary uppercase">{section.eyebrow}</p>
+        )
+      }
+      <Heading id={headingId} class="text-4xl font-bold sm:text-5xl">{section.title}</Heading>
+      {section.description && <p class="mt-5 text-lg text-muted">{section.description}</p>}
+      {
+        section.actions && section.actions.length > 0 && (
+          <div class:list={['mt-8 flex flex-wrap gap-3', !isSplit && 'justify-center']}>
+            {section.actions.map((action) => (
+              <Button href={action.href} variant={action.variant} external={action.external}>
+                {action.label}
+              </Button>
+            ))}
+          </div>
+        )
+      }
+    </div>
+    {
+      isSplit && section.image && (
+        <img
+          src={section.image.url}
+          alt={section.image.alt}
+          width={section.image.width}
+          height={section.image.height}
+          class="w-full rounded-lg"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      )
+    }
+  </Container>
+</SectionWrapper>

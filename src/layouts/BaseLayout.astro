@@ -1,0 +1,63 @@
+---
+import '@/styles/global.css';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import SeoHead from '@/components/seo/SeoHead.astro';
+import { siteConfig } from '@/config/site';
+import { content } from '@/content';
+import type { JsonLd as JsonLdData } from '@/lib/seo/jsonld';
+import { resolveSeo } from '@/lib/seo/resolve';
+import type { ResolvedSeo, SEO } from '@/types/seo';
+
+interface Props {
+  seo?: SEO;
+  /** Used as the SEO title when seo.title is not set. */
+  title?: string;
+  isHomepage?: boolean;
+  type?: ResolvedSeo['type'];
+  jsonLd?: JsonLdData[];
+}
+
+const { seo, title, isHomepage = false, type, jsonLd = [] } = Astro.props;
+
+const [settings, navigation] = await Promise.all([content.getSiteSettings(), content.getNavigation()]);
+const site = Astro.site ?? new URL(Astro.url.origin);
+
+const resolvedSeo = resolveSeo({
+  seo,
+  fallbackTitle: title,
+  settings,
+  pathname: Astro.url.pathname,
+  site,
+  type,
+  isHomepage,
+});
+---
+
+<!doctype html>
+<html lang={siteConfig.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="generator" content={Astro.generator} />
+    <SeoHead seo={resolvedSeo} />
+    {jsonLd.length > 0 && <JsonLd data={jsonLd.length === 1 ? jsonLd[0]! : jsonLd} />}
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only z-50 rounded-md bg-primary px-4 py-2 text-on-primary focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+    >
+      Hoppa till innehållet
+    </a>
+    <Header settings={settings} items={navigation.primary} />
+    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+    <Footer settings={settings} items={navigation.footer} />
+  </body>
+</html>

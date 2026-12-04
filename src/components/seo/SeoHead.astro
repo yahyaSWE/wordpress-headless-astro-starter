@@ -1,0 +1,32 @@
+---
+import type { ResolvedSeo } from '@/types/seo';
+
+interface Props {
+  seo: ResolvedSeo;
+}
+
+const { seo } = Astro.props;
+---
+
+<title>{seo.title}</title>
+{seo.description && <meta name="description" content={seo.description} />}
+<link rel="canonical" href={seo.canonical} />
+{seo.noindex && <meta name="robots" content="noindex, follow" />}
+
+<meta property="og:type" content={seo.type} />
+<meta property="og:title" content={seo.title} />
+{seo.description && <meta property="og:description" content={seo.description} />}
+<meta property="og:url" content={seo.canonical} />
+<meta property="og:site_name" content={seo.siteName} />
+<meta property="og:locale" content={seo.locale} />
+{
+  seo.image && (
+    <>
+      <meta property="og:image" content={seo.image.absoluteUrl} />
+      {seo.image.alt && <meta property="og:image:alt" content={seo.image.alt} />}
+      {seo.image.width && <meta property="og:image:width" content={String(seo.image.width)} />}
+      {seo.image.height && <meta property="og:image:height" content={String(seo.image.height)} />}
+    </>
+  )
+}
+<meta name="twitter:card" content={seo.image ? 'summary_large_image' : 'summary'} />

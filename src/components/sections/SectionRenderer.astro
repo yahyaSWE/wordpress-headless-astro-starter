@@ -1,0 +1,45 @@
+---
+/**
+ * Renders a page's sections in order, picking the component by section type.
+ * The `never` check makes the compiler flag any section type that has no
+ * component (see src/types/sections.ts).
+ *
+ * Heading rule: a hero placed first carries the page <h1>. Otherwise the
+ * layout renders the <h1> (see PageLayout).
+ */
+import type { PageSection } from '@/types/sections';
+import CtaSection from './CtaSection.astro';
+import FaqSection from './FaqSection.astro';
+import FeaturesSection from './FeaturesSection.astro';
+import HeroSection from './HeroSection.astro';
+import RichTextSection from './RichTextSection.astro';
+
+interface Props {
+  sections: PageSection[];
+}
+
+const { sections } = Astro.props;
+
+function unhandledSection(section: never): never {
+  throw new Error(`No component for section type "${(section as PageSection).type}"`);
+}
+---
+
+{
+  sections.map((section, index) => {
+    switch (section.type) {
+      case 'hero':
+        return <HeroSection section={section} isPageHeading={index === 0} />;
+      case 'rich-text':
+        return <RichTextSection section={section} />;
+      case 'features':
+        return <FeaturesSection section={section} />;
+      case 'faq':
+        return <FaqSection section={section} />;
+      case 'cta':
+        return <CtaSection section={section} />;
+      default:
+        return unhandledSection(section);
+    }
+  })
+}
