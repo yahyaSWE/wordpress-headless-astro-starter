@@ -1,0 +1,398 @@
+[
+  {
+    "id": 7,
+    "count": 1,
+    "description": "",
+    "link": "https://cms.example.test/project_tag/ai/",
+    "name": "AI",
+    "slug": "ai",
+    "taxonomy": "project_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag/7",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=7"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "count": 1,
+    "description": "",
+    "link": "https://cms.example.test/project_tag/bankid/",
+    "name": "BankID",
+    "slug": "bankid",
+    "taxonomy": "project_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag/8",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=8"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "count": 1,
+    "description": "",
+    "link": "https://cms.example.test/project_tag/erp/",
+    "name": "ERP",
+    "slug": "erp",
+    "taxonomy": "project_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag/5",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=5"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "count": 1,
+    "description": "",
+    "link": "https://cms.example.test/project_tag/klarna/",
+    "name": "Klarna",
+    "slug": "klarna",
+    "taxonomy": "project_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag/6",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=6"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "count": 1,
+    "description": "",
+    "link": "https://cms.example.test/project_tag/medusa-js/",
+    "name": "Medusa.js",
+    "slug": "medusa-js",
+    "taxonomy": "project_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag/10",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=10"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "count": 1,
+    "description": "",
+    "link": "https://cms.example.test/project_tag/next-js/",
+    "name": "Next.js",
+    "slug": "next-js",
+    "taxonomy": "project_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag/11",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=11"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "count": 1,
+    "description": "",
+    "link": "https://cms.example.test/project_tag/payload/",
+    "name": "Payload",
+    "slug": "payload",
+    "taxonomy": "project_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag/12",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=12"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "count": 1,
+    "description": "",
+    "link": "https://cms.example.test/project_tag/react/",
+    "name": "React",
+    "slug": "react",
+    "taxonomy": "project_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag/4",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=4"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "count": 1,
+    "description": "",
+    "link": "https://cms.example.test/project_tag/webb-mobil/",
+    "name": "Webb &amp; mobil",
+    "slug": "webb-mobil",
+    "taxonomy": "project_tag",
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag/9",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=9"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]

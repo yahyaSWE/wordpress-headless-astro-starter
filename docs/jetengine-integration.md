@@ -1,7 +1,7 @@
 # WordPress + JetEngine integration (Phase 4 plan)
 
-> Status: **content model configured in wp-admin (2026-12-04), no content
-> yet, provider not implemented.** "Verified" sections were checked against the
+> Status: **content model configured and sample content entered
+> (2026-12-04); provider not implemented.** "Verified" sections were checked against the
 > real site; everything else is still a plan to verify.
 
 ## Verified installation (public, unauthenticated reads, 2026-12-04)
@@ -22,7 +22,7 @@ Development CMS on a Cloudways temporary app URL (the URL lives in `.env` as
 | Auth | Application Passwords enabled |
 | JetEngine admin API | `jet-engine/v2/*` returns **401** without auth (correct) |
 | JetEngine MCP | `jet-engine/v1/mcp` exists, returns **401** without auth |
-| Content | Still only the sample page and "Hello world" post |
+| Content | 3 projects (Joart Commerce, Garageexperten, Offertdirekt), 1 service (Headless commerce), 2 project categories, 9 tags. Sample page/post still present |
 
 `jet-engine/v2` contains routes for managing post types, taxonomies, meta
 boxes, relations, options pages and queries. Their request formats are not
@@ -40,16 +40,27 @@ Created in wp-admin. Details of each field are in `jetengine-content-schema.md`.
 | Taxonomy "Projekttaggar" | `project_tag` → `GET /wp/v2/project_tag` | Flat |
 | Options page "Webbplatsinställningar" (JetEngine id 3) | admin `?page=site-settings` | Storage: default (one option, array). Access: `manage_options` |
 
-Meta fields appear under `meta` in the post REST response. Schema types as
-reported by `OPTIONS /wp/v2/<type>`:
+Meta fields appear under `meta` in the post REST response. Verified with real
+content — raw responses are saved in `tests/fixtures/wordpress/` (host replaced
+by `cms.example.test`):
 
-- Text/textarea fields → `string`.
-- **Switcher (`project_featured`) → `string`**, not boolean. Expected values
-  (e.g. `"true"`/`"false"`) must be checked with real content; the mapper
-  must convert explicitly.
-- **Repeaters → `object` with `additionalProperties`**, default `[]`. Rows are
-  probably keyed objects (`{ "item-0": { "text": "…" } }`), not arrays.
-  Verify with real content; the mapper must sort/convert to arrays.
+| Aspect | Observed format | Mapper rule |
+|---|---|---|
+| Text / textarea | `string`; empty field → `""` | `""` → `undefined` |
+| Switcher (`project_featured`) | `"true"` / `"false"` (string) | `value === "true"` |
+| Repeater with rows | `{ "item-0": { "text": "…" }, "item-1": {…} }` | `Object.values()` in key order → array |
+| **Empty repeater** | **`""`** (empty string), not `[]` or `{}` | treat non-object as empty list |
+| URLs in repeaters | `&` stored as **`&amp;`** (`…?id=…&amp;hl=sv`) | decode HTML entities |
+| Title | `title.rendered` (HTML-encoded) | decode entities |
+| Taxonomies | `project_category: [2]`, `project_tag: [5,6,4]` (ids only) | use `?_embed=wp:term` |
+| Embedded terms | `_embedded["wp:term"]` = array per taxonomy of `{ id, slug, name, taxonomy }` | names are HTML-encoded (`AI &amp; automation`) — decode |
+| Tag order | alphabetical by name, not the order entered | accept; don't rely on order |
+| Ordering | `?orderby=menu_order&order=asc` works (page-attributes support) | request sorted |
+| Featured image | `featured_media: 0` when unset | `0` → no image; otherwise `_embed=wp:featuredmedia` |
+| Collection | `X-WP-Total` / `X-WP-TotalPages` headers present | client `getAll()` paginates |
+
+Recommended request for projects:
+`GET /wp/v2/projects?per_page=100&orderby=menu_order&order=asc&_embed=wp:term,wp:featuredmedia`
 
 ### Site settings are not publicly readable
 
@@ -65,9 +76,8 @@ only through core `GET /wp/v2/settings`, which requires `manage_options`
 
 ### Still to do in WordPress
 
-- Delete the sample page and post when real content exists.
-- Enter content (services, projects, categories, site settings), then save
-  real REST responses as fixtures.
+- Enter the remaining projects and services, and fill in Webbplatsinställningar.
+- Delete the sample page and post.
 
 ## Boundary
 

@@ -1,0 +1,842 @@
+[
+  {
+    "id": 10,
+    "date": "2026-12-04T15:41:54",
+    "date_gmt": "2026-12-04T14:41:54",
+    "guid": {
+      "rendered": "https://cms.example.test/?post_type=projects&#038;p=10"
+    },
+    "modified": "2026-12-04T15:41:54",
+    "modified_gmt": "2026-12-04T14:41:54",
+    "slug": "joart-commerce",
+    "status": "publish",
+    "type": "projects",
+    "link": "https://cms.example.test/projects/joart-commerce/",
+    "title": {
+      "rendered": "Joart Commerce"
+    },
+    "featured_media": 0,
+    "menu_order": 10,
+    "template": "",
+    "meta": {
+      "project_summary": "Återanvändbar e-handelsgrund med Medusa.js som motor, butiksfront i Next.js och Payload som valfritt CMS – byggd för att snabbt anpassas till nya kunder.",
+      "project_industry": "",
+      "project_challenge": "",
+      "project_outcome": "",
+      "project_featured": "true",
+      "project_highlights": {
+        "item-0": {
+          "text": "Medusa.js som headless commerce-motor"
+        },
+        "item-1": {
+          "text": "Butiksfront i Next.js"
+        },
+        "item-2": {
+          "text": "Payload som valfritt CMS för redaktionellt innehåll"
+        }
+      },
+      "project_links": ""
+    },
+    "project_tag": [
+      10,
+      11,
+      12
+    ],
+    "project_category": [
+      2
+    ],
+    "class_list": [
+      "post-10",
+      "projects",
+      "type-projects",
+      "status-publish",
+      "hentry",
+      "project_tag-medusa-js",
+      "project_tag-next-js",
+      "project_tag-payload",
+      "project_category-e-handel"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects/10",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/projects"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=10"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "project_tag",
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag?post=10"
+        },
+        {
+          "taxonomy": "project_category",
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/project_category?post=10"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    },
+    "_embedded": {
+      "wp:term": [
+        [
+          {
+            "id": 10,
+            "link": "https://cms.example.test/project_tag/medusa-js/",
+            "name": "Medusa.js",
+            "slug": "medusa-js",
+            "taxonomy": "project_tag",
+            "_links": {
+              "self": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag/10",
+                  "targetHints": {
+                    "allow": [
+                      "GET"
+                    ]
+                  }
+                }
+              ],
+              "collection": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+                }
+              ],
+              "about": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+                }
+              ],
+              "wp:post_type": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=10"
+                }
+              ],
+              "curies": [
+                {
+                  "name": "wp",
+                  "href": "https://api.w.org/{rel}",
+                  "templated": true
+                }
+              ]
+            }
+          },
+          {
+            "id": 11,
+            "link": "https://cms.example.test/project_tag/next-js/",
+            "name": "Next.js",
+            "slug": "next-js",
+            "taxonomy": "project_tag",
+            "_links": {
+              "self": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag/11",
+                  "targetHints": {
+                    "allow": [
+                      "GET"
+                    ]
+                  }
+                }
+              ],
+              "collection": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+                }
+              ],
+              "about": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+                }
+              ],
+              "wp:post_type": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=11"
+                }
+              ],
+              "curies": [
+                {
+                  "name": "wp",
+                  "href": "https://api.w.org/{rel}",
+                  "templated": true
+                }
+              ]
+            }
+          },
+          {
+            "id": 12,
+            "link": "https://cms.example.test/project_tag/payload/",
+            "name": "Payload",
+            "slug": "payload",
+            "taxonomy": "project_tag",
+            "_links": {
+              "self": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag/12",
+                  "targetHints": {
+                    "allow": [
+                      "GET"
+                    ]
+                  }
+                }
+              ],
+              "collection": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+                }
+              ],
+              "about": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+                }
+              ],
+              "wp:post_type": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=12"
+                }
+              ],
+              "curies": [
+                {
+                  "name": "wp",
+                  "href": "https://api.w.org/{rel}",
+                  "templated": true
+                }
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "id": 2,
+            "link": "https://cms.example.test/project_category/e-handel/",
+            "name": "E-handel",
+            "slug": "e-handel",
+            "taxonomy": "project_category",
+            "_links": {
+              "self": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_category/2",
+                  "targetHints": {
+                    "allow": [
+                      "GET"
+                    ]
+                  }
+                }
+              ],
+              "collection": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_category"
+                }
+              ],
+              "about": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_category"
+                }
+              ],
+              "wp:post_type": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/projects?project_category=2"
+                }
+              ],
+              "curies": [
+                {
+                  "name": "wp",
+                  "href": "https://api.w.org/{rel}",
+                  "templated": true
+                }
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "date": "2026-12-04T15:40:11",
+    "date_gmt": "2026-12-04T14:40:11",
+    "guid": {
+      "rendered": "https://cms.example.test/?post_type=projects&#038;p=8"
+    },
+    "modified": "2026-12-04T15:40:11",
+    "modified_gmt": "2026-12-04T14:40:11",
+    "slug": "garageexperten",
+    "status": "publish",
+    "type": "projects",
+    "link": "https://cms.example.test/projects/garageexperten/",
+    "title": {
+      "rendered": "Garageexperten"
+    },
+    "featured_media": 0,
+    "menu_order": 20,
+    "template": "",
+    "meta": {
+      "project_summary": "Helhetsansvar för utveckling och drift av en e-handel för garageportar och tillbehör, med integrationer mot affärssystem och Klarna.",
+      "project_industry": "Garageportar och tillbehör",
+      "project_challenge": "",
+      "project_outcome": "3 miljoner kronor i omsättning på fyra månader.",
+      "project_featured": "true",
+      "project_highlights": {
+        "item-0": {
+          "text": "Utveckling och drift av e-handeln"
+        },
+        "item-1": {
+          "text": "Integration mot affärssystem (ERP)"
+        },
+        "item-2": {
+          "text": "Betalning med Klarna"
+        }
+      },
+      "project_links": ""
+    },
+    "project_tag": [
+      5,
+      6,
+      4
+    ],
+    "project_category": [
+      2
+    ],
+    "class_list": [
+      "post-8",
+      "projects",
+      "type-projects",
+      "status-publish",
+      "hentry",
+      "project_tag-erp",
+      "project_tag-klarna",
+      "project_tag-react",
+      "project_category-e-handel"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects/8",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/projects"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=8"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "project_tag",
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag?post=8"
+        },
+        {
+          "taxonomy": "project_category",
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/project_category?post=8"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    },
+    "_embedded": {
+      "wp:term": [
+        [
+          {
+            "id": 5,
+            "link": "https://cms.example.test/project_tag/erp/",
+            "name": "ERP",
+            "slug": "erp",
+            "taxonomy": "project_tag",
+            "_links": {
+              "self": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag/5",
+                  "targetHints": {
+                    "allow": [
+                      "GET"
+                    ]
+                  }
+                }
+              ],
+              "collection": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+                }
+              ],
+              "about": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+                }
+              ],
+              "wp:post_type": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=5"
+                }
+              ],
+              "curies": [
+                {
+                  "name": "wp",
+                  "href": "https://api.w.org/{rel}",
+                  "templated": true
+                }
+              ]
+            }
+          },
+          {
+            "id": 6,
+            "link": "https://cms.example.test/project_tag/klarna/",
+            "name": "Klarna",
+            "slug": "klarna",
+            "taxonomy": "project_tag",
+            "_links": {
+              "self": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag/6",
+                  "targetHints": {
+                    "allow": [
+                      "GET"
+                    ]
+                  }
+                }
+              ],
+              "collection": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+                }
+              ],
+              "about": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+                }
+              ],
+              "wp:post_type": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=6"
+                }
+              ],
+              "curies": [
+                {
+                  "name": "wp",
+                  "href": "https://api.w.org/{rel}",
+                  "templated": true
+                }
+              ]
+            }
+          },
+          {
+            "id": 4,
+            "link": "https://cms.example.test/project_tag/react/",
+            "name": "React",
+            "slug": "react",
+            "taxonomy": "project_tag",
+            "_links": {
+              "self": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag/4",
+                  "targetHints": {
+                    "allow": [
+                      "GET"
+                    ]
+                  }
+                }
+              ],
+              "collection": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+                }
+              ],
+              "about": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+                }
+              ],
+              "wp:post_type": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=4"
+                }
+              ],
+              "curies": [
+                {
+                  "name": "wp",
+                  "href": "https://api.w.org/{rel}",
+                  "templated": true
+                }
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "id": 2,
+            "link": "https://cms.example.test/project_category/e-handel/",
+            "name": "E-handel",
+            "slug": "e-handel",
+            "taxonomy": "project_category",
+            "_links": {
+              "self": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_category/2",
+                  "targetHints": {
+                    "allow": [
+                      "GET"
+                    ]
+                  }
+                }
+              ],
+              "collection": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_category"
+                }
+              ],
+              "about": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_category"
+                }
+              ],
+              "wp:post_type": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/projects?project_category=2"
+                }
+              ],
+              "curies": [
+                {
+                  "name": "wp",
+                  "href": "https://api.w.org/{rel}",
+                  "templated": true
+                }
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "date": "2026-12-04T15:41:14",
+    "date_gmt": "2026-12-04T14:41:14",
+    "guid": {
+      "rendered": "https://cms.example.test/?post_type=projects&#038;p=9"
+    },
+    "modified": "2026-12-04T15:41:14",
+    "modified_gmt": "2026-12-04T14:41:14",
+    "slug": "offertdirekt",
+    "status": "publish",
+    "type": "projects",
+    "link": "https://cms.example.test/projects/offertdirekt/",
+    "title": {
+      "rendered": "Offertdirekt"
+    },
+    "featured_media": 0,
+    "menu_order": 30,
+    "template": "",
+    "meta": {
+      "project_summary": "App för iOS och Android, med webbversion, där hantverkare och tjänsteföretag skapar offerter med röst och AI och låter kunden signera med BankID.",
+      "project_industry": "Hantverkare och tjänsteföretag",
+      "project_challenge": "Offertarbetet ska inte ta tid från själva jobbet.",
+      "project_outcome": "",
+      "project_featured": "true",
+      "project_highlights": {
+        "item-0": {
+          "text": "AI-stödd och röststyrd offertframtagning"
+        },
+        "item-1": {
+          "text": "Signering med BankID"
+        },
+        "item-2": {
+          "text": "App för iOS och Android samt webbversion"
+        },
+        "item-3": {
+          "text": "Separat adminpanel"
+        }
+      },
+      "project_links": {
+        "item-0": {
+          "label": "Offertdirekt i App Store",
+          "url": "https://apps.apple.com/us/app/offertdirekt/id6762245944"
+        },
+        "item-1": {
+          "label": "Offertdirekt på Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.offertdirekt.app&amp;hl=sv"
+        }
+      }
+    },
+    "project_tag": [
+      7,
+      8,
+      9
+    ],
+    "project_category": [
+      3
+    ],
+    "class_list": [
+      "post-9",
+      "projects",
+      "type-projects",
+      "status-publish",
+      "hentry",
+      "project_tag-ai",
+      "project_tag-bankid",
+      "project_tag-webb-mobil",
+      "project_category-ai-och-automation"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects/9",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/projects"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=9"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "project_tag",
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/project_tag?post=9"
+        },
+        {
+          "taxonomy": "project_category",
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/project_category?post=9"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    },
+    "_embedded": {
+      "wp:term": [
+        [
+          {
+            "id": 7,
+            "link": "https://cms.example.test/project_tag/ai/",
+            "name": "AI",
+            "slug": "ai",
+            "taxonomy": "project_tag",
+            "_links": {
+              "self": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag/7",
+                  "targetHints": {
+                    "allow": [
+                      "GET"
+                    ]
+                  }
+                }
+              ],
+              "collection": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+                }
+              ],
+              "about": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+                }
+              ],
+              "wp:post_type": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=7"
+                }
+              ],
+              "curies": [
+                {
+                  "name": "wp",
+                  "href": "https://api.w.org/{rel}",
+                  "templated": true
+                }
+              ]
+            }
+          },
+          {
+            "id": 8,
+            "link": "https://cms.example.test/project_tag/bankid/",
+            "name": "BankID",
+            "slug": "bankid",
+            "taxonomy": "project_tag",
+            "_links": {
+              "self": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag/8",
+                  "targetHints": {
+                    "allow": [
+                      "GET"
+                    ]
+                  }
+                }
+              ],
+              "collection": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+                }
+              ],
+              "about": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+                }
+              ],
+              "wp:post_type": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=8"
+                }
+              ],
+              "curies": [
+                {
+                  "name": "wp",
+                  "href": "https://api.w.org/{rel}",
+                  "templated": true
+                }
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "link": "https://cms.example.test/project_tag/webb-mobil/",
+            "name": "Webb &amp; mobil",
+            "slug": "webb-mobil",
+            "taxonomy": "project_tag",
+            "_links": {
+              "self": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag/9",
+                  "targetHints": {
+                    "allow": [
+                      "GET"
+                    ]
+                  }
+                }
+              ],
+              "collection": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_tag"
+                }
+              ],
+              "about": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_tag"
+                }
+              ],
+              "wp:post_type": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/projects?project_tag=9"
+                }
+              ],
+              "curies": [
+                {
+                  "name": "wp",
+                  "href": "https://api.w.org/{rel}",
+                  "templated": true
+                }
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "id": 3,
+            "link": "https://cms.example.test/project_category/ai-och-automation/",
+            "name": "AI &amp; automation",
+            "slug": "ai-och-automation",
+            "taxonomy": "project_category",
+            "_links": {
+              "self": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_category/3",
+                  "targetHints": {
+                    "allow": [
+                      "GET"
+                    ]
+                  }
+                }
+              ],
+              "collection": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/project_category"
+                }
+              ],
+              "about": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_category"
+                }
+              ],
+              "wp:post_type": [
+                {
+                  "href": "https://cms.example.test/wp-json/wp/v2/projects?project_category=3"
+                }
+              ],
+              "curies": [
+                {
+                  "name": "wp",
+                  "href": "https://api.w.org/{rel}",
+                  "templated": true
+                }
+              ]
+            }
+          }
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 3,
+    "count": 1,
+    "description": "",
+    "link": "https://cms.example.test/project_category/ai-och-automation/",
+    "name": "AI &amp; automation",
+    "slug": "ai-och-automation",
+    "taxonomy": "project_category",
+    "parent": 0,
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_category/3",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_category"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_category"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects?project_category=3"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "count": 2,
+    "description": "",
+    "link": "https://cms.example.test/project_category/e-handel/",
+    "name": "E-handel",
+    "slug": "e-handel",
+    "taxonomy": "project_category",
+    "parent": 0,
+    "meta": [],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_category/2",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/project_category"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/taxonomies/project_category"
+        }
+      ],
+      "wp:post_type": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/projects?project_category=2"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]

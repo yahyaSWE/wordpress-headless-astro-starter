@@ -2,8 +2,8 @@
 
 > **Status:** Services, Projects, project taxonomies and Site settings are
 > **configured** in the development installation (2026-12-04) as documented
-> below. Pages/sections and navigation are still **proposals**. REST value
-> formats for repeaters and switchers still need checking with real content.
+> below. Pages/sections and navigation are still **proposals**. Verified REST
+> value formats (repeaters, switchers, entities) are in `jetengine-integration.md`.
 
 Conventions: field names in `snake_case`, prefixed per content type where
 helpful. All fields listed are exposed to REST unless marked private.

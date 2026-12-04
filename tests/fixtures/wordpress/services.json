@@ -1,0 +1,97 @@
+[
+  {
+    "id": 11,
+    "date": "2026-12-04T15:42:41",
+    "date_gmt": "2026-12-04T14:42:41",
+    "guid": {
+      "rendered": "https://cms.example.test/?post_type=services&#038;p=11"
+    },
+    "modified": "2026-12-04T15:42:41",
+    "modified_gmt": "2026-12-04T14:42:41",
+    "slug": "headless-commerce",
+    "status": "publish",
+    "type": "services",
+    "link": "https://cms.example.test/services/headless-commerce/",
+    "title": {
+      "rendered": "Headless commerce"
+    },
+    "featured_media": 0,
+    "menu_order": 10,
+    "template": "",
+    "meta": {
+      "service_summary": "E-handel där handelsplattform och butiksfront är frikopplade, så att köpupplevelsen kan vara snabb och skräddarsydd och delarna kan bytas utan att börja om.",
+      "service_highlights": {
+        "item-0": {
+          "text": "Arkitektur och val av plattform, till exempel Medusa.js"
+        },
+        "item-1": {
+          "text": "Snabba butiksfronter i Next.js eller Astro"
+        },
+        "item-2": {
+          "text": "Integrationer mot betalning och affärssystem"
+        },
+        "item-3": {
+          "text": "Drift och vidareutveckling av befintliga e-handlar"
+        }
+      },
+      "service_technologies": {
+        "item-0": {
+          "text": "Medusa.js"
+        },
+        "item-1": {
+          "text": "Next.js"
+        },
+        "item-2": {
+          "text": "Astro"
+        },
+        "item-3": {
+          "text": "Klarna"
+        },
+        "item-4": {
+          "text": "ERP-integrationer"
+        }
+      }
+    },
+    "class_list": [
+      "post-11",
+      "services",
+      "type-services",
+      "status-publish",
+      "hentry"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/services/11",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/services"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/services"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=11"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]
