@@ -2,13 +2,23 @@ import type { z } from 'zod';
 import type { Navigation, Page, Post, Project, Service, SiteSettings } from '@/types/content';
 import type { WordPressClient } from '@/lib/wordpress/client';
 import { wpEndpoints } from '@/lib/wordpress/endpoints';
+import { mapWordPressNavigation } from '@/lib/wordpress/mappers/navigation';
+import { buildPagePaths, mapWordPressPage } from '@/lib/wordpress/mappers/page';
 import { mapWordPressProject } from '@/lib/wordpress/mappers/project';
 import { mapWordPressService } from '@/lib/wordpress/mappers/service';
 import { mapWordPressSiteSettings } from '@/lib/wordpress/mappers/site-settings';
-import { wpProjectSchema, wpServiceSchema, wpSiteSettingsSchema } from '@/lib/wordpress/schemas';
+import {
+  wpNavigationSchema,
+  wpPageSchema,
+  wpProjectSchema,
+  wpServiceSchema,
+  wpSiteSettingsSchema,
+  type WpPage,
+} from '@/lib/wordpress/schemas';
 import { ContentSourceError, ContentValidationError } from '../errors';
 import {
   assertUniqueSlugs,
+  validatePage,
   validateProject,
   validateService,
   validateSiteSettings,
@@ -23,11 +33,10 @@ const defaultWarn: ValidationWarning = (message) => console.warn(`[wordpress] ${
  *
  *   client.getAll  →  raw schema (lib/wordpress/schemas)  →  mapper  →  validation.ts  →  model
  *
- * Implemented: services and projects (formats verified, see
- * docs/jetengine-integration.md) and site settings (via the headless-integration
- * plugin). Not implemented yet: pages, posts and navigation — those methods
- * throw, so a full CONTENT_SOURCE=wordpress build fails loudly instead of
- * mixing in mock data.
+ * Implemented: pages (JetEngine "page_sections"), projects, services (formats
+ * verified, see docs/jetengine-integration.md), site settings and navigation
+ * (headless-integration plugin). Not implemented: posts (no blog yet) — those
+ * methods throw rather than return mock data.
  *
  * Entries that fail validation (for example a project without category) are
  * skipped with a build warning, like invalid page sections.
@@ -35,7 +44,10 @@ const defaultWarn: ValidationWarning = (message) => console.warn(`[wordpress] ${
 export class WordPressContentProvider implements ContentProvider {
   private projectsRequest?: Promise<Project[]>;
   private servicesRequest?: Promise<Service[]>;
-  private settingsRequest?: Promise<SiteSettings>;
+  private siteConfigRequest?: Promise<{ settings: SiteSettings; frontPageId?: number }>;
+  private rawPagesRequest?: Promise<{ pages: WpPage[]; pathById: Map<number, string> }>;
+  private pagesRequest?: Promise<Page[]>;
+  private navigationRequest?: Promise<Navigation>;
 
   constructor(
     private readonly client: WordPressClient,
@@ -106,16 +118,73 @@ export class WordPressContentProvider implements ContentProvider {
     return this.servicesRequest;
   }
 
+  /** Published pages (raw) plus their full paths from the parent chain. */
+  private getRawPages() {
+    this.rawPagesRequest ??= this.client.getAll(wpEndpoints.pages, { orderby: 'menu_order', order: 'asc' }).then((items) => {
+      const pages: WpPage[] = [];
+      for (const item of items) {
+        const raw = wpPageSchema.safeParse(item);
+        if (raw.success) pages.push(raw.data);
+        else this.warn(`skipped page ${describe(item)}: unexpected response shape`);
+      }
+      return { pages, pathById: buildPagePaths(pages) };
+    });
+    return this.rawPagesRequest;
+  }
+
+  getPages(): Promise<Page[]> {
+    this.pagesRequest ??= this.getRawPages().then(({ pages, pathById }) => {
+      const context = { pathById, cmsOrigin: this.client.origin, warn: this.warn };
+      const result = this.normalizeEntries(
+        'page',
+        pages,
+        wpPageSchema,
+        (raw) => mapWordPressPage(raw, context),
+        (input) => validatePage(input, this.warn),
+      );
+      assertUniqueSlugs(result, 'page');
+      return result;
+    });
+    return this.pagesRequest;
+  }
+
+  async getPage(slug: string): Promise<Page | null> {
+    const pages = await this.getPages();
+    return pages.find((page) => page.slug === slug) ?? null;
+  }
+
+  /** The page set under Settings → Reading → "A static page" (via the plugin). */
   async getHomepage(): Promise<Page> {
-    return this.notImplemented('getHomepage');
+    const [{ frontPageId }, pages] = await Promise.all([this.getSiteConfig(), this.getPages()]);
+    if (!frontPageId) {
+      throw new ContentSourceError(
+        'No homepage: set Settings → Reading → "Your homepage displays" to a static page in WordPress ' +
+          '(requires headless-integration plugin ≥ 1.1.0).',
+      );
+    }
+    const page = pages.find((candidate) => candidate.id === `wp-page-${frontPageId}`);
+    if (!page) {
+      throw new ContentSourceError(`The front page (WordPress id ${frontPageId}) is not published or failed validation.`);
+    }
+    return page;
   }
 
-  async getPage(_slug: string): Promise<Page | null> {
-    return this.notImplemented('getPage');
-  }
-
-  async getPages(): Promise<Page[]> {
-    return this.notImplemented('getPages');
+  getNavigation(): Promise<Navigation> {
+    this.navigationRequest ??= Promise.all([
+      this.client.get(wpEndpoints.navigation),
+      this.getRawPages(),
+      this.getSiteConfig(),
+    ]).then(([{ data }, { pathById }, { frontPageId }]) => {
+      const raw = wpNavigationSchema.safeParse(data);
+      if (!raw.success) {
+        throw new ContentValidationError(
+          'Unexpected response from /headless/v1/navigation (is the headless-integration plugin ≥ 1.1.0 active?)',
+          raw.error.issues.map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`),
+        );
+      }
+      return mapWordPressNavigation(raw.data, { pathById, frontPageId, cmsOrigin: this.client.origin, warn: this.warn });
+    });
+    return this.navigationRequest;
   }
 
   async getPosts(): Promise<Post[]> {
@@ -126,16 +195,16 @@ export class WordPressContentProvider implements ContentProvider {
     return this.notImplemented('getPost');
   }
 
-  async getNavigation(): Promise<Navigation> {
-    return this.notImplemented('getNavigation');
-  }
-
   /**
    * Site settings are required on every page, so unlike collection entries an
    * invalid response fails the build (ContentValidationError).
    */
-  getSiteSettings(): Promise<SiteSettings> {
-    this.settingsRequest ??= this.client.get(wpEndpoints.siteSettings).then(({ data }) => {
+  async getSiteSettings(): Promise<SiteSettings> {
+    return (await this.getSiteConfig()).settings;
+  }
+
+  private getSiteConfig() {
+    this.siteConfigRequest ??= this.client.get(wpEndpoints.siteSettings).then(({ data }) => {
       const raw = wpSiteSettingsSchema.safeParse(data);
       if (!raw.success) {
         throw new ContentValidationError(
@@ -143,9 +212,10 @@ export class WordPressContentProvider implements ContentProvider {
           raw.error.issues.map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`),
         );
       }
-      return validateSiteSettings(mapWordPressSiteSettings(raw.data));
+      const frontPageId = raw.data.front_page_id && raw.data.front_page_id > 0 ? raw.data.front_page_id : undefined;
+      return { settings: validateSiteSettings(mapWordPressSiteSettings(raw.data)), frontPageId };
     });
-    return this.settingsRequest;
+    return this.siteConfigRequest;
   }
 }
 

@@ -85,7 +85,9 @@ export type WpTerm = z.infer<typeof wpTermSchema>;
  * the schema is strict about the version.
  */
 export const wpSiteSettingsSchema = z.object({
-  schema_version: z.literal(1),
+  // v2 adds front_page_id; v1 (plugin 1.0.0) is still accepted.
+  schema_version: z.union([z.literal(1), z.literal(2)]),
+  front_page_id: z.number().optional(),
   company_name: z.string(),
   tagline: z.string(),
   contact_email: z.string(),
@@ -106,3 +108,60 @@ export const wpSiteSettingsSchema = z.object({
 });
 
 export type WpSiteSettings = z.infer<typeof wpSiteSettingsSchema>;
+
+/** Core page as returned by GET /wp/v2/pages, with the JetEngine meta box "Sidinnehåll och SEO". */
+export const wpPageSchema = z.object({
+  id: z.number(),
+  slug: z.string(),
+  status: z.string(),
+  parent: z.number(),
+  menu_order: z.number(),
+  title: renderedSchema,
+  content: renderedSchema.extend({ protected: z.boolean().optional() }),
+  meta: z
+    .object({
+      page_sections: wpRepeaterSchema.optional().default(''),
+      seo_title: z.string().optional().default(''),
+      seo_description: z.string().optional().default(''),
+      seo_noindex: z.string().optional().default(''),
+    })
+    .partial()
+    .default({}),
+});
+
+/** GET /headless/v1/navigation from our own plugin. */
+type WpMenuItemShape = {
+  id: number;
+  label: string;
+  type: string;
+  object: string;
+  object_id: number;
+  object_slug: string;
+  url: string;
+  new_tab: boolean;
+  children: WpMenuItemShape[];
+};
+
+export const wpMenuItemSchema: z.ZodType<WpMenuItemShape> = z.lazy(() =>
+  z.object({
+    id: z.number(),
+    label: z.string(),
+    type: z.string(),
+    object: z.string(),
+    object_id: z.number(),
+    object_slug: z.string(),
+    url: z.string(),
+    new_tab: z.boolean(),
+    children: z.array(wpMenuItemSchema),
+  }),
+);
+
+export const wpNavigationSchema = z.object({
+  schema_version: z.literal(1),
+  primary: z.array(wpMenuItemSchema),
+  footer: z.array(wpMenuItemSchema),
+});
+
+export type WpPage = z.infer<typeof wpPageSchema>;
+export type WpMenuItem = WpMenuItemShape;
+export type WpNavigation = z.infer<typeof wpNavigationSchema>;

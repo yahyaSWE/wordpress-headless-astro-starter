@@ -38,6 +38,8 @@ export interface WordPressResponse {
 }
 
 export interface WordPressClient {
+  /** Origin of the WordPress site, e.g. https://cms.example.com */
+  readonly origin: string;
   get(route: string, params?: QueryParams): Promise<WordPressResponse>;
   /** Fetches every page of a collection route and concatenates the items. */
   getAll(route: string, params?: QueryParams): Promise<unknown[]>;
@@ -112,5 +114,5 @@ export function createWordPressClient(options: WordPressClientOptions): WordPres
     return items;
   }
 
-  return { get, getAll };
+  return { origin: apiRoot.origin, get, getAll };
 }

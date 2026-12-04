@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Headless Integration
  * Description:       Read-only REST endpoints for the headless Astro frontend. Exposes only approved public fields.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  jet-engine
@@ -20,10 +20,24 @@ if (!defined('ABSPATH')) {
 
 const REST_NAMESPACE = 'headless/v1';
 const OPTIONS_PAGE_SLUG = 'site-settings';
-/** Increase when the response shape changes; the Astro mapper checks it. */
-const SITE_SETTINGS_SCHEMA_VERSION = 1;
+/** Increase when a response shape changes; the Astro mappers check it. */
+const SITE_SETTINGS_SCHEMA_VERSION = 2;
+const NAVIGATION_SCHEMA_VERSION = 1;
+
+/** Menu locations editors assign under Appearance → Menus. */
+const MENU_LOCATIONS = [
+    'headless-primary' => 'Huvudmeny (webbplats)',
+    'headless-footer'  => 'Sidfot (webbplats)',
+];
 
 add_action('rest_api_init', __NAMESPACE__ . '\\register_routes');
+add_action('after_setup_theme', __NAMESPACE__ . '\\register_menu_locations', 20);
+
+/** Registering locations also enables Appearance → Menus on block themes. */
+function register_menu_locations(): void
+{
+    register_nav_menus(MENU_LOCATIONS);
+}
 
 function register_routes(): void
 {
@@ -31,6 +45,14 @@ function register_routes(): void
         'methods'             => \WP_REST_Server::READABLE,
         'callback'            => __NAMESPACE__ . '\\get_site_settings',
         // Public on purpose: returns only the allow-listed public fields below.
+        'permission_callback' => '__return_true',
+        'args'                => [],
+    ]);
+
+    register_rest_route(REST_NAMESPACE, '/navigation', [
+        'methods'             => \WP_REST_Server::READABLE,
+        'callback'            => __NAMESPACE__ . '\\get_navigation',
+        // Public on purpose: menus are shown on the public website anyway.
         'permission_callback' => '__return_true',
         'args'                => [],
     ]);
@@ -61,6 +83,8 @@ function get_site_settings(): \WP_REST_Response
             ? option('structured_data_type')
             : 'Organization',
         'social_links'            => social_links(option('social_links')),
+        // Settings → Reading → "Your homepage displays" → a static page. 0 = not set.
+        'front_page_id'           => get_option('show_on_front') === 'page' ? (int) get_option('page_on_front') : 0,
     ];
 
     $response = new \WP_REST_Response($data, 200);
@@ -157,4 +181,79 @@ function social_links(mixed $rows): array
         }
     }
     return $links;
+}
+
+/**
+ * GET /wp-json/headless/v1/navigation
+ *
+ * Menus assigned to the headless menu locations, as trees. Links to WordPress
+ * content are returned with their object type and id so the frontend can build
+ * its own URLs; custom links are returned as entered.
+ */
+function get_navigation(): \WP_REST_Response
+{
+    $locations = get_nav_menu_locations();
+
+    $response = new \WP_REST_Response([
+        'schema_version' => NAVIGATION_SCHEMA_VERSION,
+        'primary'        => menu_tree($locations['headless-primary'] ?? 0),
+        'footer'         => menu_tree($locations['headless-footer'] ?? 0),
+    ], 200);
+    $response->header('Cache-Control', 'public, max-age=60');
+    return $response;
+}
+
+/**
+ * @return list<array<string, mixed>>
+ */
+function menu_tree(int $menu_id): array
+{
+    if ($menu_id <= 0) {
+        return [];
+    }
+
+    $items = wp_get_nav_menu_items($menu_id, ['update_post_term_cache' => false]);
+    if (!is_array($items)) {
+        return [];
+    }
+
+    $nodes    = [];
+    $children = [];
+    foreach ($items as $item) {
+        // Skip items pointing at unpublished or deleted content.
+        if (!empty($item->_invalid)) {
+            continue;
+        }
+        if ($item->type === 'post_type' && get_post_status((int) $item->object_id) !== 'publish') {
+            continue;
+        }
+
+        $nodes[(int) $item->ID] = [
+            'id'          => (int) $item->ID,
+            'label'       => text($item->title),
+            'type'        => text($item->type),        // post_type | taxonomy | custom
+            'object'      => text($item->object),      // page | projects | custom | …
+            'object_id'   => (int) $item->object_id,
+            'object_slug' => $item->type === 'post_type' ? (string) get_post_field('post_name', (int) $item->object_id) : '',
+            'url'         => esc_url_raw((string) $item->url, ['http', 'https', 'mailto', 'tel']) ?: text($item->url),
+            'new_tab'     => $item->target === '_blank',
+            'children'    => [],
+        ];
+        $children[(int) $item->menu_item_parent][] = (int) $item->ID;
+    }
+
+    $build = static function (int $parent_id) use (&$build, &$nodes, $children): array {
+        $branch = [];
+        foreach ($children[$parent_id] ?? [] as $id) {
+            if (!isset($nodes[$id])) {
+                continue;
+            }
+            $node             = $nodes[$id];
+            $node['children'] = $build($id);
+            $branch[]         = $node;
+        }
+        return $branch;
+    };
+
+    return $build(0);
 }

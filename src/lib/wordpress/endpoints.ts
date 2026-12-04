@@ -17,6 +17,7 @@ export const wpEndpoints = {
   projectTags: '/wp/v2/project_tag',
   // Own plugin: wordpress/plugins/headless-integration
   siteSettings: '/headless/v1/site-settings',
+  navigation: '/headless/v1/navigation',
 } as const;
 
 /** WordPress core caps `per_page` at 100. */

@@ -105,6 +105,7 @@ describe('createContentProvider', () => {
   it('never falls back to mock data: the unimplemented WordPress provider throws', async () => {
     const provider = createContentProvider({ source: 'wordpress', wordpressUrl: 'https://cms.example.test' });
     expect(provider).toBeInstanceOf(WordPressContentProvider);
-    await expect(provider.getHomepage()).rejects.toThrow(ContentSourceError);
+    // Posts are not implemented for WordPress yet; they must fail, not return mock data.
+    await expect(provider.getPosts()).rejects.toThrow(ContentSourceError);
   });
 });
