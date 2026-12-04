@@ -1,8 +1,43 @@
 # WordPress + JetEngine integration (Phase 4 plan)
 
-> Status: **not started.** Nothing in this document has been verified against a
-> real installation. Endpoints, field formats and plugin behavior must be
-> confirmed by inspecting actual API responses before implementing.
+> Status: **installation available, content model not configured.** Sections
+> below "Verified installation" were checked against the real site; everything
+> else is still a plan to verify.
+
+## Verified installation (public, unauthenticated reads, 2026-12-04)
+
+Development CMS on a Cloudways temporary app URL (the URL lives in `.env` as
+`WORDPRESS_URL`, not in the repository).
+
+| Item | Observed |
+|---|---|
+| WordPress | 7.1.5 |
+| Theme | Twenty Twenty-Five (frontend not used by Astro) |
+| JetEngine | Active; REST namespaces `jet-engine/v1`, `jet-engine/v2`, plus `croco/v1` |
+| Permalinks | Pretty (`/sample-page/`), so `/wp-json/` routes work |
+| Content | Fresh install: page `sample-page` (id 2), post `hello-world` (id 1), no media |
+| Post types | Core only — no JetEngine CPTs yet |
+| Taxonomies | Core only (`category`, `post_tag`) |
+| Page `meta` in REST | `{ "footnotes": "" }` — no custom meta exposed yet |
+| Collection headers | `X-WP-Total`, `X-WP-TotalPages`; CORS also exposes `Jet-Query-Total`, `Jet-Query-Pages` |
+| Auth | Application Passwords enabled |
+| JetEngine admin API | `jet-engine/v2/get-post-types` etc. return **401** without auth (correct) |
+| JetEngine MCP | `jet-engine/v1/mcp` exists, returns **401** without auth |
+| Site settings | Title is the hostname; timezone is UTC (offset 0, no `timezone_string`) |
+| Indexing | Frontend is indexable (no `noindex`), `robots.txt` allows all, core sitemap at `/wp-sitemap.xml` |
+
+`jet-engine/v2` contains routes for managing post types, taxonomies, meta
+boxes, relations, options pages and queries (`add-post-type`,
+`add-meta-box`, `add-options-page`, …). Their request formats are not
+verified; until they are, configure JetEngine in wp-admin.
+
+### To fix in WordPress before integrating
+
+- Settings → General: set a site title and timezone `Europe/Stockholm`.
+- Stop indexing of the CMS frontend (Settings → Reading → discourage search
+  engines, or a `noindex` header) — without blocking `/wp-json/` or
+  `/wp-content/uploads/`.
+- Delete the sample page and post when real content exists.
 
 ## Boundary
 
