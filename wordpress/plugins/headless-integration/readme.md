@@ -1,6 +1,7 @@
 # Headless Integration (WordPress plugin)
 
-Read-only REST endpoints for the Astro frontend. Requires JetEngine.
+Read-only REST endpoints for the Astro frontend and automatic publishing via
+GitHub Actions (`publish.php`, see `docs/deployment.md`). Requires JetEngine.
 
 ## Endpoint
 

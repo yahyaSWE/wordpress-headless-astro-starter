@@ -26,24 +26,47 @@ canonical URLs, the sitemap and Open Graph URLs.
 - **C – Dynamic:** only if a future requirement needs SSR/server endpoints.
   Requires an Astro adapter and a Node/edge runtime; document the change first.
 
-## Planned GitHub Actions pipeline (Phase 5)
+## GitHub Actions (implemented)
 
-1. `npm ci`
-2. `npm run check`
-3. `npm test`
-4. Fetch CMS content (implicit in the build with `CONTENT_SOURCE=wordpress`)
-5. Content validation (part of the build — invalid content fails it)
-6. `npm run build`
-7. Deploy `dist/` (SFTP/rsync to Cloudways, or `wrangler` for Cloudflare)
-8. Smoke-test key URLs
+Two workflows in `.github/workflows/`:
 
-Secrets (`WORDPRESS_URL`, any API credentials, deploy keys) go in GitHub
-Actions secrets/environments only. A failed build never replaces the live site.
+| Workflow | Runs on | Does |
+|---|---|---|
+| `ci.yml` | every push and pull request | `npm ci` → check → tests → build with **mock** data. No secrets. |
+| `deploy.yml` | push to `main`, WordPress content changes (`repository_dispatch: wordpress-content-updated`), manual run | check → tests → live CMS validation (`npm run test:integration`) → build with **WordPress** → output checks → deploy to **Cloudflare Pages** → smoke test of the deployed URL |
 
-## Publishing workflow (Phase 5)
+- `deploy.yml` is skipped until the repository variable `CLOUDFLARE_PAGES_PROJECT` is set.
+- `concurrency: deploy-production` with `cancel-in-progress`: a newer content change replaces an older run, so bursts of edits end in one deployment.
+- Any failing step stops before the deploy step, so the previous deployment stays live.
+- Deploy: `cloudflare/wrangler-action@v4` (Wrangler 4), `pages deploy dist --project-name=… --branch=main`.
 
-WordPress publish/update/unpublish/delete of pages, posts, products, pricing,
-settings or navigation → authenticated webhook → `repository_dispatch` in
-GitHub → pipeline above. Skip autosaves and revisions; debounce bursts of
-edits. Draft previews are a separate, optional feature and must not expose
-unpublished content publicly.
+### Configuration
+
+GitHub → repo → Settings → Secrets and variables → Actions:
+
+| Kind | Name | Value |
+|---|---|---|
+| Secret | `CLOUDFLARE_API_TOKEN` | Cloudflare API token with **Account → Cloudflare Pages → Edit** |
+| Secret | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
+| Variable | `CLOUDFLARE_PAGES_PROJECT` | Pages project name (create it first in Cloudflare) |
+| Variable | `WORDPRESS_URL` | CMS base URL |
+| Variable | `SITE_URL` | Public site URL, e.g. `https://<project>.pages.dev` (later the custom domain) |
+
+### Publishing from WordPress
+
+The `headless-integration` plugin (≥ 1.2.0, `publish.php`) sends
+`repository_dispatch` (`wordpress-content-updated`) to GitHub when published
+pages, projects or services change (publish, update, unpublish, trash), when
+project categories/tags, menus, the front page or the "Webbplatsinställningar"
+options page change. Drafts, autosaves and revisions are ignored. At most one
+request per 60 s; later changes inside the window are sent as one batched
+request via WP-Cron.
+
+Configure under WordPress → Settings → Publicering (or constants
+`HEADLESS_GITHUB_REPO` / `HEADLESS_GITHUB_TOKEN` in `wp-config.php`). The
+token is a fine-grained GitHub token for this repository only, with
+**Contents: Read and write**. The settings page shows the last dispatch
+status and a "Publicera webbplatsen nu" button (also in the admin bar).
+
+Not verified yet: the plugin's publishing code has only been syntax-checked;
+it is verified once installed and configured on the real site.

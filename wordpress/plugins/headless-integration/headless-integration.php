@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Headless Integration
- * Description:       Read-only REST endpoints for the headless Astro frontend. Exposes only approved public fields.
- * Version:           1.1.0
+ * Description:       Read-only REST endpoints for the headless Astro frontend, and automatic publishing via GitHub Actions.
+ * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  jet-engine
@@ -29,6 +29,8 @@ const MENU_LOCATIONS = [
     'headless-primary' => 'Huvudmeny (webbplats)',
     'headless-footer'  => 'Sidfot (webbplats)',
 ];
+
+require_once __DIR__ . '/publish.php';
 
 add_action('rest_api_init', __NAMESPACE__ . '\\register_routes');
 add_action('after_setup_theme', __NAMESPACE__ . '\\register_menu_locations', 20);
