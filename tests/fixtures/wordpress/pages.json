@@ -1,0 +1,872 @@
+[
+  {
+    "id": 2,
+    "date": "2026-12-04T14:04:00",
+    "date_gmt": "2026-12-04T14:04:00",
+    "guid": {
+      "rendered": "https://cms.example.test/?page_id=2"
+    },
+    "modified": "2026-12-04T14:04:00",
+    "modified_gmt": "2026-12-04T14:04:00",
+    "slug": "sample-page",
+    "status": "publish",
+    "type": "page",
+    "link": "https://cms.example.test/sample-page/",
+    "title": {
+      "rendered": "Sample Page"
+    },
+    "content": {
+      "rendered": "\n<p class=\"wp-block-paragraph\">This is an example page. It&#8217;s different from a blog post because it will stay in one place and will show up in your site navigation (in most themes). Most people start with an About page that introduces them to potential site visitors. It might say something like this:</p>\n\n\n\n<blockquote class=\"wp-block-quote is-layout-flow wp-block-quote-is-layout-flow\">\n\n<p class=\"wp-block-paragraph\">Hi there! I&#8217;m a bike messenger by day, aspiring actor by night, and this is my website. I live in Los Angeles, have a great dog named Jack, and I like pi&#241;a coladas. (And gettin&#8217; caught in the rain.)</p>\n\n</blockquote>\n\n\n\n<p class=\"wp-block-paragraph\">&#8230;or something like this:</p>\n\n\n\n<blockquote class=\"wp-block-quote is-layout-flow wp-block-quote-is-layout-flow\">\n\n<p class=\"wp-block-paragraph\">The XYZ Doohickey Company was founded in 1971, and has been providing quality doohickeys to the public ever since. Located in Gotham City, XYZ employs over 2,000 people and does all kinds of awesome things for the Gotham community.</p>\n\n</blockquote>\n\n\n\n<p class=\"wp-block-paragraph\">As a new WordPress user, you should go to <a href=\"https://cms.example.test/wp-admin/\">your dashboard</a> to delete this page and create new pages for your content. Have fun!</p>\n",
+      "protected": false
+    },
+    "excerpt": {
+      "rendered": "<p>This is an example page. It&#8217;s different from a blog post because it will stay in one place and will show up in your site navigation (in most themes). Most people start with an About page that introduces them to potential site visitors. It might say something like this: Hi there! I&#8217;m a bike messenger [&hellip;]</p>\n",
+      "protected": false
+    },
+    "author": 1,
+    "featured_media": 0,
+    "parent": 0,
+    "menu_order": 0,
+    "comment_status": "closed",
+    "ping_status": "open",
+    "template": "",
+    "meta": {
+      "seo_title": "",
+      "seo_description": "",
+      "seo_noindex": "",
+      "page_sections": [],
+      "footnotes": ""
+    },
+    "class_list": [
+      "post-2",
+      "page",
+      "type-page",
+      "status-publish",
+      "hentry"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/2",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/page"
+        }
+      ],
+      "author": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/users/1"
+        }
+      ],
+      "replies": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/comments?post=2"
+        }
+      ],
+      "version-history": [
+        {
+          "count": 0,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/2/revisions"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=2"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "date": "2026-12-04T19:51:37",
+    "date_gmt": "2026-12-04T18:51:37",
+    "guid": {
+      "rendered": "https://cms.example.test/?page_id=14"
+    },
+    "modified": "2026-12-04T19:51:38",
+    "modified_gmt": "2026-12-04T18:51:38",
+    "slug": "startsida",
+    "status": "publish",
+    "type": "page",
+    "link": "https://cms.example.test/",
+    "title": {
+      "rendered": "Startsida"
+    },
+    "content": {
+      "rendered": "",
+      "protected": false
+    },
+    "excerpt": {
+      "rendered": "",
+      "protected": false
+    },
+    "author": 2,
+    "featured_media": 0,
+    "parent": 0,
+    "menu_order": 0,
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "template": "",
+    "meta": {
+      "seo_title": "",
+      "seo_description": "Konsult inom headless commerce och headless CMS. Snabba e-handlar, webbplatser och integrationer byggda för att växa.",
+      "seo_noindex": "false",
+      "page_sections": {
+        "item-0": {
+          "section_type": "hero",
+          "section_id": "",
+          "variant": "",
+          "eyebrow": "Headless commerce &amp; headless CMS",
+          "title": "Snabba, flexibla e-handlar och webbplatser – byggda headless",
+          "description": "Jag hjälper företag att frikoppla webbplatsen från CMS och e-handelsplattform, så att den blir snabbare, enklare att vidareutveckla och smidig för redaktörerna att arbeta i.",
+          "body": "",
+          "items": "",
+          "buttons": "Se projekt | /projekt/\r\nTjänster | /tjanster/ | secondary",
+          "selection": "",
+          "limit": ""
+        },
+        "item-1": {
+          "section_type": "services",
+          "section_id": "tjanster",
+          "variant": "",
+          "eyebrow": "",
+          "title": "Det här kan jag hjälpa till med",
+          "description": "",
+          "body": "",
+          "items": "",
+          "buttons": "Läs mer om tjänsterna | /tjanster/ | secondary",
+          "selection": "",
+          "limit": ""
+        },
+        "item-2": {
+          "section_type": "project-grid",
+          "section_id": "utvalda-projekt",
+          "variant": "",
+          "eyebrow": "",
+          "title": "Utvalda projekt",
+          "description": "Ett urval av e-handlar, plattformar och appar som jag har byggt eller drivit.",
+          "body": "",
+          "items": "",
+          "buttons": "Alla projekt | /projekt/ | secondary",
+          "selection": "featured",
+          "limit": "6"
+        },
+        "item-3": {
+          "section_type": "faq",
+          "section_id": "faq",
+          "variant": "",
+          "eyebrow": "",
+          "title": "Vanliga frågor",
+          "description": "",
+          "body": "",
+          "items": "Vad betyder headless? | Att presentationen – webbplatsen eller appen – är frikopplad från systemet där innehåll och produkter hanteras. Delarna pratar med varandra via API:er.\r\nKan vi behålla WordPress? | Ja. WordPress kan fungera som headless CMS där redaktörerna arbetar som vanligt, medan webbplatsen byggs som en snabb, fristående frontend.\r\nPassar headless alla? | Nej. För en enkel webbplats kan en traditionell lösning räcka. Headless lönar sig när prestanda, flera kanaler, integrationer eller skräddarsydd funktionalitet är viktiga.",
+          "buttons": "",
+          "selection": "",
+          "limit": ""
+        },
+        "item-4": {
+          "section_type": "cta",
+          "section_id": "cta",
+          "variant": "emphasis",
+          "eyebrow": "",
+          "title": "Har du ett projekt på gång?",
+          "description": "Berätta vad du vill bygga, så hör jag av mig.",
+          "body": "",
+          "items": "",
+          "buttons": "Kontakta mig | /kontakt/",
+          "selection": "",
+          "limit": ""
+        }
+      },
+      "footnotes": ""
+    },
+    "class_list": [
+      "post-14",
+      "page",
+      "type-page",
+      "status-publish",
+      "hentry"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/14",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/page"
+        }
+      ],
+      "author": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/users/2"
+        }
+      ],
+      "replies": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/comments?post=14"
+        }
+      ],
+      "version-history": [
+        {
+          "count": 1,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/14/revisions"
+        }
+      ],
+      "predecessor-version": [
+        {
+          "id": 16,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/14/revisions/16"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=14"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "date": "2026-12-04T19:52:48",
+    "date_gmt": "2026-12-04T18:52:48",
+    "guid": {
+      "rendered": "https://cms.example.test/?page_id=17"
+    },
+    "modified": "2026-12-04T19:52:48",
+    "modified_gmt": "2026-12-04T18:52:48",
+    "slug": "tjanster",
+    "status": "publish",
+    "type": "page",
+    "link": "https://cms.example.test/tjanster/",
+    "title": {
+      "rendered": "Tjänster"
+    },
+    "content": {
+      "rendered": "",
+      "protected": false
+    },
+    "excerpt": {
+      "rendered": "",
+      "protected": false
+    },
+    "author": 2,
+    "featured_media": 0,
+    "parent": 0,
+    "menu_order": 0,
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "template": "",
+    "meta": {
+      "seo_title": "",
+      "seo_description": "Konsulttjänster inom headless commerce, headless CMS, integrationer och AI-automation.",
+      "seo_noindex": "false",
+      "page_sections": {
+        "item-0": {
+          "section_type": "services",
+          "section_id": "",
+          "variant": "detailed",
+          "eyebrow": "",
+          "title": "Områden",
+          "description": "Jag hjälper företag att bygga och vidareutveckla e-handlar, webbplatser och plattformar där frontend, innehåll och affärssystem är frikopplade och kopplas ihop via API:er.",
+          "body": "",
+          "items": "",
+          "buttons": "",
+          "selection": "",
+          "limit": ""
+        },
+        "item-1": {
+          "section_type": "cta",
+          "section_id": "",
+          "variant": "emphasis",
+          "eyebrow": "",
+          "title": "Osäker på vad som passar er?",
+          "description": "Berätta om nuläget och målet, så resonerar vi kring vilken lösning som är rimlig.",
+          "body": "",
+          "items": "",
+          "buttons": "Kontakta mig | /kontakt/",
+          "selection": "",
+          "limit": ""
+        }
+      },
+      "footnotes": ""
+    },
+    "class_list": [
+      "post-17",
+      "page",
+      "type-page",
+      "status-publish",
+      "hentry"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/17",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/page"
+        }
+      ],
+      "author": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/users/2"
+        }
+      ],
+      "replies": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/comments?post=17"
+        }
+      ],
+      "version-history": [
+        {
+          "count": 1,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/17/revisions"
+        }
+      ],
+      "predecessor-version": [
+        {
+          "id": 18,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/17/revisions/18"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=17"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "date": "2026-12-04T19:53:17",
+    "date_gmt": "2026-12-04T18:53:17",
+    "guid": {
+      "rendered": "https://cms.example.test/?page_id=19"
+    },
+    "modified": "2026-12-04T19:53:17",
+    "modified_gmt": "2026-12-04T18:53:17",
+    "slug": "projekt",
+    "status": "publish",
+    "type": "page",
+    "link": "https://cms.example.test/projekt/",
+    "title": {
+      "rendered": "Projekt"
+    },
+    "content": {
+      "rendered": "",
+      "protected": false
+    },
+    "excerpt": {
+      "rendered": "",
+      "protected": false
+    },
+    "author": 2,
+    "featured_media": 0,
+    "parent": 0,
+    "menu_order": 0,
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "template": "",
+    "meta": {
+      "seo_title": "",
+      "seo_description": "Tidigare projekt inom e-handel, plattformar, AI och mobilappar.",
+      "seo_noindex": "false",
+      "page_sections": {
+        "item-0": {
+          "section_type": "project-grid",
+          "section_id": "",
+          "variant": "",
+          "eyebrow": "",
+          "title": "",
+          "description": "Ett urval av e-handlar, plattformar, appar och AI-verktyg som jag har byggt, drivit eller vidareutvecklat.",
+          "body": "",
+          "items": "",
+          "buttons": "",
+          "selection": "all",
+          "limit": ""
+        }
+      },
+      "footnotes": ""
+    },
+    "class_list": [
+      "post-19",
+      "page",
+      "type-page",
+      "status-publish",
+      "hentry"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/19",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/page"
+        }
+      ],
+      "author": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/users/2"
+        }
+      ],
+      "replies": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/comments?post=19"
+        }
+      ],
+      "version-history": [
+        {
+          "count": 1,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/19/revisions"
+        }
+      ],
+      "predecessor-version": [
+        {
+          "id": 20,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/19/revisions/20"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=19"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "date": "2026-12-04T19:53:51",
+    "date_gmt": "2026-12-04T18:53:51",
+    "guid": {
+      "rendered": "https://cms.example.test/?page_id=21"
+    },
+    "modified": "2026-12-04T19:53:51",
+    "modified_gmt": "2026-12-04T18:53:51",
+    "slug": "om-mig",
+    "status": "publish",
+    "type": "page",
+    "link": "https://cms.example.test/om-mig/",
+    "title": {
+      "rendered": "Om mig"
+    },
+    "content": {
+      "rendered": "",
+      "protected": false
+    },
+    "excerpt": {
+      "rendered": "",
+      "protected": false
+    },
+    "author": 2,
+    "featured_media": 0,
+    "parent": 0,
+    "menu_order": 0,
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "template": "",
+    "meta": {
+      "seo_title": "Om mig",
+      "seo_description": "Johan Blomdahl – utvecklare och konsult inom headless commerce och headless CMS.",
+      "seo_noindex": "false",
+      "page_sections": {
+        "item-0": {
+          "section_type": "features",
+          "section_id": "",
+          "variant": "list",
+          "eyebrow": "",
+          "title": "Fokusområden",
+          "description": "Jag är nyfiken på tekniken men mest intresserad av vad den gör möjligt. Som konsult arbetar jag med headless commerce och headless CMS: e-handlar och webbplatser där frontend, innehåll och affärssystem är frikopplade, och där integrationer och automation tar bort manuellt arbete.",
+          "body": "",
+          "items": "Webb och produkt | Webbplatser, plattformar och appar från idé till lansering.\r\nE-handel och plattformar | Headless commerce, butiksfronter och vidareutveckling av befintliga e-handlar.\r\nIntegrationer och MCP | Koppla ihop system – och gör dem tillgängliga för AI-assistenter.\r\nAI och automation | Praktiska AI-verktyg, även lokalt körda när datan är känslig.",
+          "buttons": "",
+          "selection": "",
+          "limit": ""
+        },
+        "item-1": {
+          "section_type": "cta",
+          "section_id": "",
+          "variant": "",
+          "eyebrow": "",
+          "title": "Vill du veta mer?",
+          "description": "",
+          "body": "",
+          "items": "",
+          "buttons": "Se projekt | /projekt/ | secondary\r\nKontakta mig | /kontakt/",
+          "selection": "",
+          "limit": ""
+        }
+      },
+      "footnotes": ""
+    },
+    "class_list": [
+      "post-21",
+      "page",
+      "type-page",
+      "status-publish",
+      "hentry"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/21",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/page"
+        }
+      ],
+      "author": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/users/2"
+        }
+      ],
+      "replies": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/comments?post=21"
+        }
+      ],
+      "version-history": [
+        {
+          "count": 1,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/21/revisions"
+        }
+      ],
+      "predecessor-version": [
+        {
+          "id": 22,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/21/revisions/22"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=21"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "date": "2026-12-04T19:54:21",
+    "date_gmt": "2026-12-04T18:54:21",
+    "guid": {
+      "rendered": "https://cms.example.test/?page_id=23"
+    },
+    "modified": "2026-12-04T19:54:21",
+    "modified_gmt": "2026-12-04T18:54:21",
+    "slug": "kontakt",
+    "status": "publish",
+    "type": "page",
+    "link": "https://cms.example.test/kontakt/",
+    "title": {
+      "rendered": "Kontakt"
+    },
+    "content": {
+      "rendered": "",
+      "protected": false
+    },
+    "excerpt": {
+      "rendered": "",
+      "protected": false
+    },
+    "author": 2,
+    "featured_media": 0,
+    "parent": 0,
+    "menu_order": 0,
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "template": "",
+    "meta": {
+      "seo_title": "",
+      "seo_description": "Kontakta Johan Blomdahl om headless commerce, headless CMS och integrationer.",
+      "seo_noindex": "false",
+      "page_sections": {
+        "item-0": {
+          "section_type": "contact",
+          "section_id": "kontaktuppgifter",
+          "variant": "",
+          "eyebrow": "",
+          "title": "Hör av dig",
+          "description": "Jag pratar gärna om teknik, produkter och problem som är värda att lösa. Berätta kort om ditt projekt eller din idé, så återkommer jag.",
+          "body": "",
+          "items": "",
+          "buttons": "",
+          "selection": "",
+          "limit": ""
+        }
+      },
+      "footnotes": ""
+    },
+    "class_list": [
+      "post-23",
+      "page",
+      "type-page",
+      "status-publish",
+      "hentry"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/23",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/page"
+        }
+      ],
+      "author": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/users/2"
+        }
+      ],
+      "replies": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/comments?post=23"
+        }
+      ],
+      "version-history": [
+        {
+          "count": 1,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/23/revisions"
+        }
+      ],
+      "predecessor-version": [
+        {
+          "id": 24,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/23/revisions/24"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=23"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "date": "2026-12-04T19:55:18",
+    "date_gmt": "2026-12-04T18:55:18",
+    "guid": {
+      "rendered": "https://cms.example.test/?page_id=25"
+    },
+    "modified": "2026-12-04T19:55:18",
+    "modified_gmt": "2026-12-04T18:55:18",
+    "slug": "integritetspolicy",
+    "status": "publish",
+    "type": "page",
+    "link": "https://cms.example.test/integritetspolicy/",
+    "title": {
+      "rendered": "Integritetspolicy"
+    },
+    "content": {
+      "rendered": "\n<p class=\"wp-block-paragraph\">Platshållare. Den faktiska integritetspolicyn tillhandahålls av webbplatsens ägare och granskas innan publicering.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+      "protected": false
+    },
+    "excerpt": {
+      "rendered": "<p>Platshållare. Den faktiska integritetspolicyn tillhandahålls av webbplatsens ägare och granskas innan publicering.</p>\n",
+      "protected": false
+    },
+    "author": 2,
+    "featured_media": 0,
+    "parent": 0,
+    "menu_order": 0,
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "template": "",
+    "meta": {
+      "seo_title": "",
+      "seo_description": "Platshållare för integritetspolicyn.",
+      "seo_noindex": "false",
+      "page_sections": "",
+      "footnotes": ""
+    },
+    "class_list": [
+      "post-25",
+      "page",
+      "type-page",
+      "status-publish",
+      "hentry"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/25",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/pages"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/page"
+        }
+      ],
+      "author": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/users/2"
+        }
+      ],
+      "replies": [
+        {
+          "embeddable": true,
+          "href": "https://cms.example.test/wp-json/wp/v2/comments?post=25"
+        }
+      ],
+      "version-history": [
+        {
+          "count": 1,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/25/revisions"
+        }
+      ],
+      "predecessor-version": [
+        {
+          "id": 26,
+          "href": "https://cms.example.test/wp-json/wp/v2/pages/25/revisions/26"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=25"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]

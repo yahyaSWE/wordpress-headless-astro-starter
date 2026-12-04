@@ -154,3 +154,38 @@ describe('mapWordPressNavigation', () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('Kategori'));
   });
 });
+
+describe('real WordPress pages (tests/fixtures/wordpress/pages.json)', async () => {
+  const pagesFixture = (await import('../fixtures/wordpress/pages.json')).default;
+  const raws = pagesFixture.map((item: unknown) => wpPageSchema.parse(item));
+  const pathById = buildPagePaths(raws);
+  const mapAll = (warn = vi.fn()) =>
+    raws.map((raw) => validatePage(mapWordPressPage(raw, { pathById, cmsOrigin: cms, warn }), warn));
+
+  it('maps every page without warnings', () => {
+    const warn = vi.fn();
+    mapAll(warn);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('maps the start page sections in editor order', () => {
+    const start = mapAll().find((page) => page.slug === 'startsida')!;
+    expect(start.sections.map((s) => s.type)).toEqual(['hero', 'services', 'project-grid', 'faq', 'cta']);
+    expect(start.sections[0]).toMatchObject({
+      eyebrow: 'Headless commerce & headless CMS',
+      actions: [
+        { label: 'Se projekt', href: '/projekt/', variant: 'primary' },
+        { label: 'Tjänster', href: '/tjanster/', variant: 'secondary' },
+      ],
+    });
+    expect(start.sections[2]).toMatchObject({ selection: 'featured', limit: 6 });
+    expect(start.sections[3]).toMatchObject({ items: expect.arrayContaining([expect.objectContaining({ question: 'Kan vi behålla WordPress?' })]) });
+    expect(start.sections[4]).toMatchObject({ variant: 'emphasis' });
+  });
+
+  it('uses editor content for a page without sections', () => {
+    const policy = mapAll().find((page) => page.slug === 'integritetspolicy')!;
+    expect(policy.sections).toHaveLength(1);
+    expect(policy.sections[0]).toMatchObject({ type: 'rich-text' });
+  });
+});
