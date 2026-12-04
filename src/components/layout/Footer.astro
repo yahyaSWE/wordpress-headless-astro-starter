@@ -20,6 +20,7 @@ const footerLinks = [
   <Container class="grid gap-10 py-12 md:grid-cols-3">
     <div>
       <p class="text-lg font-bold">{settings.companyName}</p>
+      {settings.tagline && <p class="mt-1 opacity-80">{settings.tagline}</p>}
       {
         address && (
           <address class="mt-3 not-italic opacity-80">

@@ -1,4 +1,4 @@
-import type { Navigation, Page, Post, SiteSettings } from '@/types/content';
+import type { Navigation, Page, Post, Project, Service, SiteSettings } from '@/types/content';
 import type { WordPressClient } from '@/lib/wordpress/client';
 import { ContentSourceError } from '../errors';
 import type { ContentProvider } from './types';
@@ -53,5 +53,17 @@ export class WordPressContentProvider implements ContentProvider {
 
   async getSiteSettings(): Promise<SiteSettings> {
     return this.notImplemented('getSiteSettings');
+  }
+
+  async getServices(): Promise<Service[]> {
+    return this.notImplemented('getServices');
+  }
+
+  async getProjects(): Promise<Project[]> {
+    return this.notImplemented('getProjects');
+  }
+
+  async getProject(_slug: string): Promise<Project | null> {
+    return this.notImplemented('getProject');
   }
 }

@@ -1,0 +1,53 @@
+---
+import ProjectCard from '@/components/projects/ProjectCard.astro';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import type { Project } from '@/types/content';
+import type { ProjectGridSection } from '@/types/sections';
+
+interface Props {
+  section: ProjectGridSection;
+  /** Already selected and limited (see selectProjects). */
+  projects: Project[];
+}
+
+const { section, projects } = Astro.props;
+const compact = section.variant === 'compact';
+const headingId = section.title ? `${section.id}-heading` : undefined;
+---
+
+{
+  projects.length > 0 && (
+    <SectionWrapper id={section.id} tone="muted" labelledBy={headingId}>
+      <Container>
+        {(section.title || section.intro) && (
+          <div class="mb-10 max-w-2xl">
+            {section.title && (
+              <h2 id={headingId} class="text-3xl font-bold">
+                {section.title}
+              </h2>
+            )}
+            {section.intro && <p class="mt-3 text-lg text-muted">{section.intro}</p>}
+          </div>
+        )}
+
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <li>
+              <ProjectCard project={project} headingLevel={section.title ? 'h3' : 'h2'} compact={compact} />
+            </li>
+          ))}
+        </ul>
+
+        {section.action && (
+          <div class="mt-10">
+            <Button href={section.action.href} variant={section.action.variant ?? 'secondary'} external={section.action.external}>
+              {section.action.label}
+            </Button>
+          </div>
+        )}
+      </Container>
+    </SectionWrapper>
+  )
+}

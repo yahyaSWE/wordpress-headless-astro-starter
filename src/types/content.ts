@@ -107,4 +107,58 @@ export interface SiteSettings {
   legalLinks: Link[];
   /** Organization number or similar public business identifiers. */
   organizationNumber?: string;
+  /**
+   * What the site represents in structured data. Use "Person" for a
+   * sole consultant without a company brand. Defaults to "Organization".
+   */
+  structuredDataType?: 'Organization' | 'Person';
+  /** Short professional title, e.g. "Konsult inom headless commerce". */
+  tagline?: string;
+}
+
+/** Offered service. Future JetEngine CPT "services". */
+export interface Service {
+  id: string;
+  slug: string;
+  title: string;
+  /** One or two sentences for cards. */
+  summary: string;
+  /** Typical assignments or deliverables, shown as a list. */
+  highlights: string[];
+  /** Technologies or platforms commonly used. */
+  technologies: string[];
+}
+
+/** Future JetEngine/WordPress taxonomy "project_category". */
+export interface ProjectCategory {
+  slug: string;
+  label: string;
+}
+
+/** Reference or completed project. Future JetEngine CPT "projects". */
+export interface Project {
+  id: string;
+  /** Single segment; the project lives at /projekt/<slug>/. */
+  slug: string;
+  title: string;
+  /** One or two sentences for cards and meta description fallback. */
+  summary: string;
+  category: ProjectCategory;
+  /** Technologies and keywords shown as tags. */
+  tags: string[];
+  industry?: string;
+  /** The problem the project solved. */
+  challenge?: string;
+  /** What was built or delivered. */
+  highlights: string[];
+  /** Measurable outcome, only when it is a real, stated result. */
+  outcome?: string;
+  /** Public links (live site, app stores). Never private repositories. */
+  links: Link[];
+  image?: MediaAsset;
+  /** Shown in "featured" project grids. */
+  featured: boolean;
+  /** Ascending sort order. */
+  order: number;
+  seo: SEO;
 }

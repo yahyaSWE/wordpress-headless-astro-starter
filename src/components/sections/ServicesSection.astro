@@ -1,0 +1,72 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import type { Service } from '@/types/content';
+import type { ServicesSection } from '@/types/sections';
+
+interface Props {
+  section: ServicesSection;
+  services: Service[];
+}
+
+const { section, services } = Astro.props;
+const detailed = section.variant === 'detailed';
+const headingId = section.title ? `${section.id}-heading` : undefined;
+---
+
+{
+  services.length > 0 && (
+    <SectionWrapper id={section.id} labelledBy={headingId}>
+      <Container>
+        {(section.title || section.intro) && (
+          <div class="mb-10 max-w-2xl">
+            {section.title && (
+              <h2 id={headingId} class="text-3xl font-bold">
+                {section.title}
+              </h2>
+            )}
+            {section.intro && <p class="mt-3 text-lg text-muted">{section.intro}</p>}
+          </div>
+        )}
+
+        <ul class:list={['grid gap-6', detailed ? 'md:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4']}>
+          {services.map((service) => (
+            <Card as="li" class="flex flex-col">
+              <h3 id={`tjanst-${service.slug}`} class="text-xl font-semibold">
+                {service.title}
+              </h3>
+              <p class="mt-2 text-muted">{service.summary}</p>
+              {detailed && service.highlights.length > 0 && (
+                <ul class="mt-4 list-disc space-y-1 pl-5">
+                  {service.highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+              )}
+              {detailed && service.technologies.length > 0 && (
+                <ul class="mt-auto flex flex-wrap gap-2 pt-5" aria-label="Teknik och plattformar">
+                  {service.technologies.map((technology) => (
+                    <li>
+                      <Badge>{technology}</Badge>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          ))}
+        </ul>
+
+        {section.action && (
+          <div class="mt-10">
+            <Button href={section.action.href} variant={section.action.variant ?? 'secondary'} external={section.action.external}>
+              {section.action.label}
+            </Button>
+          </div>
+        )}
+      </Container>
+    </SectionWrapper>
+  )
+}

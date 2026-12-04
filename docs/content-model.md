@@ -39,11 +39,40 @@ Common: `id` (lowercase, digits, hyphens; unique per page; used as anchor),
 | `features` | `grid` (default), `list` | `title?`, `intro?`, `items: {title, description}[]` |
 | `faq` | `default` | `title?`, `items: {question, answer}[]` (plain text) |
 | `cta` | `default`, `emphasis` | `title`, `description?`, `actions: Button[]` |
+| `services` | `cards` (default), `detailed` | `title?`, `intro?`, `serviceSlugs?` (omitted = all, in order), `action?` |
+| `project-grid` | `grid` (default), `compact` | `title?`, `intro?`, `selection: 'featured' \| 'all'`, `limit?`, `action?` |
+| `contact` | `default` | `title`, `description?` — channels come from SiteSettings |
+
+Collection sections (`services`, `project-grid`) store references, not copies.
+`getSectionData()` loads only the collections a page needs, and
+`SectionRenderer` passes the selected entries to each component.
 
 ## Post
 
 `id`, `slug`, `title`, `excerpt?`, `html`, `publishedAt` (ISO 8601 with offset),
 `updatedAt?`, `image?`, `seo`. Providers return posts newest first.
+
+## Service
+
+`id`, `slug` (single segment), `title`, `summary`, `highlights: string[]`,
+`technologies: string[]`. Returned in display order.
+
+## Project
+
+| Field | Notes |
+|---|---|
+| `id`, `slug` | Slug is a single segment; page at `/projekt/<slug>/` |
+| `title`, `summary` | Summary is used on cards and as fallback meta description |
+| `category` | `{ slug, label }` — future taxonomy `project_category` |
+| `tags[]` | Technologies/keywords |
+| `industry?`, `challenge?` | |
+| `highlights[]` | What was built or delivered |
+| `outcome?` | Only real, stated results |
+| `links[]` | Public links only — never private repositories |
+| `image?` | MediaAsset |
+| `featured` | Included in `project-grid` with `selection: 'featured'` |
+| `order` | Ascending sort |
+| `seo` | |
 
 ## Navigation
 
@@ -66,6 +95,8 @@ Public business information only — never credentials or private data.
 | `globalCta?` | Button |
 | `legalLinks[]` | Link |
 | `organizationNumber?` | Shown in footer |
+| `structuredDataType?` | `Organization` (default) or `Person` (sole consultant) — drives the homepage JSON-LD |
+| `tagline?` | Professional title; footer and `jobTitle` for `Person` |
 
 ## Normalization rules (all providers)
 

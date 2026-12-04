@@ -4,8 +4,9 @@ A reusable, static-first website foundation: Astro renders the site, WordPress
 with Crocoblock JetEngine will become the headless CMS. Until WordPress is
 connected, all content comes from typed local mock data in `src/content/mock/`.
 
-Status: **Phase 1 – technical foundation.** No branding, no client-specific
-features, no WordPress integration yet.
+Status: **Phase 2 – website implementation.** Content is a consultancy site for
+headless commerce and headless CMS with services and a project portfolio, on
+mock data. No final branding and no WordPress integration yet.
 
 ## Requirements
 

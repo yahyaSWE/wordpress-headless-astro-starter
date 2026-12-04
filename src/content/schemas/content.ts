@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Navigation, NavigationItem, Post, SiteSettings } from '@/types/content';
+import type { Navigation, NavigationItem, Post, Project, Service, SiteSettings } from '@/types/content';
 import { buttonSchema, hrefSchema, linkSchema, mediaAssetSchema, seoSchema } from './common';
 
 /** Full path without leading/trailing slashes; "" is not allowed. */
@@ -77,4 +77,36 @@ export const siteSettingsSchema: z.ZodType<SiteSettings> = z.object({
   globalCta: buttonSchema.optional(),
   legalLinks: z.array(linkSchema),
   organizationNumber: z.string().optional(),
+  structuredDataType: z.enum(['Organization', 'Person']).optional(),
+  tagline: z.string().optional(),
+});
+
+/** Single path segment. */
+const segmentSlugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Invalid slug');
+
+export const serviceSchema: z.ZodType<Service> = z.object({
+  id: z.string().min(1),
+  slug: segmentSlugSchema,
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  highlights: z.array(z.string().min(1)),
+  technologies: z.array(z.string().min(1)),
+});
+
+export const projectSchema: z.ZodType<Project> = z.object({
+  id: z.string().min(1),
+  slug: segmentSlugSchema,
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  category: z.object({ slug: segmentSlugSchema, label: z.string().min(1) }),
+  tags: z.array(z.string().min(1)),
+  industry: z.string().optional(),
+  challenge: z.string().optional(),
+  highlights: z.array(z.string().min(1)),
+  outcome: z.string().optional(),
+  links: z.array(linkSchema),
+  image: mediaAssetSchema.optional(),
+  featured: z.boolean(),
+  order: z.number().int(),
+  seo: seoSchema,
 });

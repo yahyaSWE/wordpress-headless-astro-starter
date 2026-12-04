@@ -56,6 +56,8 @@ Core fields (`title`, `slug`, `content`, `excerpt`, `date`, `modified`,
 | Global CTA | `global_cta_label`, `global_cta_url` | Text | no | |
 | Legal links | `legal_links` | Repeater (label, url) | no | |
 | Organization number | `organization_number` | Text | no | |
+| Tagline | `tagline` | Text | no | |
+| Structured data type | `structured_data_type` | Select (`Organization`, `Person`) | no | Default `Organization` |
 
 REST exposure of Options Pages must be verified; a read-only custom endpoint
 returning only these approved fields may be needed.
@@ -67,9 +69,38 @@ publicly without authentication in all versions — verify), or a repeater on th
 settings Options Page (`primary_nav`, `footer_nav`: label, url, children).
 Decide after testing.
 
+## Services (JetEngine CPT `services`, REST base `services`)
+
+| Label | Name | Type | Req. | Notes / normalization |
+|---|---|---|---|---|
+| Title | (core) `title` | core | yes | → `Service.title` |
+| Slug | (core) `slug` | core | yes | |
+| Summary | `service_summary` | Textarea | yes | Plain text |
+| Highlights | `service_highlights` | Repeater (`text`) | no | → `string[]` |
+| Technologies | `service_technologies` | Repeater (`text`) or taxonomy | no | → `string[]` |
+| Order | (core) `menu_order` | core | no | Display order |
+
+## Projects (JetEngine CPT `projects`, REST base `projects`)
+
+| Label | Name | Type | Req. | Notes / normalization |
+|---|---|---|---|---|
+| Title | (core) `title` | core | yes | |
+| Slug | (core) `slug` | core | yes | Single segment, `/projekt/<slug>/` |
+| Summary | `project_summary` | Textarea | yes | |
+| Category | taxonomy `project_category` | Taxonomy (single) | yes | → `{ slug, label }` |
+| Tags | taxonomy `project_tag` or repeater | Taxonomy / Repeater | no | → `string[]` |
+| Industry | `project_industry` | Text | no | |
+| Challenge | `project_challenge` | Textarea | no | |
+| Highlights | `project_highlights` | Repeater (`text`) | no | → `string[]` |
+| Outcome | `project_outcome` | Text | no | Only stated, real results |
+| Links | `project_links` | Repeater (`label`, `url`) | no | → `Link[]`, `external: true` for absolute URLs |
+| Image | (core) `featured_media` | core | no | → `MediaAsset` (needs `_embed` or a media lookup — verify) |
+| Featured | `project_featured` | Switcher | no (off) | → boolean |
+| Order | (core) `menu_order` | core | no | → `order` |
+
 ## Later content types (only when required)
 
-Products, Services, Projects, Testimonials, Team Members, FAQs (CPTs);
+Products, Testimonials, Team Members, FAQs (CPTs);
 Materials, Colors, Accessories, Pricing Rules (CPT or CCT); Quote Requests
 (private CCT or private CPT, never publicly readable). Each gets a section in
 this document before implementation.

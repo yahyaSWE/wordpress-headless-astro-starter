@@ -1,13 +1,18 @@
-import type { Navigation, Page, Post, SiteSettings } from '@/types/content';
+import type { Navigation, Page, Post, Project, Service, SiteSettings } from '@/types/content';
 import { HOMEPAGE_SLUG, mockPages } from '../mock/pages';
 import { mockNavigation } from '../mock/navigation';
 import { mockPosts } from '../mock/posts';
+import { mockProjects } from '../mock/projects';
+import { mockServices } from '../mock/services';
 import { mockSiteSettings } from '../mock/settings';
 import { ContentSourceError } from '../errors';
 import {
+  assertUniqueSlugs,
   validateNavigation,
   validatePage,
   validatePost,
+  validateProject,
+  validateService,
   validateSiteSettings,
   type ValidationWarning,
 } from '../validation';
@@ -19,6 +24,8 @@ export interface MockContentData {
   posts: unknown[];
   navigation: unknown;
   settings: unknown;
+  services: unknown[];
+  projects: unknown[];
 }
 
 const defaultData: MockContentData = {
@@ -27,6 +34,8 @@ const defaultData: MockContentData = {
   posts: mockPosts,
   navigation: mockNavigation,
   settings: mockSiteSettings,
+  services: mockServices,
+  projects: mockProjects,
 };
 
 /**
@@ -53,7 +62,9 @@ export class MockContentProvider implements ContentProvider {
   }
 
   async getPages(): Promise<Page[]> {
-    return this.data.pages.map((page) => validatePage(page, this.warn));
+    const pages = this.data.pages.map((page) => validatePage(page, this.warn));
+    assertUniqueSlugs(pages, 'page');
+    return pages;
   }
 
   async getPosts(): Promise<Post[]> {
@@ -73,5 +84,22 @@ export class MockContentProvider implements ContentProvider {
 
   async getSiteSettings(): Promise<SiteSettings> {
     return validateSiteSettings(this.data.settings);
+  }
+
+  async getServices(): Promise<Service[]> {
+    const services = this.data.services.map((service) => validateService(service));
+    assertUniqueSlugs(services, 'service');
+    return services;
+  }
+
+  async getProjects(): Promise<Project[]> {
+    const projects = this.data.projects.map((project) => validateProject(project));
+    assertUniqueSlugs(projects, 'project');
+    return projects.sort((a, b) => a.order - b.order);
+  }
+
+  async getProject(slug: string): Promise<Project | null> {
+    const projects = await this.getProjects();
+    return projects.find((project) => project.slug === slug) ?? null;
   }
 }

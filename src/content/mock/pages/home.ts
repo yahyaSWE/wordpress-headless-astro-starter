@@ -6,40 +6,57 @@ export const homePage: Page = {
   title: 'Startsida',
   seo: {
     // The homepage uses the plain company name as title (see resolveSeo).
-    description: 'Exempelföretaget AB – platshållarinnehåll för den tekniska grunden.',
+    description:
+      'Konsult inom headless commerce och headless CMS. Snabba e-handlar, webbplatser och integrationer byggda för att växa.',
   },
   sections: [
     {
       id: 'hero',
       type: 'hero',
       variant: 'centered',
-      eyebrow: 'Teknisk grund',
-      title: 'En snabb, modulär webbplats byggd för att växa',
+      eyebrow: 'Headless commerce & headless CMS',
+      title: 'Snabba, flexibla e-handlar och webbplatser – byggda headless',
       description:
-        'Det här är platshållarinnehåll från den lokala mockdatan. Sektionerna renderas av samma komponenter som senare får innehåll från WordPress.',
+        'Jag hjälper företag att frikoppla webbplatsen från CMS och e-handelsplattform, så att den blir snabbare, enklare att vidareutveckla och smidig för redaktörerna att arbeta i.',
       actions: [
-        { label: 'Om oss', href: '/om-oss/', variant: 'primary' },
-        { label: 'Vanliga frågor', href: '#faq', variant: 'secondary' },
+        { label: 'Se projekt', href: '/projekt/', variant: 'primary' },
+        { label: 'Tjänster', href: '/tjanster/', variant: 'secondary' },
       ],
     },
     {
-      id: 'features',
+      id: 'tjanster',
+      type: 'services',
+      variant: 'cards',
+      title: 'Det här kan jag hjälpa till med',
+      action: { label: 'Läs mer om tjänsterna', href: '/tjanster/', variant: 'secondary' },
+    },
+    {
+      id: 'utvalda-projekt',
+      type: 'project-grid',
+      variant: 'grid',
+      title: 'Utvalda projekt',
+      intro: 'Ett urval av e-handlar, plattformar och appar som jag har byggt eller drivit.',
+      selection: 'featured',
+      limit: 6,
+      action: { label: 'Alla projekt', href: '/projekt/', variant: 'secondary' },
+    },
+    {
+      id: 'arbetssatt',
       type: 'features',
       variant: 'grid',
-      title: 'Byggd på tydliga principer',
-      intro: 'Exempel på en sektion med återanvändbara kort.',
+      title: 'Så arbetar jag',
       items: [
         {
-          title: 'Statiskt först',
-          description: 'Sidorna genereras som färdig HTML och kräver ingen server för att visas.',
+          title: 'Från idé till drift',
+          description: 'Arkitektur, utveckling, integrationer och vidareutveckling efter lansering – i samma händer.',
         },
         {
-          title: 'Oberoende av CMS',
-          description: 'Komponenterna läser normaliserade modeller, inte rå data från WordPress.',
+          title: 'Teknik efter behov',
+          description: 'Plattform och verktyg väljs efter vad verksamheten behöver, inte tvärtom.',
         },
         {
-          title: 'Tillgängligt som standard',
-          description: 'Semantisk HTML, synligt tangentbordsfokus och respekt för reducerad rörelse.',
+          title: 'Byggt för att växa',
+          description: 'Modulära lösningar som går att bygga vidare på när behoven förändras.',
         },
       ],
     },
@@ -49,13 +66,19 @@ export const homePage: Page = {
       title: 'Vanliga frågor',
       items: [
         {
-          question: 'Varifrån kommer innehållet?',
+          question: 'Vad betyder headless?',
           answer:
-            'Just nu från lokal mockdata i projektet. Senare hämtas samma struktur från WordPress och JetEngine.',
+            'Att presentationen – webbplatsen eller appen – är frikopplad från systemet där innehåll och produkter hanteras. Delarna pratar med varandra via API:er.',
         },
         {
-          question: 'Behövs JavaScript för att läsa sidan?',
-          answer: 'Nej. Innehållssidor fungerar helt utan JavaScript i webbläsaren.',
+          question: 'Kan vi behålla WordPress?',
+          answer:
+            'Ja. WordPress kan fungera som headless CMS där redaktörerna arbetar som vanligt, medan webbplatsen byggs som en snabb, fristående frontend.',
+        },
+        {
+          question: 'Passar headless alla?',
+          answer:
+            'Nej. För en enkel webbplats kan en traditionell lösning räcka. Headless lönar sig när prestanda, flera kanaler, integrationer eller skräddarsydd funktionalitet är viktiga.',
         },
       ],
     },
@@ -63,9 +86,9 @@ export const homePage: Page = {
       id: 'cta',
       type: 'cta',
       variant: 'emphasis',
-      title: 'Redo för nästa steg?',
-      description: 'Här kan en global uppmaning till handling placeras.',
-      actions: [{ label: 'Läs mer om oss', href: '/om-oss/', variant: 'secondary' }],
+      title: 'Har du ett projekt på gång?',
+      description: 'Berätta vad du vill bygga, så hör jag av mig.',
+      actions: [{ label: 'Kontakta mig', href: '/kontakt/', variant: 'primary' }],
     },
   ],
 };

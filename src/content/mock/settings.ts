@@ -1,29 +1,28 @@
 import type { SiteSettings } from '@/types/content';
 
-/** Placeholder business information. Not a real company. */
+/** Public business information, as published on the consultant's own portfolio. */
 export const mockSiteSettings: SiteSettings = {
-  companyName: 'Exempelföretaget AB',
+  companyName: 'Johan Blomdahl',
+  tagline: 'Konsult inom headless commerce och headless CMS',
+  structuredDataType: 'Person',
   contact: {
-    email: 'info@example.com',
-    phone: '+46 00 000 00 00',
+    email: 'johan.blomdahl90@gmail.com',
+    phone: '076-224 94 55',
   },
-  addresses: [
+  addresses: [],
+  openingHours: [],
+  socialLinks: [
     {
-      street: 'Exempelgatan 1',
-      postalCode: '000 00',
-      city: 'Exempelstad',
-      country: 'SE',
+      platform: 'linkedin',
+      url: 'https://www.linkedin.com/in/johan-blomdahl-359515235/',
+      label: 'Johan Blomdahl på LinkedIn',
     },
   ],
-  openingHours: [
-    { days: 'Mån–fre', hours: '08–17' },
-    { days: 'Lör–sön', hours: 'Stängt' },
-  ],
-  socialLinks: [],
   defaultSeo: {
-    titleTemplate: '%s | Exempelföretaget AB',
-    description: 'Platshållarbeskrivning för webbplatsen.',
+    titleTemplate: '%s | Johan Blomdahl',
+    description:
+      'Johan Blomdahl är konsult inom headless commerce och headless CMS och bygger snabba e-handlar, webbplatser och integrationer.',
   },
-  globalCta: { label: 'Kontakta oss', href: 'mailto:info@example.com', variant: 'primary' },
+  globalCta: { label: 'Kontakta mig', href: '/kontakt/', variant: 'primary' },
   legalLinks: [{ label: 'Integritetspolicy', href: '/integritetspolicy/' }],
 };

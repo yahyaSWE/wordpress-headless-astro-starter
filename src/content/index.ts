@@ -16,4 +16,5 @@ export const content = createContentProvider({
 });
 
 export type { ContentProvider } from './providers/types';
+export { getSectionData, selectProjects, selectServices, type SectionData } from './section-data';
 export { ContentSourceError, ContentValidationError } from './errors';

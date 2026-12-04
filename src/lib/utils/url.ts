@@ -12,3 +12,8 @@ export function absoluteUrl(pathOrUrl: string, site: URL): string {
 export function isExternalHref(href: string): boolean {
   return /^https?:\/\//i.test(href);
 }
+
+/** Public path for a project detail page. */
+export function projectPath(slug: string): string {
+  return pagePath(`projekt/${slug}`);
+}

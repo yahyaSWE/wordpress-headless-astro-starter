@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mockSiteSettings } from '@/content/mock/settings';
-import { breadcrumbJsonLd, serializeJsonLd } from '@/lib/seo/jsonld';
+import { breadcrumbJsonLd, serializeJsonLd, siteEntityJsonLd } from '@/lib/seo/jsonld';
 import { resolveCanonical, resolveSeo } from '@/lib/seo/resolve';
 import { pagePath } from '@/lib/utils/url';
 
@@ -28,14 +28,14 @@ describe('resolveSeo', () => {
 
   it('applies the title template and falls back to site defaults', () => {
     const seo = resolveSeo({ ...base, seo: {}, fallbackTitle: 'Om oss' });
-    expect(seo.title).toBe('Om oss | Exempelföretaget AB');
+    expect(seo.title).toBe('Om oss | Johan Blomdahl');
     expect(seo.description).toBe(mockSiteSettings.defaultSeo.description);
     expect(seo.noindex).toBe(false);
   });
 
   it('uses the company name on the homepage', () => {
     const seo = resolveSeo({ ...base, pathname: '/', seo: {}, fallbackTitle: 'Startsida', isHomepage: true });
-    expect(seo.title).toBe('Exempelföretaget AB');
+    expect(seo.title).toBe('Johan Blomdahl');
   });
 
   it('makes social images absolute', () => {
@@ -45,6 +45,19 @@ describe('resolveSeo', () => {
 });
 
 describe('JSON-LD', () => {
+  it('describes a sole consultant as a Person with job title and profiles', () => {
+    const data = siteEntityJsonLd(mockSiteSettings, site);
+    expect(data['@type']).toBe('Person');
+    expect(data.jobTitle).toBe(mockSiteSettings.tagline);
+    expect(data.sameAs).toEqual(mockSiteSettings.socialLinks.map((link) => link.url));
+    expect(data).not.toHaveProperty('logo');
+  });
+
+  it('defaults to Organization', () => {
+    const { structuredDataType: _ignored, ...settings } = mockSiteSettings;
+    expect(siteEntityJsonLd(settings, site)['@type']).toBe('Organization');
+  });
+
   it('escapes "<" so content cannot close the script tag', () => {
     expect(serializeJsonLd({ name: '</script><script>alert(1)</script>' })).not.toContain('<');
   });

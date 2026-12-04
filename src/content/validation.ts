@@ -1,8 +1,15 @@
 import type { z } from 'zod';
-import type { Navigation, Page, Post, SiteSettings } from '@/types/content';
+import type { Navigation, Page, Post, Project, Service, SiteSettings } from '@/types/content';
 import type { PageSection } from '@/types/sections';
 import { ContentValidationError } from './errors';
-import { navigationSchema, pageShellSchema, postSchema, siteSettingsSchema } from './schemas/content';
+import {
+  navigationSchema,
+  pageShellSchema,
+  postSchema,
+  projectSchema,
+  serviceSchema,
+  siteSettingsSchema,
+} from './schemas/content';
 import { sectionSchemas } from './schemas/sections';
 
 /**
@@ -88,4 +95,25 @@ export function validateNavigation(input: unknown): Navigation {
 
 export function validateSiteSettings(input: unknown): SiteSettings {
   return parseOrThrow(siteSettingsSchema, input, 'site settings');
+}
+
+export function validateService(input: unknown): Service {
+  return parseOrThrow(serviceSchema, input, 'service');
+}
+
+export function validateProject(input: unknown): Project {
+  return parseOrThrow(projectSchema, input, 'project');
+}
+
+/** Throws if two entries share a slug (they would collide as routes). */
+export function assertUniqueSlugs(entries: { slug: string }[], label: string): void {
+  const seen = new Set<string>();
+  const duplicates = new Set<string>();
+  for (const { slug } of entries) {
+    if (seen.has(slug)) duplicates.add(slug);
+    seen.add(slug);
+  }
+  if (duplicates.size > 0) {
+    throw new ContentValidationError(`Duplicate ${label} slugs`, [...duplicates]);
+  }
 }

@@ -55,7 +55,8 @@ interface diverge, `npm run check` fails.
 
 Pages are ordered lists of typed sections (`src/types/sections.ts`). The
 `SectionRenderer` maps each `type` to a component, with an exhaustive `never`
-check. Current types: `hero`, `rich-text`, `features`, `faq`, `cta`. Variants are
+check. Current types: `hero`, `rich-text`, `features`, `faq`, `cta`,
+`services`, `project-grid`, `contact`. Variants are
 predefined enums, mapped to Tailwind classes inside the component.
 
 ## Routing
@@ -63,13 +64,15 @@ predefined enums, mapped to Tailwind classes inside the component.
 | Route | Source |
 |---|---|
 | `/` | `content.getHomepage()` |
-| `/[...slug]/` | `content.getPages()` minus the homepage; supports nested slugs |
+| `/[...slug]/` | `content.getPages()` minus the homepage; supports nested slugs (Tjänster, Projekt, Om mig, Kontakt, Integritetspolicy) |
+| `/projekt/[slug]/` | `content.getProjects()` — project detail pages |
 | `/404.html` | Static, `noindex` |
 | `/robots.txt` | Generated endpoint, references the sitemap |
 | `/sitemap-index.xml` | `@astrojs/sitemap` |
 
-Blog (`/blogg/`), products (`/produkter/`), services (`/tjanster/`) and
-configurator routes are added with their features.
+Blog (`/blogg/`), products (`/produkter/`) and configurator routes are
+added with their features. Services are shown as a section on `/tjanster/`
+(no detail pages yet).
 
 ## SEO
 
@@ -77,7 +80,7 @@ configurator routes are added with their features.
   description, image) and resolves the canonical URL.
 - Canonical URLs always use `site` (`SITE_URL`); canonicals on another origin,
   such as the WordPress domain, are ignored.
-- JSON-LD: `Organization` on the homepage, `BreadcrumbList` on subpages. Only
+- JSON-LD: `Organization` or `Person` (per `SiteSettings.structuredDataType`) on the homepage, `BreadcrumbList` on subpages. Only
   data that exists in content is emitted. `<` is escaped in JSON-LD output.
 
 ## Target structure for later phases

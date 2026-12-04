@@ -1,0 +1,151 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Badge from '@/components/ui/Badge.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import { content } from '@/content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo/jsonld';
+import { pagePath, projectPath } from '@/lib/utils/url';
+import type { Project } from '@/types/content';
+
+/** One static page per project, at /projekt/<slug>/. */
+export const getStaticPaths = (async () => {
+  const projects = await content.getProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    // Wraps around so the last project links back to the first.
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+  next: Project | undefined;
+}
+
+const { project, next } = Astro.props;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const projectsPage = await content.getPage('projekt');
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Start', href: '/' },
+  ...(projectsPage ? [{ label: projectsPage.title, href: pagePath(projectsPage.slug) }] : []),
+  { label: project.title, href: projectPath(project.slug) },
+];
+const seo = { description: project.summary, image: project.image, ...project.seo };
+---
+
+<BaseLayout seo={seo} title={project.title} type="article" jsonLd={[breadcrumbJsonLd(breadcrumbs, site)]}>
+  <article>
+    <header class="bg-surface-muted pt-8 pb-12">
+      <Container>
+        <Breadcrumb items={breadcrumbs} />
+        <div class="mt-8 max-w-3xl">
+          <Badge tone="primary">{project.category.label}</Badge>
+          <h1 class="mt-4 text-4xl font-bold sm:text-5xl">{project.title}</h1>
+          <p class="mt-5 text-lg text-muted">{project.summary}</p>
+          {project.industry && <p class="mt-3 text-sm text-muted">Bransch: {project.industry}</p>}
+        </div>
+      </Container>
+    </header>
+
+    {
+      project.image && (
+        <Container class="-mt-4">
+          <img
+            src={project.image.url}
+            alt={project.image.alt}
+            width={project.image.width}
+            height={project.image.height}
+            class="w-full rounded-lg border border-border shadow-md"
+            decoding="async"
+          />
+        </Container>
+      )
+    }
+
+    <Container class="grid gap-12 py-section lg:grid-cols-[2fr_1fr]">
+      <div class="space-y-10">
+        {
+          project.challenge && (
+            <section aria-labelledby="utmaningen">
+              <h2 id="utmaningen" class="text-2xl font-bold">Utmaningen</h2>
+              <p class="mt-3 text-lg">{project.challenge}</p>
+            </section>
+          )
+        }
+        {
+          project.highlights.length > 0 && (
+            <section aria-labelledby="leverans">
+              <h2 id="leverans" class="text-2xl font-bold">Det här byggdes</h2>
+              <ul class="mt-4 list-disc space-y-2 pl-6 text-lg">
+                {project.highlights.map((highlight) => (
+                  <li>{highlight}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          project.outcome && (
+            <section aria-labelledby="resultat" class="rounded-lg bg-secondary p-6 text-on-secondary">
+              <h2 id="resultat" class="text-2xl font-bold text-on-secondary">Resultat</h2>
+              <p class="mt-2 text-lg">{project.outcome}</p>
+            </section>
+          )
+        }
+      </div>
+
+      <aside class="space-y-8" aria-label="Projektfakta">
+        {
+          project.tags.length > 0 && (
+            <div>
+              <h2 class="text-sm font-semibold tracking-wide text-muted uppercase">Teknik och fokus</h2>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <li>
+                    <Badge>{tag}</Badge>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        {
+          project.links.length > 0 && (
+            <div>
+              <h2 class="text-sm font-semibold tracking-wide text-muted uppercase">Länkar</h2>
+              <ul class="mt-3 space-y-2">
+                {project.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="text-primary underline underline-offset-2"
+                      {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
+                    >
+                      {link.label}
+                      {link.external && <span class="sr-only">(öppnas i ny flik)</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+    </Container>
+  </article>
+
+  <Container class="flex flex-wrap items-center justify-between gap-4 border-t border-border py-10">
+    {projectsPage && <a href={pagePath(projectsPage.slug)} class="font-medium text-primary hover:underline">← Alla projekt</a>}
+    {
+      next && next.slug !== project.slug && (
+        <Button href={projectPath(next.slug)} variant="secondary">
+          Nästa projekt: {next.title}
+        </Button>
+      )
+    }
+  </Container>
+</BaseLayout>

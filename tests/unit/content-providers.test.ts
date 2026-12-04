@@ -30,6 +30,8 @@ describe('MockContentProvider', () => {
       pages: [],
       navigation: { primary: [], footer: [] },
       settings: {},
+      services: [],
+      projects: [],
       posts: [
         { id: 'a', slug: 'aldre', title: 'Äldre', html: '', publishedAt: '2025-01-01T00:00:00Z', seo: {} },
         { id: 'b', slug: 'nyare', title: 'Nyare', html: '', publishedAt: '2026-01-01T00:00:00Z', seo: {} },
@@ -45,8 +47,49 @@ describe('MockContentProvider', () => {
       posts: [],
       navigation: { primary: [], footer: [] },
       settings: {},
+      services: [],
+      projects: [],
     });
     await expect(provider.getHomepage()).rejects.toThrow(ContentSourceError);
+  });
+});
+
+describe('MockContentProvider projects and services', () => {
+  const provider = new MockContentProvider();
+
+  it('returns validated projects sorted by order', async () => {
+    const projects = await provider.getProjects();
+    expect(projects.length).toBeGreaterThan(0);
+    const orders = projects.map((project) => project.order);
+    expect(orders).toEqual([...orders].sort((a, b) => a - b));
+  });
+
+  it('finds a project by slug and returns null for unknown slugs', async () => {
+    expect((await provider.getProject('offertdirekt'))?.title).toBe('Offertdirekt');
+    expect(await provider.getProject('finns-inte')).toBeNull();
+  });
+
+  it('never links to private source repositories', async () => {
+    const hrefs = (await provider.getProjects()).flatMap((project) => project.links.map((link) => link.href));
+    expect(hrefs.some((href) => href.includes('github.com'))).toBe(false);
+  });
+
+  it('rejects duplicate project slugs', async () => {
+    const project = (await provider.getProjects())[0];
+    const duplicated = new MockContentProvider({
+      homepageSlug: 'home',
+      pages: [],
+      posts: [],
+      navigation: { primary: [], footer: [] },
+      settings: {},
+      services: [],
+      projects: [project, { ...project, id: 'other' }],
+    });
+    await expect(duplicated.getProjects()).rejects.toThrow(/Duplicate project slugs/);
+  });
+
+  it('returns services', async () => {
+    expect((await provider.getServices()).map((service) => service.slug)).toContain('headless-commerce');
   });
 });
 

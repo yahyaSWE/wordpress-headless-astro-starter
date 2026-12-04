@@ -1,4 +1,5 @@
 ---
+import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import type { NavigationItem, SiteSettings } from '@/types/content';
 
@@ -9,7 +10,10 @@ interface Props {
 
 const { settings, items } = Astro.props;
 const currentPath = Astro.url.pathname;
-const isCurrent = (href: string) => href === currentPath;
+// Nested pages (e.g. /projekt/offertdirekt/) highlight their parent item.
+const isCurrent = (href: string) =>
+  href === currentPath || (href !== '/' && currentPath.startsWith(href));
+const cta = settings.globalCta;
 ---
 
 <header class="border-b border-border bg-background">
@@ -46,6 +50,13 @@ const isCurrent = (href: string) => href === currentPath;
                 </a>
               </li>
             ))}
+            {cta && (
+              <li>
+                <Button href={cta.href} variant={cta.variant} external={cta.external} class="min-h-10 px-4 py-2">
+                  {cta.label}
+                </Button>
+              </li>
+            )}
           </ul>
           {/* Mobile: native disclosure, no JavaScript required. Submenus come with the real navigation design. */}
           <details class="relative md:hidden">
@@ -64,6 +75,13 @@ const isCurrent = (href: string) => href === currentPath;
                   </a>
                 </li>
               ))}
+              {cta && (
+                <li class="mt-2 border-t border-border pt-2">
+                  <a href={cta.href} class="block rounded-sm px-3 py-2 font-semibold text-primary hover:bg-surface-muted">
+                    {cta.label}
+                  </a>
+                </li>
+              )}
             </ul>
           </details>
         </nav>

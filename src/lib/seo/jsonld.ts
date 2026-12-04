@@ -8,14 +8,20 @@ import { absoluteUrl } from '@/lib/utils/url';
 
 export type JsonLd = Record<string, unknown>;
 
-export function organizationJsonLd(settings: SiteSettings, site: URL): JsonLd {
+/**
+ * The entity behind the site: an Organization, or a Person for a sole
+ * consultant (SiteSettings.structuredDataType).
+ */
+export function siteEntityJsonLd(settings: SiteSettings, site: URL): JsonLd {
   const address = settings.addresses[0];
+  const isPerson = settings.structuredDataType === 'Person';
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': isPerson ? 'Person' : 'Organization',
     name: settings.companyName,
     url: absoluteUrl('/', site),
-    ...(settings.logo && { logo: absoluteUrl(settings.logo.url, site) }),
+    ...(isPerson && settings.tagline && { jobTitle: settings.tagline }),
+    ...(!isPerson && settings.logo && { logo: absoluteUrl(settings.logo.url, site) }),
     ...(settings.contact.email && { email: settings.contact.email }),
     ...(settings.contact.phone && { telephone: settings.contact.phone }),
     ...(address && {

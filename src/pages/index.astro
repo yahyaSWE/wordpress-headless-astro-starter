@@ -1,10 +1,10 @@
 ---
 import { content } from '@/content';
 import PageLayout from '@/layouts/PageLayout.astro';
-import { organizationJsonLd } from '@/lib/seo/jsonld';
+import { siteEntityJsonLd } from '@/lib/seo/jsonld';
 
 const [page, settings] = await Promise.all([content.getHomepage(), content.getSiteSettings()]);
 const site = Astro.site ?? new URL(Astro.url.origin);
 ---
 
-<PageLayout page={page} isHomepage jsonLd={[organizationJsonLd(settings, site)]} />
+<PageLayout page={page} isHomepage jsonLd={[siteEntityJsonLd(settings, site)]} />

@@ -10,9 +10,13 @@ A reusable, static-first Astro foundation for client websites. WordPress with
 Crocoblock JetEngine will become the headless CMS (and backend for forms and
 quote requests). Until then everything runs on typed local mock data.
 
-Current phase: **Phase 1 – technical foundation** (done). Do not start Phase 2+
-work (branding, product catalog, configurator, pricing, quotes, WordPress
-integration) without actual requirements.
+Current phase: **Phase 2 – website implementation (in progress).** The site is
+the owner's consultancy site (headless commerce and headless CMS) with services
+and a project portfolio, still on mock data. No final branding yet. Do not start
+configurator, pricing, quotes or WordPress integration without requirements.
+
+Content rule: project and business facts come from the owner. Never invent
+clients, years, results or links; never link private repositories.
 
 ## Stack
 
@@ -51,18 +55,20 @@ src/
     providers/     ContentProvider interface, mock + WordPress providers, factory
     schemas/       Zod schemas, typed against src/types (compiler catches drift)
     validation.ts  Validates provider output; drops invalid sections with warnings
+    section-data.ts Loads entries referenced by collection sections (services, projects)
     mock/          Local structured content (Swedish placeholder text)
   lib/
     wordpress/     REST client + core endpoints. All WordPress specifics stay here
     seo/           resolveSeo, canonical handling, JSON-LD builders
     utils/         URL helpers
   components/
-    ui/            Primitives: Button, Card, Container, SectionWrapper, Breadcrumb
+    ui/            Primitives: Button, Card, Container, SectionWrapper, Breadcrumb, Badge
+    projects/      ProjectCard
     layout/        Header, Footer
     sections/      One component per section type + SectionRenderer
     seo/           SeoHead, JsonLd
   layouts/         BaseLayout (html/head/header/footer), PageLayout (sections)
-  pages/           index, [...slug] (generic pages), 404, robots.txt
+  pages/           index, [...slug] (generic pages), projekt/[slug], 404, robots.txt
   styles/          global.css (Tailwind + token mapping), tokens.css
 tests/unit/        Vitest tests
 docs/              Architecture and integration docs

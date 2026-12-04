@@ -1,4 +1,4 @@
-import type { Navigation, Page, Post, SiteSettings } from '@/types/content';
+import type { Navigation, Page, Post, Project, Service, SiteSettings } from '@/types/content';
 
 /**
  * Read-only access to published content. Every implementation returns the
@@ -19,6 +19,11 @@ export interface ContentProvider {
   getPost(slug: string): Promise<Post | null>;
   getNavigation(): Promise<Navigation>;
   getSiteSettings(): Promise<SiteSettings>;
+  /** All services in display order. */
+  getServices(): Promise<Service[]>;
+  /** All published projects, sorted by `order`. */
+  getProjects(): Promise<Project[]>;
+  getProject(slug: string): Promise<Project | null>;
 }
 
 export type ContentSource = 'mock' | 'wordpress';

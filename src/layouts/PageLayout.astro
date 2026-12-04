@@ -2,6 +2,7 @@
 import SectionRenderer from '@/components/sections/SectionRenderer.astro';
 import Breadcrumb from '@/components/ui/Breadcrumb.astro';
 import Container from '@/components/ui/Container.astro';
+import { content, getSectionData } from '@/content';
 import type { BreadcrumbItem, JsonLd } from '@/lib/seo/jsonld';
 import type { Page } from '@/types/content';
 import BaseLayout from './BaseLayout.astro';
@@ -16,6 +17,7 @@ interface Props {
 const { page, isHomepage = false, breadcrumbs = [], jsonLd } = Astro.props;
 // A leading hero renders the <h1>; otherwise the page title does.
 const heroIsPageHeading = page.sections[0]?.type === 'hero';
+const sectionData = await getSectionData(content, page.sections);
 ---
 
 <BaseLayout seo={page.seo} title={page.title} isHomepage={isHomepage} jsonLd={jsonLd}>
@@ -27,5 +29,5 @@ const heroIsPageHeading = page.sections[0]?.type === 'hero';
       </Container>
     )
   }
-  <SectionRenderer sections={page.sections} />
+  <SectionRenderer sections={page.sections} data={sectionData} />
 </BaseLayout>

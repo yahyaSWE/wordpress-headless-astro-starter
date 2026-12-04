@@ -4,21 +4,28 @@
  * The `never` check makes the compiler flag any section type that has no
  * component (see src/types/sections.ts).
  *
+ * Collection sections get their entries from `data` (see getSectionData).
+ *
  * Heading rule: a hero placed first carries the page <h1>. Otherwise the
  * layout renders the <h1> (see PageLayout).
  */
+import { selectProjects, selectServices, type SectionData } from '@/content/section-data';
 import type { PageSection } from '@/types/sections';
+import ContactSection from './ContactSection.astro';
 import CtaSection from './CtaSection.astro';
 import FaqSection from './FaqSection.astro';
 import FeaturesSection from './FeaturesSection.astro';
 import HeroSection from './HeroSection.astro';
+import ProjectGridSection from './ProjectGridSection.astro';
 import RichTextSection from './RichTextSection.astro';
+import ServicesSection from './ServicesSection.astro';
 
 interface Props {
   sections: PageSection[];
+  data: SectionData;
 }
 
-const { sections } = Astro.props;
+const { sections, data } = Astro.props;
 
 function unhandledSection(section: never): never {
   throw new Error(`No component for section type "${(section as PageSection).type}"`);
@@ -38,6 +45,12 @@ function unhandledSection(section: never): never {
         return <FaqSection section={section} />;
       case 'cta':
         return <CtaSection section={section} />;
+      case 'services':
+        return <ServicesSection section={section} services={selectServices(section, data.services)} />;
+      case 'project-grid':
+        return <ProjectGridSection section={section} projects={selectProjects(section, data.projects)} />;
+      case 'contact':
+        return <ContactSection section={section} settings={data.settings} />;
       default:
         return unhandledSection(section);
     }
