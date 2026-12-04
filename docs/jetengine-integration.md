@@ -1,10 +1,9 @@
 # WordPress + JetEngine integration (Phase 4 plan)
 
-> Status: **content model configured, sample content entered, provider
-> implemented for projects, services and site settings (2026-12-04).** Site
-> settings need the headless-integration plugin installed. Pages, posts and
-> navigation are not implemented yet. "Verified" sections were checked against the
-> real site; everything else is still a plan to verify.
+> Status: **complete for the current site (2026-12-04).** Pages, navigation,
+> site settings, projects and services come from WordPress;
+> `CONTENT_SOURCE=wordpress npm run build` builds the whole site without
+> warnings. Posts (blog) are not implemented.
 
 ## Verified installation (public, unauthenticated reads, 2026-12-04)
 
@@ -110,8 +109,9 @@ All WordPress-specific code lives in:
 - `src/lib/wordpress/mappers/` — `shared.ts` (entity decoding, repeaters,
   switchers, embedded terms/media), `project.ts`, `service.ts`.
 - `src/content/providers/wordpress.provider.ts` — `getProjects`, `getProject`,
-  `getServices`, `getSiteSettings` implemented (one request each per build,
-  cached); pages, posts and navigation throw `ContentSourceError`.
+  `getServices`, `getSiteSettings`, `getPages`, `getPage`, `getHomepage`,
+  `getNavigation` implemented (one request per resource per build, cached);
+  `getPosts`/`getPost` throw `ContentSourceError`.
 
 Pipeline per entry: raw schema → mapper → `validateProject`/`validateService`.
 Entries that fail are skipped with a `[wordpress]` build warning (same policy
@@ -180,3 +180,13 @@ UI components and pages must not change when the provider is implemented.
   `/wp-json` or `/wp-content/uploads`).
 - Do not use Elementor, JetThemeCore, JetElements or JetEngine Listings for the
   frontend. Do not use ACF.
+
+## Plugin 1.1.0 (verified 2026-12-04)
+
+- `GET /wp-json/headless/v1/site-settings` → `schema_version: 2`, adds
+  `front_page_id` (0 when no static front page).
+- `GET /wp-json/headless/v1/navigation` → `{ schema_version: 1, primary, footer }`,
+  menu items `{ id, label, type, object, object_id, object_slug, url, new_tab, children }`.
+- Real responses: `tests/fixtures/wordpress/{site-settings,navigation,pages}.json`.
+- Not linted locally (no PHP available); verified by activating it on the
+  development site and reading both endpoints.

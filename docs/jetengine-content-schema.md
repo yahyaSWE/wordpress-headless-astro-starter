@@ -8,31 +8,36 @@
 Conventions: field names in `snake_case`, prefixed per content type where
 helpful. All fields listed are exposed to REST unless marked private.
 
-## Pages (WordPress core `page` + JetEngine meta box "Page sections")
+## Pages — configured (core `page` + JetEngine meta box "Sidinnehåll och SEO", `meta-1`)
 
-| Label | Name | Type | Req. | Default | Notes / normalization |
-|---|---|---|---|---|---|
-| Title | (core) `title` | core | yes | — | `title.rendered` → `Page.title` (decode entities) |
-| Slug | (core) `slug` + parent | core | yes | — | Build full path from parent chain → `Page.slug` |
-| Sections | `page_sections` | Repeater | no | `[]` | One row per section; `section_type` selects which sub-fields apply (conditional logic) |
-| ↳ Section type | `section_type` | Select | yes | — | `hero`, `rich-text`, `features`, `faq`, `cta` |
-| ↳ Anchor id | `section_id` | Text | no | `<type>-<index>` | Normalize to lowercase/hyphens |
-| ↳ Variant | `variant` | Select | no | first option | Options per type, see content-model.md |
-| ↳ Title | `title` | Text | depends | — | |
-| ↳ Eyebrow | `eyebrow` | Text | no | — | hero |
-| ↳ Description | `description` | Textarea | no | — | hero, cta |
-| ↳ Body | `body` | WYSIWYG | no | — | rich-text → sanitize → `html` |
-| ↳ Image | `image` | Media | no | — | → `MediaAsset` (url, alt, width, height) |
-| ↳ Buttons | `buttons` | Repeater (label, url, style, new tab) | no | `[]` | → `Button[]` |
-| ↳ Items | `items` | Repeater (title, text) | no | `[]` | features: `{title, description}`, faq: `{question, answer}` |
-| SEO title | `seo_title` | Text | no | — | Or mapped from SEO plugin |
-| SEO description | `seo_description` | Textarea | no | — | |
-| Social image | `seo_image` | Media | no | — | |
-| Noindex | `seo_noindex` | Switcher | no | off | |
+Pages are ordinary WordPress pages. Full path comes from the parent chain
+(`buildPagePaths`). The front page is Settings → Reading → static page; the
+plugin reports it as `front_page_id`.
 
-Open question: nested repeaters inside a repeater (buttons/items in sections).
-If not practical in JetEngine, use one-level fields (e.g. `button_1_*`) or
-related "Section" CPT entries ordered by a number field.
+| Label | Name | JetEngine type | Normalization → `Page` |
+|---|---|---|---|
+| SEO-titel | `seo_title` | Text | `seo.title` |
+| SEO-beskrivning | `seo_description` | Textarea | `seo.description` |
+| Dölj från sökmotorer | `seo_noindex` | Switcher (`"true"`/`"false"`) | `seo.noindex` |
+| Sidsektioner | `page_sections` | Repeater (rows below) | `sections` (see `mappers/page.ts`) |
+
+Repeater sub-fields (all strings in REST; lines separated by `\r\n`):
+
+| Label | Name | Type | Used by |
+|---|---|---|---|
+| Sektionstyp | `section_type` | Select: hero, rich-text, features, faq, cta, services, project-grid, contact | all |
+| Ankar-id | `section_id` | Text | all (default `<type>-<n>`, made unique and URL-safe) |
+| Variant | `variant` | Text | all (unknown values are dropped with a warning) |
+| Överrubrik | `eyebrow` | Text | hero |
+| Rubrik | `title` | Text | all |
+| Text / ingress | `description` | Textarea | hero, cta, contact; intro for features, services, project-grid |
+| Brödtext | `body` | WYSIWYG | rich-text (sanitized with sanitize-html) |
+| Punkter | `items` | Textarea, `Rubrik \| Text` per line | features, faq |
+| Knappar | `buttons` | Textarea, `Text \| /länk \| primary/secondary` per line | hero, cta; first button for services and project-grid |
+| Projekturval | `selection` | Text: `featured` / `all` | project-grid |
+| Max antal | `limit` | Number (REST: string) | project-grid |
+
+A page with no sections but with editor content becomes one `rich-text` section.
 
 ## Posts (WordPress core `post`)
 
@@ -64,12 +69,13 @@ exposes them via authenticated `/wp/v2/settings` — see
 Not yet modelled in WordPress: addresses, opening hours, logo, legal links,
 organization number. Add when needed (the Astro model already supports them).
 
-## Navigation
+## Navigation — configured (WordPress menus via plugin)
 
-Options: WordPress menus via a custom endpoint (core does not expose menus
-publicly without authentication in all versions — verify), or a repeater on the
-settings Options Page (`primary_nav`, `footer_nav`: label, url, children).
-Decide after testing.
+The plugin registers the menu locations "Huvudmeny (webbplats)" and "Sidfot
+(webbplats)" (Appearance → Menus). `GET /wp-json/headless/v1/navigation`
+returns both menus as trees. Page items become `pagePath()` routes (front page
+→ `/`), project items `/projekt/<slug>/`, custom links are used as entered (CMS
+origin stripped); taxonomy items are skipped with a warning.
 
 ## Services — configured (CPT `services`, REST `GET /wp/v2/services`)
 

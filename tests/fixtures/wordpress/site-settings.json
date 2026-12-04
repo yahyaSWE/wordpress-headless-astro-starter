@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "company_name": "Johan Blomdahl",
   "tagline": "",
   "contact_email": "",
@@ -8,11 +8,12 @@
   "seo_default_description": "",
   "seo_default_image": null,
   "global_cta": null,
-  "structured_data_type": "Organization",
+  "structured_data_type": "Person",
   "social_links": [
     {
       "platform": "linkedin",
       "url": "https://www.linkedin.com/in/johan-blomdahl-359515235/"
     }
-  ]
+  ],
+  "front_page_id": 14
 }

@@ -30,7 +30,7 @@ from `CONTENT_SOURCE` and `WORDPRESS_URL` (read via `astro:env/server`).
 | Provider | Status | Notes |
 |---|---|---|
 | `MockContentProvider` | Implemented | Serves `src/content/mock/*`, runs it through the same validation as CMS data |
-| `WordPressContentProvider` | Partial | Projects and services (tested against real responses) and site settings (via own plugin endpoint); pages, posts and navigation throw `ContentSourceError` |
+| `WordPressContentProvider` | Implemented (except posts) | Pages, navigation, site settings, projects and services, tested against real responses; posts throw `ContentSourceError` |
 
 The factory never falls back between sources. `CONTENT_SOURCE=wordpress`
 without `WORDPRESS_URL` — or with the stub provider — fails the build.

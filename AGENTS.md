@@ -10,10 +10,13 @@ A reusable, static-first Astro foundation for client websites. WordPress with
 Crocoblock JetEngine will become the headless CMS (and backend for forms and
 quote requests). Until then everything runs on typed local mock data.
 
-Current phase: **Phase 2 – website implementation (in progress).** The site is
-the owner's consultancy site (headless commerce and headless CMS) with services
-and a project portfolio, still on mock data. No final branding yet. Do not start
-configurator, pricing, quotes or WordPress integration without requirements.
+Current phase: **Phase 2/4 – website on WordPress.** The site is the owner's
+consultancy site (headless commerce and headless CMS) with services and a
+project portfolio. All content can come from WordPress + JetEngine
+(`CONTENT_SOURCE=wordpress`); mock data stays as the default for development.
+No final branding yet. Do not start configurator, pricing or quotes without
+requirements. The WordPress content model is documented in
+`docs/jetengine-content-schema.md`.
 
 Content rule: project and business facts come from the owner. Never invent
 clients, years, results or links; never link private repositories.
@@ -72,7 +75,7 @@ src/
   layouts/         BaseLayout (html/head/header/footer), PageLayout (sections)
   pages/           index, [...slug] (generic pages), projekt/[slug], 404, robots.txt
   styles/          global.css (Tailwind + token mapping), tokens.css
-wordpress/plugins/headless-integration/  Read-only REST endpoints (site settings); PHP
+wordpress/plugins/headless-integration/  Read-only REST endpoints (site settings, navigation); PHP
 tests/unit/        Vitest tests (WordPress ones use tests/fixtures/wordpress/)
 tests/integration/ Live CMS tests, skipped unless WORDPRESS_URL is set
 docs/              Architecture and integration docs

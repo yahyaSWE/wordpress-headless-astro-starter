@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "primary": [
+    {
+      "id": 29,
+      "label": "Tjänster",
+      "type": "post_type",
+      "object": "page",
+      "object_id": 17,
+      "object_slug": "tjanster",
+      "url": "https://cms.example.test/tjanster/",
+      "new_tab": false,
+      "children": []
+    },
+    {
+      "id": 30,
+      "label": "Projekt",
+      "type": "post_type",
+      "object": "page",
+      "object_id": 19,
+      "object_slug": "projekt",
+      "url": "https://cms.example.test/projekt/",
+      "new_tab": false,
+      "children": []
+    },
+    {
+      "id": 31,
+      "label": "Om mig",
+      "type": "post_type",
+      "object": "page",
+      "object_id": 21,
+      "object_slug": "om-mig",
+      "url": "https://cms.example.test/om-mig/",
+      "new_tab": false,
+      "children": []
+    }
+  ],
+  "footer": [
+    {
+      "id": 32,
+      "label": "Tjänster",
+      "type": "post_type",
+      "object": "page",
+      "object_id": 17,
+      "object_slug": "tjanster",
+      "url": "https://cms.example.test/tjanster/",
+      "new_tab": false,
+      "children": []
+    },
+    {
+      "id": 33,
+      "label": "Projekt",
+      "type": "post_type",
+      "object": "page",
+      "object_id": 19,
+      "object_slug": "projekt",
+      "url": "https://cms.example.test/projekt/",
+      "new_tab": false,
+      "children": []
+    },
+    {
+      "id": 34,
+      "label": "Om mig",
+      "type": "post_type",
+      "object": "page",
+      "object_id": 21,
+      "object_slug": "om-mig",
+      "url": "https://cms.example.test/om-mig/",
+      "new_tab": false,
+      "children": []
+    },
+    {
+      "id": 35,
+      "label": "Kontakt",
+      "type": "post_type",
+      "object": "page",
+      "object_id": 23,
+      "object_slug": "kontakt",
+      "url": "https://cms.example.test/kontakt/",
+      "new_tab": false,
+      "children": []
+    },
+    {
+      "id": 36,
+      "label": "Integritetspolicy",
+      "type": "post_type",
+      "object": "page",
+      "object_id": 25,
+      "object_slug": "integritetspolicy",
+      "url": "https://cms.example.test/integritetspolicy/",
+      "new_tab": false,
+      "children": []
+    }
+  ]
+}
