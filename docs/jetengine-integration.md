@@ -1,8 +1,9 @@
 # WordPress + JetEngine integration (Phase 4 plan)
 
 > Status: **content model configured, sample content entered, provider
-> implemented for projects and services (2026-12-04).** Pages, posts,
-> navigation and site settings are not implemented yet. "Verified" sections were checked against the
+> implemented for projects, services and site settings (2026-12-04).** Site
+> settings need the headless-integration plugin installed. Pages, posts and
+> navigation are not implemented yet. "Verified" sections were checked against the
 > real site; everything else is still a plan to verify.
 
 ## Verified installation (public, unauthenticated reads, 2026-12-04)
@@ -63,17 +64,27 @@ by `cms.example.test`):
 Recommended request for projects:
 `GET /wp/v2/projects?per_page=100&orderby=menu_order&order=asc&_embed=wp:term,wp:featuredmedia`
 
-### Site settings are not publicly readable
+### Site settings: own read-only endpoint
 
-The options page fields have "Show in Rest API" enabled, but this exposes them
-only through core `GET /wp/v2/settings`, which requires `manage_options`
-(returns **401** without auth). For the public build there are two options:
+JetEngine exposes options-page fields only through core `GET /wp/v2/settings`,
+which requires `manage_options` (401 without auth). The plugin
+`wordpress/plugins/headless-integration` adds:
 
-1. Small read-only plugin endpoint (preferred), e.g.
-   `GET /wp-json/headless/v1/site-settings`, returning only the approved
-   public fields, with `permission_callback => '__return_true'`.
-2. Authenticated build-time request with an Application Password stored as a
-   CI secret (exposes admin-level credentials to CI; less preferred).
+`GET /wp-json/headless/v1/site-settings` — public, read-only, allow-listed
+fields only, sanitized in PHP. Contract and install steps:
+`wordpress/plugins/headless-integration/readme.md`.
+
+- The plugin reads values with `jet_engine()->listings->data->get_option('site-settings::<field>')`
+  (JetEngine author's documented method), falling back to the default array
+  storage `get_option('site-settings')`.
+- Astro side: `wpSiteSettingsSchema` (checks `schema_version: 1`),
+  `mappers/site-settings.ts`, `WordPressContentProvider.getSiteSettings()`.
+  An invalid or missing response **fails the build** (settings are needed on
+  every page).
+- Not managed in WordPress yet (empty lists): addresses, opening hours, legal links.
+- Status: written and unit-tested against a contract fixture written from the
+  plugin source. **Not yet installed or verified on the real site.** PHP was not
+  linted locally (no PHP/Docker available at the time).
 
 ### Still to do in WordPress
 
@@ -94,8 +105,8 @@ All WordPress-specific code lives in:
 - `src/lib/wordpress/mappers/` — `shared.ts` (entity decoding, repeaters,
   switchers, embedded terms/media), `project.ts`, `service.ts`.
 - `src/content/providers/wordpress.provider.ts` — `getProjects`, `getProject`,
-  `getServices` implemented (one request per collection per build, cached);
-  all other methods throw `ContentSourceError`.
+  `getServices`, `getSiteSettings` implemented (one request each per build,
+  cached); pages, posts and navigation throw `ContentSourceError`.
 
 Pipeline per entry: raw schema → mapper → `validateProject`/`validateService`.
 Entries that fail are skipped with a `[wordpress]` build warning (same policy

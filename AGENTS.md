@@ -71,6 +71,7 @@ src/
   layouts/         BaseLayout (html/head/header/footer), PageLayout (sections)
   pages/           index, [...slug] (generic pages), projekt/[slug], 404, robots.txt
   styles/          global.css (Tailwind + token mapping), tokens.css
+wordpress/plugins/headless-integration/  Read-only REST endpoints (site settings); PHP
 tests/unit/        Vitest tests (WordPress ones use tests/fixtures/wordpress/)
 tests/integration/ Live CMS tests, skipped unless WORDPRESS_URL is set
 docs/              Architecture and integration docs

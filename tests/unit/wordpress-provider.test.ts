@@ -66,7 +66,7 @@ describe('WordPressContentProvider', () => {
   });
 
   it('fails clearly for parts that are not implemented yet', async () => {
-    await expect(provider(fixtureServer()).getSiteSettings()).rejects.toThrow(ContentSourceError);
+    await expect(provider(fixtureServer()).getNavigation()).rejects.toThrow(ContentSourceError);
   });
 
   it('surfaces HTTP errors instead of returning empty data', async () => {

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "company_name": "Exempel AB",
+  "tagline": "Konsult inom headless commerce",
+  "contact_email": "info@example.com",
+  "contact_phone": "+46 00 000 00 00",
+  "seo_title_template": "%s | Exempel AB",
+  "seo_default_description": "Beskrivning med &amp; tecken.",
+  "seo_default_image": { "url": "https://cms.example.test/wp-content/uploads/og.jpg", "alt": "Bild", "width": 1200, "height": 630 },
+  "global_cta": { "label": "Kontakta mig", "url": "/kontakt/" },
+  "structured_data_type": "Person",
+  "social_links": [
+    { "platform": "linkedin", "url": "https://www.linkedin.com/in/example/" },
+    { "platform": "mastodon", "url": "https://mastodon.example/@example" }
+  ]
+}

@@ -4,9 +4,16 @@ import type { WordPressClient } from '@/lib/wordpress/client';
 import { wpEndpoints } from '@/lib/wordpress/endpoints';
 import { mapWordPressProject } from '@/lib/wordpress/mappers/project';
 import { mapWordPressService } from '@/lib/wordpress/mappers/service';
-import { wpProjectSchema, wpServiceSchema } from '@/lib/wordpress/schemas';
+import { mapWordPressSiteSettings } from '@/lib/wordpress/mappers/site-settings';
+import { wpProjectSchema, wpServiceSchema, wpSiteSettingsSchema } from '@/lib/wordpress/schemas';
 import { ContentSourceError, ContentValidationError } from '../errors';
-import { assertUniqueSlugs, validateProject, validateService, type ValidationWarning } from '../validation';
+import {
+  assertUniqueSlugs,
+  validateProject,
+  validateService,
+  validateSiteSettings,
+  type ValidationWarning,
+} from '../validation';
 import type { ContentProvider } from './types';
 
 const defaultWarn: ValidationWarning = (message) => console.warn(`[wordpress] ${message}`);
@@ -17,9 +24,10 @@ const defaultWarn: ValidationWarning = (message) => console.warn(`[wordpress] ${
  *   client.getAll  →  raw schema (lib/wordpress/schemas)  →  mapper  →  validation.ts  →  model
  *
  * Implemented: services and projects (formats verified, see
- * docs/jetengine-integration.md). Not implemented yet: pages, posts,
- * navigation and site settings — those methods throw, so a full
- * CONTENT_SOURCE=wordpress build fails loudly instead of mixing in mock data.
+ * docs/jetengine-integration.md) and site settings (via the headless-integration
+ * plugin). Not implemented yet: pages, posts and navigation — those methods
+ * throw, so a full CONTENT_SOURCE=wordpress build fails loudly instead of
+ * mixing in mock data.
  *
  * Entries that fail validation (for example a project without category) are
  * skipped with a build warning, like invalid page sections.
@@ -27,6 +35,7 @@ const defaultWarn: ValidationWarning = (message) => console.warn(`[wordpress] ${
 export class WordPressContentProvider implements ContentProvider {
   private projectsRequest?: Promise<Project[]>;
   private servicesRequest?: Promise<Service[]>;
+  private settingsRequest?: Promise<SiteSettings>;
 
   constructor(
     private readonly client: WordPressClient,
@@ -121,8 +130,22 @@ export class WordPressContentProvider implements ContentProvider {
     return this.notImplemented('getNavigation');
   }
 
-  async getSiteSettings(): Promise<SiteSettings> {
-    return this.notImplemented('getSiteSettings');
+  /**
+   * Site settings are required on every page, so unlike collection entries an
+   * invalid response fails the build (ContentValidationError).
+   */
+  getSiteSettings(): Promise<SiteSettings> {
+    this.settingsRequest ??= this.client.get(wpEndpoints.siteSettings).then(({ data }) => {
+      const raw = wpSiteSettingsSchema.safeParse(data);
+      if (!raw.success) {
+        throw new ContentValidationError(
+          'Unexpected response from /headless/v1/site-settings (is the headless-integration plugin active and up to date?)',
+          raw.error.issues.map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`),
+        );
+      }
+      return validateSiteSettings(mapWordPressSiteSettings(raw.data));
+    });
+    return this.settingsRequest;
   }
 }
 

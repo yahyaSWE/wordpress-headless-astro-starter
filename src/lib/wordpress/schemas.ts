@@ -78,3 +78,31 @@ export type WpProject = z.infer<typeof wpProjectSchema>;
 export type WpService = z.infer<typeof wpServiceSchema>;
 export type WpRepeater = z.infer<typeof wpRepeaterSchema>;
 export type WpTerm = z.infer<typeof wpTermSchema>;
+
+/**
+ * GET /headless/v1/site-settings from our own plugin
+ * (wordpress/plugins/headless-integration). This is a contract we define, so
+ * the schema is strict about the version.
+ */
+export const wpSiteSettingsSchema = z.object({
+  schema_version: z.literal(1),
+  company_name: z.string(),
+  tagline: z.string(),
+  contact_email: z.string(),
+  contact_phone: z.string(),
+  seo_title_template: z.string(),
+  seo_default_description: z.string(),
+  seo_default_image: z
+    .object({
+      url: z.string(),
+      alt: z.string(),
+      width: z.number().nullable(),
+      height: z.number().nullable(),
+    })
+    .nullable(),
+  global_cta: z.object({ label: z.string(), url: z.string() }).nullable(),
+  structured_data_type: z.enum(['Organization', 'Person']),
+  social_links: z.array(z.object({ platform: z.string(), url: z.string() })),
+});
+
+export type WpSiteSettings = z.infer<typeof wpSiteSettingsSchema>;

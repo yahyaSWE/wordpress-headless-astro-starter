@@ -30,3 +30,10 @@ describe.skipIf(!baseUrl)('WordPress live API', () => {
     expect((await liveProvider().getServices()).length).toBeGreaterThan(0);
   });
 });
+
+describe.skipIf(!baseUrl)('WordPress live API: headless-integration plugin', () => {
+  it('returns valid site settings (fails with 404 until the plugin is active)', async () => {
+    const settings = await liveProvider().getSiteSettings();
+    expect(settings.companyName).not.toBe('');
+  });
+});

@@ -15,6 +15,8 @@ export const wpEndpoints = {
   // JetEngine taxonomies (verified)
   projectCategories: '/wp/v2/project_category',
   projectTags: '/wp/v2/project_tag',
+  // Own plugin: wordpress/plugins/headless-integration
+  siteSettings: '/headless/v1/site-settings',
 } as const;
 
 /** WordPress core caps `per_page` at 100. */
