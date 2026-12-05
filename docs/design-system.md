@@ -61,11 +61,11 @@ components) for every foreground/background pair you change.
 | `ui/Button` | Link styled as button: `primary` (filled), `secondary` (text link), `ink` (header); `inverse` turns them into the yellow marker / light link on dark or blue |
 | `ui/ContentImage` | CMS images through `astro:assets` (downloaded at build time); local images as plain `<img>` |
 | `ui/Card`, `ui/Badge`, `ui/Breadcrumb` | Surfaces, small labels, breadcrumb trail with `aria-current` |
-| `layout/Header` | Name, primary nav and global CTA; wraps on narrow screens (no menu button) |
+| `layout/Header` | Logo, name and primary nav; wraps on narrow screens (no menu button). The global CTA from site settings is not shown in the header; it is the fallback for contact links |
 | `layout/Footer` | Dark footer: name, tagline, footer + legal links, copyright line |
 | `services/ServiceRows` | Services as rows (name + technologies, lead + description) |
 | `projects/CaseRow`, `projects/ProjectCard` | Project as case row (with a folded corner in the project's `accent` color, `--case-*` tokens) / card |
-| `layout/Monogram` | JB monogram logo in the header: inline SVG outlines from Great Vibes (OFL 1.1), `currentColor`. Shown when no logo image is set in site settings |
+| Header logo | "JB" in the Nabla color font (OFL 1.1), subset to J and B (`public/fonts/nabla-jb.woff2`, utility `font-logo`). Shown when no logo image is set in site settings |
 
 Section variants used by the design: hero `split` / `index` / `centered`,
 features `facts` / `split` / `columns` / `steps`, `offers` `panels` /

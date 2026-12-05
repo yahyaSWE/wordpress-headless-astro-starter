@@ -2,6 +2,18 @@
 @import './tokens.css';
 
 /*
+ * Logo typeface: Nabla (SIL OFL 1.1, public/fonts/nabla-OFL.txt), a COLRv1
+ * color font with an SVG fallback table. Subset to the glyphs "J" and "B"
+ * with fontTools, so only the logo uses it (5 KB).
+ */
+@font-face {
+  font-family: 'Nabla JB';
+  src: url('/fonts/nabla-jb.woff2') format('woff2');
+  font-display: block;
+  unicode-range: U+0042, U+004A;
+}
+
+/*
  * Map design tokens to Tailwind utilities. `inline` keeps the var() reference
  * so overriding a token in tokens.css re-themes every utility.
  */
@@ -37,6 +49,7 @@
 
   --font-body: var(--typeface-body);
   --font-heading: var(--typeface-heading);
+  --font-logo: 'Nabla JB', var(--typeface-heading);
 
   --text-display: var(--type-display);
   --text-display--line-height: var(--type-display-leading);
