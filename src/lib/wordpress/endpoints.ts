@@ -12,6 +12,7 @@ export const wpEndpoints = {
   // JetEngine CPTs (verified)
   projects: '/wp/v2/projects',
   services: '/wp/v2/services',
+  offers: '/wp/v2/offers',
   // JetEngine taxonomies (verified)
   projectCategories: '/wp/v2/project_category',
   projectTags: '/wp/v2/project_tag',

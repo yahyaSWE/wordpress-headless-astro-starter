@@ -1,0 +1,169 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import ServiceRows from '@/components/services/ServiceRows.astro';
+import type { Offer, Service } from '@/types/content';
+import type { OffersSection } from '@/types/sections';
+
+/**
+ * Ways to engage. `panels` (default) shows the offers side by side;
+ * `detailed` renders one full section per offer, anchored by its slug
+ * (#cto, #utvecklare), with price, responsibilities and fit. The section's
+ * own id is not rendered in that variant: each offer is its own anchor.
+ */
+interface Props {
+  section: OffersSection;
+  offers: Offer[];
+  /** Services listed under offers with `showServices`. */
+  services: Service[];
+  /** Where the offers' contact actions point (the page's contact panel, or the global CTA). */
+  contactHref: string;
+}
+
+const { section, offers, services, contactHref } = Astro.props;
+const detailed = section.variant === 'detailed';
+const headingId = section.title ? `${section.id}-heading` : undefined;
+---
+
+{
+  offers.length > 0 &&
+    (detailed ? (
+      <>
+        {offers.map((offer) => {
+          const dark = offer.tone === 'dark';
+          const offerHeadingId = `${offer.slug}-heading`;
+          const hasDetails = offer.responsibilities.length > 0 || offer.fits.length > 0 || offer.note;
+          return (
+            <SectionWrapper id={offer.slug} tone={dark ? 'inverse' : 'default'} labelledBy={offerHeadingId}>
+              <Container class="flex flex-col gap-14">
+                <div class="flex flex-wrap items-start gap-x-16 gap-y-8">
+                  <div class="flex min-w-0 flex-[1.2_1_32.5rem] flex-col gap-5">
+                    <h2 id={offerHeadingId} class="text-heading-xl">
+                      {offer.title}
+                    </h2>
+                    <p class:list={['max-w-[30em] text-[1.3125rem] leading-[1.55]', dark ? 'text-inverse-muted' : 'text-secondary-text']}>
+                      {offer.lead ?? offer.summary}
+                    </p>
+                  </div>
+                  {(offer.price || offer.actionLabel) && (
+                    <div
+                      class:list={[
+                        'flex min-w-0 flex-[1_1_21.25rem] flex-col gap-2.5 rounded-md p-8',
+                        dark ? 'bg-surface-inverse-raised' : 'bg-surface',
+                      ]}
+                    >
+                      {offer.price && (
+                        <>
+                          <p class:list={['text-meta', dark ? 'text-inverse-muted' : 'text-muted']}>Pris</p>
+                          <p class="text-[2.5rem] leading-none font-bold tracking-[-0.03em]">{offer.price}</p>
+                        </>
+                      )}
+                      {offer.priceNote && (
+                        <p class:list={['text-body', dark ? 'text-inverse-muted' : 'text-secondary-text']}>{offer.priceNote}</p>
+                      )}
+                      {offer.actionLabel && (
+                        <div class="mt-3">
+                          <Button href={contactHref} inverse={dark}>
+                            {offer.actionLabel}
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {hasDetails && (
+                  <div class="flex flex-wrap gap-x-16 gap-y-10">
+                    {offer.responsibilities.length > 0 && (
+                      <div class="flex min-w-0 flex-[1.2_1_32.5rem] flex-col">
+                        <h3 class="mb-3 text-[1.375rem]">Det här tar jag ansvar för</h3>
+                        <dl class:list={['border-b', dark ? 'border-border-inverse' : 'border-border']}>
+                          {offer.responsibilities.map((item) => (
+                            <div class:list={['flex flex-wrap gap-x-8 gap-y-1.5 border-t py-5', dark ? 'border-border-inverse' : 'border-border']}>
+                              <dt class="flex-[1_1_12.5rem] text-xl font-semibold">{item.title}</dt>
+                              <dd class:list={['flex-[1.6_1_16.25rem] text-body', dark ? 'text-inverse-muted' : 'text-secondary-text']}>
+                                {item.description}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    )}
+                    {(offer.fits.length > 0 || offer.note) && (
+                      <div class="flex min-w-0 flex-[1_1_21.25rem] flex-col gap-4">
+                        {offer.fits.length > 0 && <h3 class="text-[1.375rem]">Passar när</h3>}
+                        {offer.fits.map((fit) => (
+                          <p class:list={['text-lg', dark ? 'text-inverse-muted' : 'text-secondary-text']}>{fit}</p>
+                        ))}
+                        {offer.note && (
+                          <p
+                            class:list={[
+                              'mt-3 border-t pt-4 text-meta leading-normal',
+                              dark ? 'border-border-inverse text-inverse-muted' : 'border-border text-secondary-text',
+                            ]}
+                          >
+                            {offer.note}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {offer.showServices && services.length > 0 && <ServiceRows services={services} />}
+              </Container>
+            </SectionWrapper>
+          );
+        })}
+      </>
+    ) : (
+      <SectionWrapper id={section.id} labelledBy={headingId}>
+        <Container class="flex flex-col gap-5">
+          {section.title && (
+            <h2 id={headingId} class="mb-3 text-[clamp(1.875rem,3.4vw,2.75rem)] tracking-[-0.03em]">
+              {section.title}
+            </h2>
+          )}
+          {section.intro && <p class="max-w-[40rem] text-lead text-secondary-text">{section.intro}</p>}
+          <ul class="flex flex-wrap gap-5">
+            {offers.map((offer) => {
+              const dark = offer.tone === 'dark';
+              return (
+                <li
+                  class:list={[
+                    'flex min-w-0 flex-[1_1_28.75rem] flex-col gap-4.5 rounded-md p-7 sm:p-11',
+                    dark ? 'bg-surface-inverse text-inverse' : 'bg-surface',
+                  ]}
+                >
+                  <h3 class="text-title-lg">{offer.title}</h3>
+                  <p class:list={['text-body-lg leading-normal', dark ? 'text-inverse-muted' : 'text-secondary-text']}>{offer.summary}</p>
+                  {offer.points.length > 0 && (
+                    <ul class:list={['mt-2 border-t', dark ? 'border-border-inverse' : 'border-border']}>
+                      {offer.points.map((point) => (
+                        <li class:list={['border-b py-3.5 text-body', dark ? 'border-border-inverse' : 'border-border']}>{point}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {offer.actionLabel && (
+                    <div class="mt-auto">
+                      <Button href={contactHref} variant="secondary" inverse={dark}>
+                        {offer.actionLabel}
+                      </Button>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          {section.action && (
+            <div>
+              <Button href={section.action.href} variant={section.action.variant ?? 'secondary'} external={section.action.external}>
+                {section.action.label}
+              </Button>
+            </div>
+          )}
+        </Container>
+      </SectionWrapper>
+    ))
+}

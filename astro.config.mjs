@@ -9,7 +9,11 @@ import tailwindcss from '@tailwindcss/vite';
 // astro.config.mjs runs before astro:env is available, so SITE_URL is read
 // with Vite's loadEnv. It is the public Astro origin used for canonical URLs,
 // the sitemap and Open Graph — never the WordPress CMS domain.
-const { SITE_URL } = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), '');
+const { SITE_URL, WORDPRESS_URL } = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), '');
+
+// Images from the CMS are downloaded and optimized at build time
+// (src/components/ui/ContentImage.astro), so only that host is allowed.
+const imageDomains = WORDPRESS_URL ? [new URL(WORDPRESS_URL).hostname] : [];
 
 // https://astro.build/config
 export default defineConfig({
@@ -20,6 +24,10 @@ export default defineConfig({
   trailingSlash: 'always',
   build: {
     format: 'directory',
+  },
+
+  image: {
+    domains: imageDomains,
   },
 
   integrations: [react(), sitemap()],

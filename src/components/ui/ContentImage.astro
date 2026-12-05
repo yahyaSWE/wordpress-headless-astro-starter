@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import type { MediaAsset } from '@/types/content';
+
+/**
+ * Renders a content image. Remote images (from the CMS) go through
+ * astro:assets: they are downloaded and optimized at build time, so the
+ * built HTML never links to the CMS host (the deploy workflow checks this).
+ * The CMS host must be listed in `image.domains` (astro.config.mjs).
+ * Root-relative images (mock data in public/) are served as they are.
+ */
+interface Props {
+  image: MediaAsset;
+  /** Override the asset's alt text, e.g. "" when the image is decorative here. */
+  alt?: string;
+  /** Rendered width in CSS pixels at the largest layout size. */
+  width: number;
+  sizes?: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'auto';
+}
+
+const { image, alt = image.alt, width, sizes, class: className, loading = 'lazy', fetchpriority } = Astro.props;
+const isRemote = /^https?:\/\//i.test(image.url);
+const height = image.width && image.height ? Math.round((width * image.height) / image.width) : undefined;
+---
+
+{
+  isRemote ? (
+    height ? (
+      <Image
+        src={image.url}
+        alt={alt}
+        width={width}
+        height={height}
+        widths={[Math.round(width / 2), width, width * 2]}
+        sizes={sizes ?? `(min-width: ${width}px) ${width}px, 100vw`}
+        class={className}
+        loading={loading}
+        fetchpriority={fetchpriority}
+        decoding="async"
+      />
+    ) : (
+      <Image src={image.url} alt={alt} inferSize width={width} class={className} loading={loading} fetchpriority={fetchpriority} decoding="async" />
+    )
+  ) : (
+    <img
+      src={image.url}
+      alt={alt}
+      width={image.width}
+      height={image.height}
+      class={className}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding="async"
+    />
+  )
+}

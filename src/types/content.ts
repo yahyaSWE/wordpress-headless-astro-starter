@@ -25,6 +25,8 @@ export type ButtonVariant = 'primary' | 'secondary';
 
 export interface Button extends Link {
   variant?: ButtonVariant;
+  /** Short supporting text, e.g. a price next to a jump link. */
+  note?: string;
 }
 
 export interface Page {
@@ -114,6 +116,8 @@ export interface SiteSettings {
   structuredDataType?: 'Organization' | 'Person';
   /** Short professional title, e.g. "Konsult inom headless commerce". */
   tagline?: string;
+  /** Current availability, e.g. "Tar in ett fåtal nya uppdrag från januari 2027". */
+  availability?: string;
 }
 
 /** Offered service. Future JetEngine CPT "services". */
@@ -127,6 +131,44 @@ export interface Service {
   highlights: string[];
   /** Technologies or platforms commonly used. */
   technologies: string[];
+  /** One-sentence value statement shown prominently in detailed lists. */
+  lead?: string;
+  /** Longer description of what the service includes. */
+  description?: string;
+}
+
+/**
+ * A way to engage the consultant (e.g. "Som CTO", "Som utvecklare").
+ * JetEngine CPT "offers".
+ */
+export interface Offer {
+  id: string;
+  /** Single segment; also the anchor id on the offer page (#cto). */
+  slug: string;
+  title: string;
+  /** One or two sentences for the overview panels. */
+  summary: string;
+  /** Longer introduction for the detailed view. Falls back to summary. */
+  lead?: string;
+  /** Short bullet list for the overview panels. */
+  points: string[];
+  /** Display price, e.g. "850–1 200 kr/h". */
+  price?: string;
+  priceNote?: string;
+  /** "Det här tar jag ansvar för": title + description per row. */
+  responsibilities: { title: string; description: string }[];
+  /** "Passar när": one situation per entry. */
+  fits: string[];
+  /** Closing note under the fits list. */
+  note?: string;
+  /** Label of the contact action, e.g. "Prata om CTO-rollen". */
+  actionLabel?: string;
+  /** Presentation option for the panel and section. */
+  tone: 'dark' | 'light';
+  /** Show the services list under this offer in the detailed view. */
+  showServices: boolean;
+  /** Ascending sort order. */
+  order: number;
 }
 
 /** Future JetEngine/WordPress taxonomy "project_category". */
@@ -147,8 +189,14 @@ export interface Project {
   /** Technologies and keywords shown as tags. */
   tags: string[];
   industry?: string;
+  /** Short text for case lists. Falls back to summary. */
+  excerpt?: string;
+  /** The consultant's role, e.g. "helhetsansvar". */
+  role?: string;
   /** The problem the project solved. */
   challenge?: string;
+  /** What was built and which choices were made. */
+  solution?: string;
   /** What was built or delivered. */
   highlights: string[];
   /** Measurable outcome, only when it is a real, stated result. */

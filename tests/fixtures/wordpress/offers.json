@@ -1,0 +1,148 @@
+[
+  {
+    "id": 39,
+    "date": "2026-12-05T17:41:05",
+    "date_gmt": "2026-12-05T16:41:05",
+    "guid": {
+      "rendered": "https://cms.example.test/?post_type=offers&#038;p=39"
+    },
+    "modified": "2026-12-05T17:41:05",
+    "modified_gmt": "2026-12-05T16:41:05",
+    "slug": "som-cto",
+    "status": "publish",
+    "type": "offers",
+    "link": "https://cms.example.test/offers/som-cto/",
+    "title": {
+      "rendered": "Som CTO"
+    },
+    "menu_order": 10,
+    "template": "",
+    "meta": {
+      "offer_summary": "Teknisk ledning på deltid – utan att anställa. Jag tar ansvar för riktningen så att du kan fokusera på affären.",
+      "offer_lead": "Teknisk ledning på deltid, utan att anställa. Jag kliver in i ledningsgruppen, tar ansvar för tekniken och ser till att rätt saker byggs i rätt ordning.",
+      "offer_points": "Teknisk strategi och plattformsval\r\nArkitektur för e-handel och integrationer\r\nKravställning och val av leverantörer\r\nCoachning av team och agila arbetssätt",
+      "offer_price": "850–1 200 kr/h",
+      "offer_price_note": "Lägre timpris ju längre uppdraget är.",
+      "offer_responsibilities": "Teknisk strategi | Vart ni ska, vad som byggs först och vad som kan vänta.\r\nPlattform och arkitektur | Rätt e-handel, CMS och affärssystem – och hur de hänger ihop.\r\nLeverantörer | Kravställning, upphandling och uppföljning av byråer och utvecklare.\r\nTeam och arbetssätt | Coachning av utvecklare och agila rutiner som fungerar i vardagen.",
+      "offer_fits": "Ni behöver någon som äger tekniken men inte är redo för en heltidsanställd CTO.\r\nNi står inför ett stort vägval, som byte av e-handelsplattform eller affärssystem.\r\nNi köper utveckling av byråer och vill ha någon på er sida av bordet.",
+      "offer_note": "I dag är jag CTO på CFW Nordic. Bakgrund i IT-projektledning, Odoo ERP och agil coachning (PSM).",
+      "offer_action_label": "Prata om CTO-rollen",
+      "offer_tone": "dark",
+      "offer_show_services": "false"
+    },
+    "class_list": [
+      "post-39",
+      "offers",
+      "type-offers",
+      "status-publish",
+      "hentry"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/offers/39",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/offers"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/offers"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=39"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 40,
+    "date": "2026-12-05T17:41:47",
+    "date_gmt": "2026-12-05T16:41:47",
+    "guid": {
+      "rendered": "https://cms.example.test/?post_type=offers&#038;p=40"
+    },
+    "modified": "2026-12-05T17:41:47",
+    "modified_gmt": "2026-12-05T16:41:47",
+    "slug": "som-utvecklare",
+    "status": "publish",
+    "type": "offers",
+    "link": "https://cms.example.test/offers/som-utvecklare/",
+    "title": {
+      "rendered": "Som utvecklare"
+    },
+    "menu_order": 20,
+    "template": "",
+    "meta": {
+      "offer_summary": "Jag bygger det vi har bestämt – snabbt, stabilt och så att det går att bygga vidare på.",
+      "offer_lead": "Jag bygger headless: e-handeln, innehållet och affärssystemen hålls isär och pratar via API:er. Det blir snabbare sajter och delar som kan bytas utan att allt rivs.",
+      "offer_points": "Headless e-handel med Medusa.js och Next.js\r\nWordPress som headless CMS, frontend i Astro\r\nERP-, PIM- och betalintegrationer\r\nAI och automation som tar bort manuellt arbete",
+      "offer_price": "Från 150 000 kr",
+      "offer_price_note": "För en ny e-handel med Next.js-frontend. Du får ett fast förslag innan vi börjar.",
+      "offer_responsibilities": "",
+      "offer_fits": "",
+      "offer_note": "",
+      "offer_action_label": "Prata om ett bygge",
+      "offer_tone": "light",
+      "offer_show_services": "true"
+    },
+    "class_list": [
+      "post-40",
+      "offers",
+      "type-offers",
+      "status-publish",
+      "hentry"
+    ],
+    "_links": {
+      "self": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/offers/40",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/offers"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/types/offers"
+        }
+      ],
+      "wp:attachment": [
+        {
+          "href": "https://cms.example.test/wp-json/wp/v2/media?parent=40"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]

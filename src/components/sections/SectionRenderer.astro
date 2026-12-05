@@ -9,13 +9,15 @@
  * Heading rule: a hero placed first carries the page <h1>. Otherwise the
  * layout renders the <h1> (see PageLayout).
  */
-import { selectProjects, selectServices, type SectionData } from '@/content/section-data';
+import { selectOffers, selectProjects, selectServices, type SectionData } from '@/content/section-data';
+import type { BreadcrumbItem } from '@/lib/seo/jsonld';
 import type { PageSection } from '@/types/sections';
 import ContactSection from './ContactSection.astro';
 import CtaSection from './CtaSection.astro';
 import FaqSection from './FaqSection.astro';
 import FeaturesSection from './FeaturesSection.astro';
 import HeroSection from './HeroSection.astro';
+import OffersSection from './OffersSection.astro';
 import ProjectGridSection from './ProjectGridSection.astro';
 import RichTextSection from './RichTextSection.astro';
 import ServicesSection from './ServicesSection.astro';
@@ -23,9 +25,17 @@ import ServicesSection from './ServicesSection.astro';
 interface Props {
   sections: PageSection[];
   data: SectionData;
+  /** Rendered inside a leading hero (sub pages). */
+  breadcrumbs?: BreadcrumbItem[];
 }
 
-const { sections, data } = Astro.props;
+const { sections, data, breadcrumbs } = Astro.props;
+
+/** Contact actions point to the page's contact panel ("kontakt"), else the site-wide CTA. */
+const CONTACT_SECTION_ID = 'kontakt';
+const contactHref = sections.some((section) => section.id === CONTACT_SECTION_ID)
+  ? `#${CONTACT_SECTION_ID}`
+  : (data.settings.globalCta?.href ?? `/#${CONTACT_SECTION_ID}`);
 
 function unhandledSection(section: never): never {
   throw new Error(`No component for section type "${(section as PageSection).type}"`);
@@ -36,7 +46,14 @@ function unhandledSection(section: never): never {
   sections.map((section, index) => {
     switch (section.type) {
       case 'hero':
-        return <HeroSection section={section} isPageHeading={index === 0} />;
+        return (
+          <HeroSection
+            section={section}
+            isPageHeading={index === 0}
+            breadcrumbs={index === 0 ? breadcrumbs : undefined}
+            availability={data.settings.availability}
+          />
+        );
       case 'rich-text':
         return <RichTextSection section={section} />;
       case 'features':
@@ -47,6 +64,15 @@ function unhandledSection(section: never): never {
         return <CtaSection section={section} />;
       case 'services':
         return <ServicesSection section={section} services={selectServices(section, data.services)} />;
+      case 'offers':
+        return (
+          <OffersSection
+            section={section}
+            offers={selectOffers(section, data.offers)}
+            services={data.services}
+            contactHref={contactHref}
+          />
+        );
       case 'project-grid':
         return <ProjectGridSection section={section} projects={selectProjects(section, data.projects)} />;
       case 'contact':

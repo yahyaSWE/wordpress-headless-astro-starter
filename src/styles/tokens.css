@@ -1,43 +1,86 @@
 /*
  * Design tokens. This is the only place brand values are defined.
- * A new client theme overrides these custom properties; components use the
- * Tailwind utilities mapped to them in global.css (bg-primary, text-muted, ...).
+ * Components use the Tailwind utilities mapped to them in global.css
+ * (bg-primary, text-muted, text-display, ...).
  *
- * Values below are a neutral placeholder theme, not a brand decision.
+ * Theme: "Förslag 1" design handoff (2026-12) – paper, ink, one accent blue
+ * and a yellow marker for buttons on dark or blue backgrounds.
  */
 :root {
-  /* Colors */
-  --brand-primary: #1f4e79;
-  --brand-primary-hover: #183d5f;
+  /* Colors: brand */
+  --brand-primary: #2541d4; /* accent */
+  --brand-primary-hover: #1c33ac;
   --brand-on-primary: #ffffff;
-  --brand-secondary: #e8eef4;
-  --brand-on-secondary: #10273c;
-  --brand-accent: #c2410c;
+  --brand-secondary: #dce2f7; /* accent-soft */
+  --brand-on-secondary: #1e2a7a;
+  --brand-marker: #ffd84d;
+  --brand-on-marker: #161b33;
 
-  --surface-background: #ffffff;
-  --surface-muted: #f4f5f7;
-  --surface-inverse: #14181f;
-  --text-default: #1a1d23;
-  --text-muted: #4f5663;
-  --text-inverse: #f5f6f8;
-  --border-default: #d9dde3;
-  --focus-ring: #c2410c;
+  /* Colors: surfaces */
+  --surface-background: #f4f5f7; /* paper */
+  --surface-raised: #ffffff;
+  --surface-muted: #ebedf1;
+  --surface-inverse: #161b33; /* ink */
+  --surface-inverse-raised: #222849;
+  --surface-photo: #b6b4bc;
+
+  /* Colors: text */
+  --text-default: #161b33; /* ink */
+  --text-secondary: #3a3f57;
+  --text-muted: #4b5068;
+  --text-inverse: #f4f5f7;
+  --text-inverse-muted: #c9cde0;
+  --text-inverse-subtle: #b9bed3;
+  --text-inverse-link: #e4e7f2;
+  --text-on-primary-muted: #dce2f7;
+
+  /* Colors: lines and states */
+  --border-default: #dfe1e8;
+  --border-control: #c9ccd8;
+  --border-inverse: #2e3456;
+  --border-inverse-subtle: #2b3150;
+  --focus-ring: #2541d4;
+  --state-success: #1b8a4e;
 
   /* Typography */
-  --typeface-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --typeface-body: 'Familjen Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --typeface-heading: var(--typeface-body);
 
+  /* Type scale (size / line-height / letter-spacing) */
+  --type-display: clamp(3rem, 6.2vw, 5.75rem);
+  --type-display-leading: 0.95;
+  --type-display-tracking: -0.045em;
+  --type-heading-xl: clamp(2.75rem, 5.4vw, 4.75rem);
+  --type-heading-xl-leading: 0.95;
+  --type-heading-xl-tracking: -0.045em;
+  --type-callout: clamp(2.5rem, 5vw, 4.5rem);
+  --type-callout-leading: 0.98;
+  --type-callout-tracking: -0.045em;
+  --type-heading: clamp(2.125rem, 4vw, 3.5rem);
+  --type-heading-leading: 1.02;
+  --type-heading-tracking: -0.035em;
+  --type-title-lg: clamp(1.875rem, 3vw, 2.5rem);
+  --type-title-lg-tracking: -0.035em;
+  --type-title: clamp(1.625rem, 2.6vw, 2.125rem);
+  --type-title-tracking: -0.03em;
+  --type-lead: 1.25rem;
+  --type-body-lg: 1.1875rem;
+  --type-body: 1.0625rem;
+  --type-meta: 1rem;
+
   /* Shape and depth */
-  --shape-radius-sm: 0.25rem;
+  --shape-radius-sm: 0.375rem;
   --shape-radius-md: 0.5rem;
-  --shape-radius-lg: 1rem;
-  --elevation-sm: 0 1px 2px rgb(0 0 0 / 0.06);
-  --elevation-md: 0 4px 16px rgb(0 0 0 / 0.08);
+  --shape-radius-control: 0.625rem;
+  --shape-radius-lg: 0.75rem;
+  --shape-radius-feature: 8.75rem;
+  --elevation-sm: 0 1px 2px rgb(22 27 51 / 0.06);
+  --elevation-md: 0 24px 48px -28px rgb(22 27 51 / 0.35);
 
   /* Layout */
-  --layout-container-max: 72rem;
-  --layout-container-narrow: 46rem;
-  --layout-section-space: clamp(3rem, 6vw, 6rem);
+  --layout-container-max: 75rem; /* 1200px including side padding */
+  --layout-container-narrow: 48rem;
+  --layout-section-space: clamp(4.5rem, 9vw, 7rem);
 
   /* Motion */
   --duration-fast: 150ms;

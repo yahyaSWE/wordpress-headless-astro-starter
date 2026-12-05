@@ -30,7 +30,7 @@ const CRON_HOOK         = 'headless_integration_dispatch';
 const SETTINGS_PAGE     = 'headless-publish';
 
 /** Content types whose changes affect the public site. */
-const POST_TYPES = ['page', 'projects', 'services'];
+const POST_TYPES = ['page', 'projects', 'services', 'offers'];
 const TAXONOMIES = ['project_category', 'project_tag'];
 const OPTION_PAGES = ['site-settings'];
 

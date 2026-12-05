@@ -5,6 +5,7 @@ import type {
   FaqSection,
   FeaturesSection,
   HeroSection,
+  OffersSection,
   PageSection,
   ProjectGridSection,
   RichTextSection,
@@ -19,7 +20,7 @@ const sectionId = z
 export const heroSectionSchema: z.ZodType<HeroSection> = z.object({
   id: sectionId,
   type: z.literal('hero'),
-  variant: z.enum(['centered', 'split']).optional(),
+  variant: z.enum(['centered', 'split', 'index']).optional(),
   eyebrow: z.string().optional(),
   title: z.string().min(1),
   description: z.string().optional(),
@@ -38,10 +39,10 @@ export const richTextSectionSchema: z.ZodType<RichTextSection> = z.object({
 export const featuresSectionSchema: z.ZodType<FeaturesSection> = z.object({
   id: sectionId,
   type: z.literal('features'),
-  variant: z.enum(['grid', 'list']).optional(),
+  variant: z.enum(['grid', 'list', 'facts', 'split', 'columns', 'steps']).optional(),
   title: z.string().optional(),
   intro: z.string().optional(),
-  items: z.array(z.object({ title: z.string().min(1), description: z.string() })),
+  items: z.array(z.object({ title: z.string().min(1), description: z.string(), meta: z.string().optional() })),
 });
 
 export const faqSectionSchema: z.ZodType<FaqSection> = z.object({
@@ -66,17 +67,27 @@ const slugListSchema = z.array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/));
 export const servicesSectionSchema: z.ZodType<ServicesSection> = z.object({
   id: sectionId,
   type: z.literal('services'),
-  variant: z.enum(['cards', 'detailed']).optional(),
+  variant: z.enum(['cards', 'detailed', 'rows']).optional(),
   title: z.string().optional(),
   intro: z.string().optional(),
   serviceSlugs: slugListSchema.optional(),
   action: buttonSchema.optional(),
 });
 
+export const offersSectionSchema: z.ZodType<OffersSection> = z.object({
+  id: sectionId,
+  type: z.literal('offers'),
+  variant: z.enum(['panels', 'detailed']).optional(),
+  title: z.string().optional(),
+  intro: z.string().optional(),
+  offerSlugs: slugListSchema.optional(),
+  action: buttonSchema.optional(),
+});
+
 export const projectGridSectionSchema: z.ZodType<ProjectGridSection> = z.object({
   id: sectionId,
   type: z.literal('project-grid'),
-  variant: z.enum(['grid', 'compact']).optional(),
+  variant: z.enum(['grid', 'compact', 'rows']).optional(),
   title: z.string().optional(),
   intro: z.string().optional(),
   selection: z.enum(['featured', 'all']),
@@ -100,6 +111,7 @@ export const sectionSchemas = {
   faq: faqSectionSchema,
   cta: ctaSectionSchema,
   services: servicesSectionSchema,
+  offers: offersSectionSchema,
   'project-grid': projectGridSectionSchema,
   contact: contactSectionSchema,
 } satisfies { [K in PageSection['type']]: z.ZodType<Extract<PageSection, { type: K }>> };

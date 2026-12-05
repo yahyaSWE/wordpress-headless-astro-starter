@@ -1,5 +1,5 @@
-import type { Project, Service, SiteSettings } from '@/types/content';
-import type { PageSection, ProjectGridSection, ServicesSection } from '@/types/sections';
+import type { Offer, Project, Service, SiteSettings } from '@/types/content';
+import type { OffersSection, PageSection, ProjectGridSection, ServicesSection } from '@/types/sections';
 import type { ContentProvider } from './providers/types';
 
 /**
@@ -9,6 +9,7 @@ import type { ContentProvider } from './providers/types';
 export interface SectionData {
   settings: SiteSettings;
   services: Service[];
+  offers: Offer[];
   projects: Project[];
 }
 
@@ -18,12 +19,15 @@ export async function getSectionData(
   sections: PageSection[],
 ): Promise<SectionData> {
   const needs = (type: PageSection['type']) => sections.some((section) => section.type === type);
+  const offers = needs('offers') ? await provider.getOffers() : [];
+  // A detailed offer can list the services under it.
+  const needsServices = needs('services') || offers.some((offer) => offer.showServices);
   const [settings, services, projects] = await Promise.all([
     provider.getSiteSettings(),
-    needs('services') ? provider.getServices() : Promise.resolve([]),
+    needsServices ? provider.getServices() : Promise.resolve([]),
     needs('project-grid') ? provider.getProjects() : Promise.resolve([]),
   ]);
-  return { settings, services, projects };
+  return { settings, services, offers, projects };
 }
 
 /** Services for a section: the listed slugs in order (unknown slugs skipped), or all. */
@@ -32,6 +36,14 @@ export function selectServices(section: ServicesSection, services: Service[]): S
   return section.serviceSlugs
     .map((slug) => services.find((service) => service.slug === slug))
     .filter((service): service is Service => service !== undefined);
+}
+
+/** Offers for a section: the listed slugs in order (unknown slugs skipped), or all. */
+export function selectOffers(section: OffersSection, offers: Offer[]): Offer[] {
+  if (!section.offerSlugs) return offers;
+  return section.offerSlugs
+    .map((slug) => offers.find((offer) => offer.slug === slug))
+    .filter((offer): offer is Offer => offer !== undefined);
 }
 
 export function selectProjects(section: ProjectGridSection, projects: Project[]): Project[] {

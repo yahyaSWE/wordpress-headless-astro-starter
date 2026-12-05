@@ -1,14 +1,15 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import Badge from '@/components/ui/Badge.astro';
+import CtaSection from '@/components/sections/CtaSection.astro';
 import Breadcrumb from '@/components/ui/Breadcrumb.astro';
-import Button from '@/components/ui/Button.astro';
+import ContentImage from '@/components/ui/ContentImage.astro';
 import Container from '@/components/ui/Container.astro';
 import { content } from '@/content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { breadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo/jsonld';
 import { pagePath, projectPath } from '@/lib/utils/url';
 import type { Project } from '@/types/content';
+import type { CtaSection as CtaSectionModel } from '@/types/sections';
 
 /** One static page per project, at /projekt/<slug>/. */
 export const getStaticPaths = (async () => {
@@ -28,6 +29,8 @@ interface Props {
 const { project, next } = Astro.props;
 const site = Astro.site ?? new URL(Astro.url.origin);
 const projectsPage = await content.getPage('projekt');
+// Case pages repeat the contact panel of the case list page, so its copy is edited in one place.
+const contactCta = projectsPage?.sections.findLast((section): section is CtaSectionModel => section.type === 'cta');
 
 const breadcrumbs: BreadcrumbItem[] = [
   { label: 'Start', href: '/' },
@@ -35,94 +38,97 @@ const breadcrumbs: BreadcrumbItem[] = [
   { label: project.title, href: projectPath(project.slug) },
 ];
 const seo = { description: project.summary, image: project.image, ...project.seo };
+
+const facts = [
+  { label: 'Bransch', value: project.industry },
+  { label: 'Min roll', value: project.role },
+  { label: 'Teknik', value: project.tags.join(', ') || undefined },
+  { label: 'Resultat', value: project.outcome && project.outcome.charAt(0).toUpperCase() + project.outcome.slice(1) },
+].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
+const hasSolution = Boolean(project.solution) || project.highlights.length > 0;
 ---
 
 <BaseLayout seo={seo} title={project.title} type="article" jsonLd={[breadcrumbJsonLd(breadcrumbs, site)]}>
   <article>
-    <header class="bg-surface-muted pt-8 pb-12">
-      <Container>
+    <header data-surface="paper" class="bg-background">
+      <Container class="flex flex-col gap-6 pt-14 pb-16">
         <Breadcrumb items={breadcrumbs} />
-        <div class="mt-8 max-w-3xl">
-          <Badge tone="primary">{project.category.label}</Badge>
-          <h1 class="mt-4 text-4xl font-bold sm:text-5xl">{project.title}</h1>
-          <p class="mt-5 text-lg text-muted">{project.summary}</p>
-          {project.industry && <p class="mt-3 text-sm text-muted">Bransch: {project.industry}</p>}
-        </div>
+        <p class="text-body text-muted">{project.category.label}</p>
+        <h1 class="max-w-[14ch] text-display">{project.title}</h1>
+        <p class="max-w-[34em] text-[1.3125rem] leading-[1.55] text-secondary-text">{project.summary}</p>
       </Container>
     </header>
 
-    {
-      project.image && (
-        <Container class="-mt-4">
-          <img
-            src={project.image.url}
-            alt={project.image.alt}
-            width={project.image.width}
-            height={project.image.height}
-            class="w-full rounded-lg border border-border shadow-md"
-            decoding="async"
-          />
-        </Container>
-      )
-    }
-
-    <Container class="grid gap-12 py-section lg:grid-cols-[2fr_1fr]">
-      <div class="space-y-10">
+    <div class="bg-surface py-section">
+      <Container class="flex flex-col gap-12">
         {
-          project.challenge && (
-            <section aria-labelledby="utmaningen">
-              <h2 id="utmaningen" class="text-2xl font-bold">Utmaningen</h2>
-              <p class="mt-3 text-lg">{project.challenge}</p>
-            </section>
-          )
-        }
-        {
-          project.highlights.length > 0 && (
-            <section aria-labelledby="leverans">
-              <h2 id="leverans" class="text-2xl font-bold">Det här byggdes</h2>
-              <ul class="mt-4 list-disc space-y-2 pl-6 text-lg">
-                {project.highlights.map((highlight) => (
-                  <li>{highlight}</li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-        {
-          project.outcome && (
-            <section aria-labelledby="resultat" class="rounded-lg bg-secondary p-6 text-on-secondary">
-              <h2 id="resultat" class="text-2xl font-bold text-on-secondary">Resultat</h2>
-              <p class="mt-2 text-lg">{project.outcome}</p>
-            </section>
-          )
-        }
-      </div>
-
-      <aside class="space-y-8" aria-label="Projektfakta">
-        {
-          project.tags.length > 0 && (
-            <div>
-              <h2 class="text-sm font-semibold tracking-wide text-muted uppercase">Teknik och fokus</h2>
-              <ul class="mt-3 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <li>
-                    <Badge>{tag}</Badge>
-                  </li>
-                ))}
-              </ul>
+          project.image && (
+            <div class="overflow-hidden rounded-md bg-secondary px-4 pt-6 sm:px-16 sm:pt-12">
+              <ContentImage
+                image={project.image}
+                width={1008}
+                sizes="(min-width: 75rem) 1008px, 90vw"
+                class="block w-full rounded-t-[0.625rem] bg-surface shadow-md"
+              />
             </div>
           )
         }
+
+        {
+          facts.length > 0 && (
+            <dl class="grid grid-cols-[repeat(auto-fit,minmax(13.75rem,1fr))] border-t-2 border-foreground">
+              {facts.map((fact) => (
+                <div class="py-6 pr-6">
+                  <dt class="text-meta text-muted">{fact.label}</dt>
+                  <dd class="mt-1.5 text-xl font-semibold">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+
+        {
+          (project.challenge || hasSolution) && (
+            <div class="flex flex-wrap gap-x-16 gap-y-8">
+              {project.challenge && (
+                <section aria-labelledby="utmaningen" class="flex min-w-0 flex-[1_1_26rem] flex-col gap-3">
+                  <h2 id="utmaningen" class="text-2xl">
+                    Utmaningen
+                  </h2>
+                  <p class="text-lg leading-[1.6] text-secondary-text">{project.challenge}</p>
+                </section>
+              )}
+              {hasSolution && (
+                <section aria-labelledby="losningen" class="flex min-w-0 flex-[1_1_26rem] flex-col gap-3">
+                  <h2 id="losningen" class="text-2xl">
+                    {project.solution ? 'Lösningen' : 'Det här byggdes'}
+                  </h2>
+                  {project.solution && <p class="text-lg leading-[1.6] text-secondary-text">{project.solution}</p>}
+                  {project.highlights.length > 0 && (
+                    <ul class="border-t border-border text-body">
+                      {project.highlights.map((highlight) => (
+                        <li class="border-b border-border py-3">{highlight}</li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              )}
+            </div>
+          )
+        }
+
         {
           project.links.length > 0 && (
-            <div>
-              <h2 class="text-sm font-semibold tracking-wide text-muted uppercase">Länkar</h2>
-              <ul class="mt-3 space-y-2">
+            <section aria-labelledby="lankar" class="flex flex-col gap-3">
+              <h2 id="lankar" class="text-2xl">
+                Länkar
+              </h2>
+              <ul class="flex flex-wrap gap-x-8">
                 {project.links.map((link) => (
                   <li>
                     <a
                       href={link.href}
-                      class="text-primary underline underline-offset-2"
+                      class="inline-flex min-h-11 items-center text-body font-semibold"
                       {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
                     >
                       {link.label}
@@ -131,21 +137,29 @@ const seo = { description: project.summary, image: project.image, ...project.seo
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
           )
         }
-      </aside>
-    </Container>
+
+        <nav aria-label="Fler case" class="flex flex-wrap justify-between gap-4 border-t border-border pt-6">
+          {
+            projectsPage && (
+              <a href={pagePath(projectsPage.slug)} class="py-3 text-body font-semibold text-foreground">
+                Alla case
+              </a>
+            )
+          }
+          {
+            next && next.slug !== project.slug && (
+              <a href={projectPath(next.slug)} class="py-3 text-body font-semibold">
+                Nästa: {next.title}
+              </a>
+            )
+          }
+        </nav>
+      </Container>
+    </div>
   </article>
 
-  <Container class="flex flex-wrap items-center justify-between gap-4 border-t border-border py-10">
-    {projectsPage && <a href={pagePath(projectsPage.slug)} class="font-medium text-primary hover:underline">← Alla projekt</a>}
-    {
-      next && next.slug !== project.slug && (
-        <Button href={projectPath(next.slug)} variant="secondary">
-          Nästa projekt: {next.title}
-        </Button>
-      )
-    }
-  </Container>
+  {contactCta && <CtaSection section={contactCta} />}
 </BaseLayout>

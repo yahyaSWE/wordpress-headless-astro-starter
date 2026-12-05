@@ -16,6 +16,7 @@ export function mapWordPressSiteSettings(raw: WpSiteSettings): Partial<SiteSetti
   return {
     companyName,
     tagline: optionalText(raw.tagline),
+    availability: optionalText(raw.availability),
     structuredDataType: raw.structured_data_type,
     contact: {
       email: optionalText(raw.contact_email),

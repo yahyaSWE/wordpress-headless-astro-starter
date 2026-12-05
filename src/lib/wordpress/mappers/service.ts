@@ -11,5 +11,7 @@ export function mapWordPressService(raw: WpService): Partial<Service> {
     summary: optionalText(raw.meta.service_summary) ?? '',
     highlights: repeaterTexts(raw.meta.service_highlights, 'text'),
     technologies: repeaterTexts(raw.meta.service_technologies, 'text'),
+    lead: optionalText(raw.meta.service_lead),
+    description: optionalText(raw.meta.service_description),
   };
 }

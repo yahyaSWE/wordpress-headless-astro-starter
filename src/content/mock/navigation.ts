@@ -2,14 +2,14 @@ import type { Navigation } from '@/types/content';
 
 export const mockNavigation: Navigation = {
   primary: [
-    { label: 'Tjänster', href: '/tjanster/' },
-    { label: 'Projekt', href: '/projekt/' },
-    { label: 'Om mig', href: '/om-mig/' },
+    { label: 'Erbjudande', href: '/erbjudande/' },
+    { label: 'Case', href: '/projekt/' },
+    { label: 'Om mig', href: '/#om' },
   ],
   footer: [
-    { label: 'Tjänster', href: '/tjanster/' },
-    { label: 'Projekt', href: '/projekt/' },
-    { label: 'Om mig', href: '/om-mig/' },
-    { label: 'Kontakt', href: '/kontakt/' },
+    { label: 'Erbjudande', href: '/erbjudande/' },
+    { label: 'Case', href: '/projekt/' },
+    { label: 'Om mig', href: '/#om' },
+    { label: 'Integritetspolicy', href: '/integritetspolicy/' },
   ],
 };

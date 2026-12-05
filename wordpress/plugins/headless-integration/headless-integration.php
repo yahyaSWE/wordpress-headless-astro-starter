@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Headless Integration
  * Description:       Read-only REST endpoints for the headless Astro frontend, and automatic publishing via GitHub Actions.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  jet-engine
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
 const REST_NAMESPACE = 'headless/v1';
 const OPTIONS_PAGE_SLUG = 'site-settings';
 /** Increase when a response shape changes; the Astro mappers check it. */
-const SITE_SETTINGS_SCHEMA_VERSION = 2;
+const SITE_SETTINGS_SCHEMA_VERSION = 3;
 const NAVIGATION_SCHEMA_VERSION = 1;
 
 /** Menu locations editors assign under Appearance → Menus. */
@@ -75,6 +75,8 @@ function get_site_settings(): \WP_REST_Response
         'schema_version'          => SITE_SETTINGS_SCHEMA_VERSION,
         'company_name'            => text(option('company_name')),
         'tagline'                 => text(option('tagline')),
+        // v3: current availability, e.g. "Tar in ett fåtal nya uppdrag från januari 2027".
+        'availability'            => text(option('availability')),
         'contact_email'           => sanitize_email((string) option('contact_email')),
         'contact_phone'           => text(option('contact_phone')),
         'seo_title_template'      => text(option('seo_title_template')),

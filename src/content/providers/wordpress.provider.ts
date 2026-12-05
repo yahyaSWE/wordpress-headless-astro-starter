@@ -1,14 +1,16 @@
 import type { z } from 'zod';
-import type { Navigation, Page, Post, Project, Service, SiteSettings } from '@/types/content';
+import type { Navigation, Offer, Page, Post, Project, Service, SiteSettings } from '@/types/content';
 import type { WordPressClient } from '@/lib/wordpress/client';
 import { wpEndpoints } from '@/lib/wordpress/endpoints';
 import { mapWordPressNavigation } from '@/lib/wordpress/mappers/navigation';
+import { mapWordPressOffer } from '@/lib/wordpress/mappers/offer';
 import { buildPagePaths, mapWordPressPage } from '@/lib/wordpress/mappers/page';
 import { mapWordPressProject } from '@/lib/wordpress/mappers/project';
 import { mapWordPressService } from '@/lib/wordpress/mappers/service';
 import { mapWordPressSiteSettings } from '@/lib/wordpress/mappers/site-settings';
 import {
   wpNavigationSchema,
+  wpOfferSchema,
   wpPageSchema,
   wpProjectSchema,
   wpServiceSchema,
@@ -18,6 +20,7 @@ import {
 import { ContentSourceError, ContentValidationError } from '../errors';
 import {
   assertUniqueSlugs,
+  validateOffer,
   validatePage,
   validateProject,
   validateService,
@@ -33,7 +36,7 @@ const defaultWarn: ValidationWarning = (message) => console.warn(`[wordpress] ${
  *
  *   client.getAll  →  raw schema (lib/wordpress/schemas)  →  mapper  →  validation.ts  →  model
  *
- * Implemented: pages (JetEngine "page_sections"), projects, services (formats
+ * Implemented: pages (JetEngine "page_sections"), projects, services, offers (formats
  * verified, see docs/jetengine-integration.md), site settings and navigation
  * (headless-integration plugin). Not implemented: posts (no blog yet) — those
  * methods throw rather than return mock data.
@@ -44,6 +47,7 @@ const defaultWarn: ValidationWarning = (message) => console.warn(`[wordpress] ${
 export class WordPressContentProvider implements ContentProvider {
   private projectsRequest?: Promise<Project[]>;
   private servicesRequest?: Promise<Service[]>;
+  private offersRequest?: Promise<Offer[]>;
   private siteConfigRequest?: Promise<{ settings: SiteSettings; frontPageId?: number }>;
   private rawPagesRequest?: Promise<{ pages: WpPage[]; pathById: Map<number, string> }>;
   private pagesRequest?: Promise<Page[]>;
@@ -118,9 +122,20 @@ export class WordPressContentProvider implements ContentProvider {
     return this.servicesRequest;
   }
 
+  getOffers(): Promise<Offer[]> {
+    this.offersRequest ??= this.client
+      .getAll(wpEndpoints.offers, { orderby: 'menu_order', order: 'asc' })
+      .then((items) => {
+        const offers = this.normalizeEntries('offer', items, wpOfferSchema, mapWordPressOffer, validateOffer);
+        assertUniqueSlugs(offers, 'offer');
+        return offers.sort((a, b) => a.order - b.order);
+      });
+    return this.offersRequest;
+  }
+
   /** Published pages (raw) plus their full paths from the parent chain. */
   private getRawPages() {
-    this.rawPagesRequest ??= this.client.getAll(wpEndpoints.pages, { orderby: 'menu_order', order: 'asc' }).then((items) => {
+    this.rawPagesRequest ??= this.client.getAll(wpEndpoints.pages, { orderby: 'menu_order', order: 'asc', _embed: 'wp:featuredmedia' }).then((items) => {
       const pages: WpPage[] = [];
       for (const item of items) {
         const raw = wpPageSchema.safeParse(item);

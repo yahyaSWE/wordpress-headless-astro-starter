@@ -1,5 +1,4 @@
 ---
-import Card from '@/components/ui/Card.astro';
 import Container from '@/components/ui/Container.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import type { FeaturesSection } from '@/types/sections';
@@ -11,42 +10,103 @@ interface Props {
 const { section } = Astro.props;
 const variant = section.variant ?? 'grid';
 const headingId = section.title ? `${section.id}-heading` : undefined;
+// Intro text may hold several paragraphs separated by a blank line.
+const introParagraphs = (section.intro ?? '').split(/\r?\n\s*\r?\n/).map((p) => p.trim()).filter(Boolean);
+const tone = variant === 'split' || variant === 'steps' ? 'raised' : 'default';
 ---
 
 {
-  section.items.length > 0 && (
-    <SectionWrapper id={section.id} labelledBy={headingId}>
-      <Container>
-        {(section.title || section.intro) && (
-          <div class="mb-10 max-w-2xl">
-            {section.title && (
-              <h2 id={headingId} class="text-3xl font-bold">
-                {section.title}
-              </h2>
-            )}
-            {section.intro && <p class="mt-3 text-lg text-muted">{section.intro}</p>}
-          </div>
-        )}
-        {variant === 'grid' ? (
-          <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  section.items.length > 0 &&
+    (variant === 'facts' ? (
+      <section id={section.id} aria-labelledby={headingId} data-surface="raised" class="border-y border-border bg-surface">
+        <Container class="py-10">
+          {section.title && (
+            <h2 id={headingId} class="sr-only">
+              {section.title}
+            </h2>
+          )}
+          <ul class="grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-x-10 gap-y-6">
             {section.items.map((item) => (
-              <Card as="li">
-                <h3 class="text-xl font-semibold">{item.title}</h3>
-                <p class="mt-2 text-muted">{item.description}</p>
-              </Card>
-            ))}
-          </ul>
-        ) : (
-          <ul class="max-w-narrow divide-y divide-border border-y border-border">
-            {section.items.map((item) => (
-              <li class="py-5">
-                <h3 class="text-xl font-semibold">{item.title}</h3>
-                <p class="mt-1 text-muted">{item.description}</p>
+              <li class="text-body leading-[1.45]">
+                <strong class="block text-xl tracking-[-0.01em]">{item.title}</strong>
+                <span class="text-muted">{item.description}</span>
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+    ) : (
+      <SectionWrapper id={section.id} tone={tone} labelledBy={headingId}>
+        {variant === 'split' ? (
+          <Container class="flex flex-wrap items-center gap-14">
+            <div class="flex min-w-0 flex-[1_1_26rem] flex-col gap-5">
+              {section.title && (
+                <h2 id={headingId} class="text-heading">
+                  {section.title}
+                </h2>
+              )}
+              {introParagraphs.map((paragraph) => (
+                <p class="text-body-lg leading-[1.6] text-secondary-text">{paragraph}</p>
+              ))}
+            </div>
+            <dl class="min-w-0 flex-[1_1_26rem] border-t border-border">
+              {section.items.map((item) => (
+                <div class="flex justify-between gap-4 border-b border-border py-4.5 text-lg">
+                  <dt>{item.title}</dt>
+                  <dd class="text-right text-muted">{item.description}</dd>
+                </div>
+              ))}
+            </dl>
+          </Container>
+        ) : (
+          <Container class="flex flex-col gap-10">
+            {(section.title || introParagraphs.length > 0) && (
+              <div class="flex max-w-[40rem] flex-col gap-4">
+                {section.title && (
+                  <h2 id={headingId} class="text-heading">
+                    {section.title}
+                  </h2>
+                )}
+                {introParagraphs.map((paragraph) => (
+                  <p class="text-lead text-secondary-text">{paragraph}</p>
+                ))}
+              </div>
+            )}
+
+            {variant === 'steps' ? (
+              <ol class="grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-8">
+                {section.items.map((item, index) => (
+                  <li class="flex flex-col gap-2.5 border-t-2 border-foreground pt-5">
+                    <span class="text-body font-bold text-primary" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <h3 class="text-[1.375rem]">{item.title}</h3>
+                    {item.description && <p class="text-body text-secondary-text">{item.description}</p>}
+                  </li>
+                ))}
+              </ol>
+            ) : variant === 'list' ? (
+              <ul class="max-w-narrow border-t border-border">
+                {section.items.map((item) => (
+                  <li class="border-b border-border py-5">
+                    <h3 class="text-[1.375rem]">{item.title}</h3>
+                    {item.description && <p class="mt-1 text-body text-secondary-text">{item.description}</p>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul class="grid grid-cols-[repeat(auto-fit,minmax(18rem,1fr))] gap-5">
+                {section.items.map((item) => (
+                  <li class="flex flex-col gap-2.5 border-t-2 border-foreground pt-6">
+                    <h3 class="text-2xl">{item.title}</h3>
+                    {item.description && <p class="text-body text-secondary-text">{item.description}</p>}
+                    {item.meta && <p class="mt-1.5 text-body font-semibold">{item.meta}</p>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Container>
         )}
-      </Container>
-    </SectionWrapper>
-  )
+      </SectionWrapper>
+    ))
 }

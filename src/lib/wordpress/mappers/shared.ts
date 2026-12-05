@@ -108,3 +108,11 @@ export function embeddedImage(embedded: { 'wp:featuredmedia'?: unknown[] } | und
     height: media_details?.height,
   };
 }
+
+/** Textarea with one entry per line (`\r\n` in REST, verified): decoded, trimmed, empty lines skipped. */
+export function splitLines(value: string): string[] {
+  return decodeEntities(value)
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line !== '');
+}

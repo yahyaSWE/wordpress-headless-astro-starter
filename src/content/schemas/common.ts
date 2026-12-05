@@ -33,6 +33,7 @@ export const buttonSchema: z.ZodType<Button> = z.object({
   href: hrefSchema,
   external: z.boolean().optional(),
   variant: z.enum(['primary', 'secondary']).optional(),
+  note: z.string().optional(),
 });
 
 export const seoSchema: z.ZodType<SEO> = z.object({

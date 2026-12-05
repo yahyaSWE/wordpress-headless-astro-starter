@@ -2,10 +2,16 @@
 /**
  * Vertical rhythm and background for a page section. Tone is a predefined
  * presentation option, never free-form CSS from the CMS.
+ *
+ *   default  paper background
+ *   raised   white band (alternating sections)
+ *   inverse  dark ink band
+ *
+ * Two paper sections in a row share one gap: see `[data-surface]` in global.css.
  */
 interface Props {
   id: string;
-  tone?: 'default' | 'muted' | 'primary';
+  tone?: 'default' | 'raised' | 'inverse';
   /** Accessible name for the region (usually the section heading id). */
   labelledBy?: string;
   class?: string;
@@ -15,15 +21,16 @@ const { id, tone = 'default', labelledBy, class: className } = Astro.props;
 
 const toneClasses = {
   default: 'bg-background text-foreground',
-  muted: 'bg-surface-muted text-foreground',
-  primary: 'bg-primary text-on-primary',
+  raised: 'bg-surface text-foreground',
+  inverse: 'bg-surface-inverse text-inverse',
 } as const;
 ---
 
 <section
   id={id}
   aria-labelledby={labelledBy}
-  class:list={['py-section scroll-mt-20', toneClasses[tone], className]}
+  data-surface={tone === 'default' ? 'paper' : tone}
+  class:list={['scroll-mt-6 py-section', toneClasses[tone], className]}
 >
   <slot />
 </section>

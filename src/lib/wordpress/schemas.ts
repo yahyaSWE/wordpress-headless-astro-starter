@@ -57,6 +57,10 @@ export const wpProjectSchema = z.object({
     project_featured: z.string(),
     project_highlights: wpRepeaterSchema,
     project_links: wpRepeaterSchema,
+    // Added 2026-12 (design handoff); absent on older installations.
+    project_excerpt: z.string().optional().default(''),
+    project_role: z.string().optional().default(''),
+    project_solution: z.string().optional().default(''),
   }),
   _embedded: embeddedSchema,
 });
@@ -71,11 +75,37 @@ export const wpServiceSchema = z.object({
     service_summary: z.string(),
     service_highlights: wpRepeaterSchema,
     service_technologies: wpRepeaterSchema,
+    // Added 2026-12 (design handoff); absent on older installations.
+    service_lead: z.string().optional().default(''),
+    service_description: z.string().optional().default(''),
+  }),
+});
+
+/** JetEngine CPT "offers" (ways to engage). Text fields; lists are one entry per line. */
+export const wpOfferSchema = z.object({
+  id: z.number(),
+  slug: z.string(),
+  status: z.string(),
+  title: renderedSchema,
+  menu_order: z.number(),
+  meta: z.object({
+    offer_summary: z.string(),
+    offer_lead: z.string().optional().default(''),
+    offer_points: z.string().optional().default(''),
+    offer_price: z.string().optional().default(''),
+    offer_price_note: z.string().optional().default(''),
+    offer_responsibilities: z.string().optional().default(''),
+    offer_fits: z.string().optional().default(''),
+    offer_note: z.string().optional().default(''),
+    offer_action_label: z.string().optional().default(''),
+    offer_tone: z.string().optional().default(''),
+    offer_show_services: z.string().optional().default(''),
   }),
 });
 
 export type WpProject = z.infer<typeof wpProjectSchema>;
 export type WpService = z.infer<typeof wpServiceSchema>;
+export type WpOffer = z.infer<typeof wpOfferSchema>;
 export type WpRepeater = z.infer<typeof wpRepeaterSchema>;
 export type WpTerm = z.infer<typeof wpTermSchema>;
 
@@ -85,9 +115,10 @@ export type WpTerm = z.infer<typeof wpTermSchema>;
  * the schema is strict about the version.
  */
 export const wpSiteSettingsSchema = z.object({
-  // v2 adds front_page_id; v1 (plugin 1.0.0) is still accepted.
-  schema_version: z.union([z.literal(1), z.literal(2)]),
+  // v2 adds front_page_id, v3 availability; v1 (plugin 1.0.0) is still accepted.
+  schema_version: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   front_page_id: z.number().optional(),
+  availability: z.string().optional().default(''),
   company_name: z.string(),
   tagline: z.string(),
   contact_email: z.string(),
@@ -118,6 +149,8 @@ export const wpPageSchema = z.object({
   menu_order: z.number(),
   title: renderedSchema,
   content: renderedSchema.extend({ protected: z.boolean().optional() }),
+  featured_media: z.number().optional().default(0),
+  _embedded: embeddedSchema,
   meta: z
     .object({
       page_sections: wpRepeaterSchema.optional().default(''),

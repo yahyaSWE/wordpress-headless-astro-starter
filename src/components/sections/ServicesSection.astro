@@ -4,6 +4,7 @@ import Button from '@/components/ui/Button.astro';
 import Card from '@/components/ui/Card.astro';
 import Container from '@/components/ui/Container.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import ServiceRows from '@/components/services/ServiceRows.astro';
 import type { Service } from '@/types/content';
 import type { ServicesSection } from '@/types/sections';
 
@@ -14,6 +15,7 @@ interface Props {
 
 const { section, services } = Astro.props;
 const detailed = section.variant === 'detailed';
+const rows = section.variant === 'rows';
 const headingId = section.title ? `${section.id}-heading` : undefined;
 ---
 
@@ -24,21 +26,24 @@ const headingId = section.title ? `${section.id}-heading` : undefined;
         {(section.title || section.intro) && (
           <div class="mb-10 max-w-2xl">
             {section.title && (
-              <h2 id={headingId} class="text-3xl font-bold">
+              <h2 id={headingId} class="text-heading">
                 {section.title}
               </h2>
             )}
-            {section.intro && <p class="mt-3 text-lg text-muted">{section.intro}</p>}
+            {section.intro && <p class="mt-4 text-lead text-secondary-text">{section.intro}</p>}
           </div>
         )}
 
+        {rows ? (
+          <ServiceRows services={services} headingLevel={section.title ? 'h3' : 'h2'} />
+        ) : (
         <ul class:list={['grid gap-6', detailed ? 'md:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4']}>
           {services.map((service) => (
             <Card as="li" class="flex flex-col">
-              <h3 id={`tjanst-${service.slug}`} class="text-xl font-semibold">
+              <h3 id={`tjanst-${service.slug}`} class="text-2xl">
                 {service.title}
               </h3>
-              <p class="mt-2 text-muted">{service.summary}</p>
+              <p class="mt-2 text-body text-secondary-text">{service.summary}</p>
               {detailed && service.highlights.length > 0 && (
                 <ul class="mt-4 list-disc space-y-1 pl-5">
                   {service.highlights.map((highlight) => (
@@ -58,6 +63,7 @@ const headingId = section.title ? `${section.id}-heading` : undefined;
             </Card>
           ))}
         </ul>
+        )}
 
         {section.action && (
           <div class="mt-10">

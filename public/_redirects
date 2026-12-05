@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects (https://developers.cloudflare.com/pages/configuration/redirects/)
+# The services page became the offer page (design 2026-12).
+/tjanster/ /erbjudande/ 301
+/tjanster /erbjudande/ 301

@@ -1,7 +1,15 @@
 # Design system
 
-The current theme is a **neutral placeholder**. No branding decisions have been
-made; replace the token values once a visual identity is provided.
+Theme: **"Förslag 1"** from the owner's design handoff (2026-12): paper
+background, ink text, one accent blue (`--brand-primary` #2541D4), a yellow
+marker (#FFD84D) for buttons on dark or blue backgrounds, and Familjen Grotesk
+(self-hosted via `@fontsource/familjen-grotesk`, weights 400–700, imported in
+`BaseLayout.astro`). The handoff HTML files are a visual reference only; all
+copy comes from the content source.
+
+Design rules from the handoff: sentence case, no upper-case labels, no arrows in
+button text, focus outline `3px solid` accent, touch targets ≥ 44px, works at
+375px width.
 
 ## Layers
 
@@ -20,11 +28,18 @@ Token names deliberately differ from Tailwind's theme namespaces (for example
 
 | Purpose | Utilities |
 |---|---|
-| Brand colors | `bg-primary`, `hover:bg-primary-hover`, `text-on-primary`, `bg-secondary`, `text-on-secondary`, `text-accent` |
-| Surfaces / text | `bg-background`, `bg-surface-muted`, `bg-surface-inverse`, `text-foreground`, `text-muted`, `text-inverse`, `border-border` |
+| Brand colors | `bg-primary`, `hover:bg-primary-hover`, `text-on-primary`, `text-on-primary-muted`, `bg-secondary`, `text-on-secondary`, `bg-marker`, `text-marker`, `text-on-marker` |
+| Surfaces | `bg-background` (paper), `bg-surface` (white), `bg-surface-muted`, `bg-surface-inverse` (ink), `bg-surface-inverse-raised`, `bg-photo` |
+| Text | `text-foreground`, `text-secondary-text`, `text-muted`, `text-inverse`, `text-inverse-muted`, `text-inverse-subtle`, `text-inverse-link` |
+| Lines / states | `border-border`, `border-border-control`, `border-border-inverse`, `border-border-inverse-subtle`, `bg-success` |
+| Type scale | `text-display` (H1), `text-heading-xl`, `text-callout` (contact panel), `text-heading` (section H2), `text-title-lg`, `text-title`, `text-lead`, `text-body-lg`, `text-body`, `text-meta` — each sets size, line height and letter spacing |
 | Typography | `font-body`, `font-heading` |
-| Shape / depth | `rounded-sm/md/lg`, `shadow-sm/md` |
-| Layout | `max-w-site`, `max-w-narrow`, `py-section` |
+| Shape / depth | `rounded-sm/md/control/lg/feature`, `shadow-sm/md` |
+| Layout | `max-w-site` (1200px incl. padding), `max-w-narrow`, `py-section` |
+
+Section spacing: sections on the paper background mark themselves with
+`data-surface="paper"`; two paper sections in a row share one gap (rule in
+`global.css`). White and dark bands keep their own padding.
 
 Breakpoints are Tailwind's defaults (`sm` 40rem, `md` 48rem, `lg` 64rem, `xl` 80rem).
 
@@ -42,12 +57,19 @@ components) for every foreground/background pair you change.
 | Component | Purpose |
 |---|---|
 | `ui/Container` | Horizontal padding + `site` / `narrow` max width |
-| `ui/SectionWrapper` | Section spacing, tone (`default`, `muted`, `primary`), `aria-labelledby` |
-| `ui/Button` | Link styled as button; `primary` / `secondary`, `inverse` for dark tones; external links get `rel` and a screen-reader note |
-| `ui/Card` | Bordered surface; renders as `div`, `article` or `li` |
-| `ui/Breadcrumb` | Accessible breadcrumb trail with `aria-current` |
-| `layout/Header` | Logo/company name, primary nav; mobile menu via `<details>` |
-| `layout/Footer` | Company info, contact, opening hours, footer + legal links |
+| `ui/SectionWrapper` | Section spacing, tone (`default` paper, `raised` white, `inverse` ink), `aria-labelledby` |
+| `ui/Button` | Link styled as button: `primary` (filled), `secondary` (text link), `ink` (header); `inverse` turns them into the yellow marker / light link on dark or blue |
+| `ui/ContentImage` | CMS images through `astro:assets` (downloaded at build time); local images as plain `<img>` |
+| `ui/Card`, `ui/Badge`, `ui/Breadcrumb` | Surfaces, small labels, breadcrumb trail with `aria-current` |
+| `layout/Header` | Name, primary nav and global CTA; wraps on narrow screens (no menu button) |
+| `layout/Footer` | Dark footer: name, tagline, footer + legal links, copyright line |
+| `services/ServiceRows` | Services as rows (name + technologies, lead + description) |
+| `projects/CaseRow`, `projects/ProjectCard` | Project as case row / card |
+
+Section variants used by the design: hero `split` / `index` / `centered`,
+features `facts` / `split` / `columns` / `steps`, `offers` `panels` /
+`detailed`, `project-grid` `rows` (with category filter on the full list),
+`cta` `emphasis` (blue contact panel, id `kontakt`).
 
 Further primitives (Input, Select, Tabs, Modal, …) are added when a feature
 needs them.
@@ -57,5 +79,5 @@ needs them.
 - Skip link to `#main`; landmarks (`header`, `nav` with labels, `main`, `footer`).
 - Visible `:focus-visible` outline in `--focus-ring`.
 - Minimum 44px touch targets on buttons (`min-h-11`).
-- Interactive disclosures use native `<details>`/`<summary>`.
+- The case filter is a small script that only shows its buttons when JavaScript runs (`aria-pressed`, live status); without it all cases are listed.
 - Motion respects `prefers-reduced-motion`.

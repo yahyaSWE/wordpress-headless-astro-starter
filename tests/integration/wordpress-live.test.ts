@@ -29,6 +29,12 @@ describe.skipIf(!baseUrl)('WordPress live API', () => {
   it('returns valid services', async () => {
     expect((await liveProvider().getServices()).length).toBeGreaterThan(0);
   });
+
+  it('returns valid offers', async () => {
+    const offers = await liveProvider().getOffers();
+    expect(offers.length).toBeGreaterThan(0);
+    for (const offer of offers) expect(['dark', 'light']).toContain(offer.tone);
+  });
 });
 
 describe.skipIf(!baseUrl)('WordPress live API: headless-integration plugin', () => {

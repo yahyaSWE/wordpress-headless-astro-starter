@@ -15,19 +15,21 @@ interface Props {
 }
 
 const { page, isHomepage = false, breadcrumbs = [], jsonLd } = Astro.props;
-// A leading hero renders the <h1>; otherwise the page title does.
+// A leading hero renders the <h1> (and the breadcrumbs); otherwise the layout does.
 const heroIsPageHeading = page.sections[0]?.type === 'hero';
 const sectionData = await getSectionData(content, page.sections);
 ---
 
 <BaseLayout seo={page.seo} title={page.title} isHomepage={isHomepage} jsonLd={jsonLd}>
   {
-    (breadcrumbs.length > 1 || !heroIsPageHeading) && (
-      <Container class="pt-8">
-        {breadcrumbs.length > 1 && <Breadcrumb items={breadcrumbs} />}
-        {!heroIsPageHeading && <h1 class="mt-6 text-4xl font-bold sm:text-5xl">{page.title}</h1>}
-      </Container>
+    !heroIsPageHeading && (
+      <div data-surface="paper">
+        <Container class="flex flex-col gap-6 pt-14 pb-16">
+          {breadcrumbs.length > 1 && <Breadcrumb items={breadcrumbs} />}
+          <h1 class="max-w-[16ch] text-display">{page.title}</h1>
+        </Container>
+      </div>
     )
   }
-  <SectionRenderer sections={page.sections} data={sectionData} />
+  <SectionRenderer sections={page.sections} data={sectionData} breadcrumbs={heroIsPageHeading ? breadcrumbs : undefined} />
 </BaseLayout>

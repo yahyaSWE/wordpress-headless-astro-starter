@@ -1,9 +1,9 @@
 import { sectionSchemas } from '@/content/schemas/sections';
-import type { Button, Page } from '@/types/content';
+import type { Button, MediaAsset, Page } from '@/types/content';
 import type { PageSection } from '@/types/sections';
 import type { WpPage } from '../schemas';
 import { sanitizeCmsHtml, toSitePath } from './html';
-import { decodeEntities, optionalText, renderedText, repeaterRows, switcherToBoolean } from './shared';
+import { decodeEntities, embeddedImage, optionalText, renderedText, repeaterRows, switcherToBoolean } from './shared';
 
 /**
  * Maps a WordPress page with the JetEngine meta box "Sidinnehåll och SEO" to
@@ -14,8 +14,12 @@ import { decodeEntities, optionalText, renderedText, repeaterRows, switcherToBoo
  *   selection, limit, variant, section_id
  *
  * `items` and `buttons` are textareas with one entry per line:
- *   items:   "Rubrik | Text"
- *   buttons: "Knapptext | /länk | primary|secondary"
+ *   items:   "Rubrik | Text" (features also "Rubrik | Text | Extra", e.g. a price;
+ *            offers: one offer slug per line, optional)
+ *   buttons: "Knapptext | /länk | primary|secondary" — any other third part
+ *            is a note shown beside the link (hero variant "index")
+ *
+ * A hero uses the page's featured image (variant "split").
  *
  * A page without sections but with editor content becomes one rich-text
  * section, so simple pages (e.g. a privacy policy) need no sections.
@@ -35,8 +39,9 @@ export function mapWordPressPage(raw: WpPage, context: PageMapContext): Partial<
   const slug = context.pathById.get(raw.id) ?? raw.slug;
   const rows = repeaterRows(raw.meta.page_sections ?? '');
   const usedIds = new Set<string>();
+  const featuredImage = raw.featured_media > 0 ? embeddedImage(raw._embedded) : undefined;
 
-  let sections: unknown[] = rows.map((row, index) => mapSectionRow(row, index, usedIds, slug, context));
+  let sections: unknown[] = rows.map((row, index) => mapSectionRow(row, index, usedIds, slug, { ...context, featuredImage }));
 
   const content = raw.content.protected ? '' : sanitizeCmsHtml(raw.content.rendered, context.cmsOrigin);
   if (sections.length === 0 && content !== '') {
@@ -56,7 +61,9 @@ export function mapWordPressPage(raw: WpPage, context: PageMapContext): Partial<
   };
 }
 
-function mapSectionRow(row: Row, index: number, usedIds: Set<string>, pageSlug: string, context: PageMapContext): unknown {
+type RowContext = PageMapContext & { featuredImage?: MediaAsset };
+
+function mapSectionRow(row: Row, index: number, usedIds: Set<string>, pageSlug: string, context: RowContext): unknown {
   const type = text(row.section_type) ?? '';
   const id = uniqueId(text(row.section_id) ?? `${type || 'sektion'}-${index + 1}`, usedIds);
   const title = text(row.title);
@@ -67,17 +74,31 @@ function mapSectionRow(row: Row, index: number, usedIds: Set<string>, pageSlug: 
   const fields: Record<string, unknown> = (() => {
     switch (type) {
       case 'hero':
-        return { eyebrow: text(row.eyebrow), title, description, actions: buttons.length ? buttons : undefined };
+        return {
+          eyebrow: text(row.eyebrow),
+          title,
+          description,
+          actions: buttons.length ? buttons : undefined,
+          image: context.featuredImage,
+        };
       case 'rich-text':
         return { title, html: sanitizeCmsHtml(typeof row.body === 'string' ? row.body : '', context.cmsOrigin) };
       case 'features':
-        return { title, intro: description, items: parseLines(text(row.items) ?? '').map(([t, d]) => ({ title: t, description: d })) };
+        return {
+          title,
+          intro: description,
+          items: parseLines(text(row.items) ?? '').map(([t, d, meta]) => withoutUndefined({ title: t, description: d ?? '', meta: meta || undefined })),
+        };
       case 'faq':
         return { title, items: parseLines(text(row.items) ?? '').map(([q, a]) => ({ question: q, answer: a })) };
       case 'cta':
         return { title, description, actions: buttons };
       case 'services':
         return { title, intro: description, action: buttons[0] };
+      case 'offers': {
+        const slugs = parseLines(text(row.items) ?? '').map(([slug]) => slug?.toLowerCase() ?? '');
+        return { title, intro: description, offerSlugs: slugs.length ? slugs : undefined, action: buttons[0] };
+      }
       case 'project-grid':
         return {
           title,
@@ -119,11 +140,14 @@ export function parseButtons(value: string, cmsOrigin: string): Button[] {
   return parseLines(value).flatMap(([label, href, style]) => {
     if (!label || !href) return [];
     const path = toSitePath(href, cmsOrigin);
+    const styleKey = style?.toLowerCase() ?? '';
+    const isStyle = styleKey === 'primary' || styleKey === 'secondary' || styleKey === '';
     return [
       {
         label,
         href: path,
-        variant: style?.toLowerCase() === 'secondary' ? 'secondary' : 'primary',
+        variant: styleKey === 'secondary' ? 'secondary' : 'primary',
+        ...(!isStyle && style && { note: style }),
         ...(/^https?:\/\//i.test(path) && { external: true }),
       },
     ];

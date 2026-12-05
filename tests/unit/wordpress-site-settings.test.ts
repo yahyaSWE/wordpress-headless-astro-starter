@@ -91,7 +91,7 @@ describe('WordPressContentProvider.getSiteSettings', () => {
   });
 
   it('fails with a clear message on an unexpected shape or schema version', async () => {
-    const { wp } = providerReturning({ ...contract, schema_version: 3 });
+    const { wp } = providerReturning({ ...contract, schema_version: 4 });
     await expect(wp.getSiteSettings()).rejects.toThrow(/headless-integration plugin/);
   });
 });

@@ -12,9 +12,10 @@ quote requests). Until then everything runs on typed local mock data.
 
 Current phase: **Phase 2/4 – website on WordPress.** The site is the owner's
 consultancy site (headless commerce and headless CMS) with services and a
-project portfolio. All content can come from WordPress + JetEngine
-(`CONTENT_SOURCE=wordpress`); mock data stays as the default for development.
-No final branding yet. Do not start configurator, pricing or quotes without
+project portfolio and two offers (CTO, developer). All content can come from
+WordPress + JetEngine (`CONTENT_SOURCE=wordpress`); mock data stays as the
+default for development. Design: the "Förslag 1" handoff (see
+`docs/design-system.md`). Do not start configurator, pricing or quotes without
 requirements. The WordPress content model is documented in
 `docs/jetengine-content-schema.md`.
 
@@ -25,6 +26,7 @@ clients, years, results or links; never link private repositories.
 
 - Astro 7 (static output), TypeScript (strict, `noUncheckedIndexedAccess`)
 - Tailwind CSS 4 via `@tailwindcss/vite`; design tokens in `src/styles/tokens.css`
+- Familjen Grotesk via `@fontsource/familjen-grotesk` (self-hosted)
 - React 19 for interactive islands only (none exist yet)
 - Zod 4 for runtime validation of content
 - Vitest for unit tests
@@ -67,13 +69,15 @@ src/
     seo/           resolveSeo, canonical handling, JSON-LD builders
     utils/         URL helpers
   components/
-    ui/            Primitives: Button, Card, Container, SectionWrapper, Breadcrumb, Badge
-    projects/      ProjectCard
+    ui/            Primitives: Button, Card, Container, SectionWrapper, Breadcrumb, Badge, ContentImage
+    projects/      ProjectCard, CaseRow
+    services/      ServiceRows
     layout/        Header, Footer
     sections/      One component per section type + SectionRenderer
     seo/           SeoHead, JsonLd
   layouts/         BaseLayout (html/head/header/footer), PageLayout (sections)
   pages/           index, [...slug] (generic pages), projekt/[slug], 404, robots.txt
+public/_redirects  Cloudflare Pages redirects (/tjanster/ → /erbjudande/)
   styles/          global.css (Tailwind + token mapping), tokens.css
 wordpress/plugins/headless-integration/  Read-only REST endpoints + publish trigger to GitHub; PHP
 .github/workflows/ ci.yml (mock build on every push), deploy.yml (WordPress build → Cloudflare Pages)

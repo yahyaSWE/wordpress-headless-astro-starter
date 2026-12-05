@@ -1,4 +1,5 @@
 ---
+import CaseRow from '@/components/projects/CaseRow.astro';
 import ProjectCard from '@/components/projects/ProjectCard.astro';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
@@ -13,35 +14,70 @@ interface Props {
 }
 
 const { section, projects } = Astro.props;
-const compact = section.variant === 'compact';
+const variant = section.variant ?? 'grid';
 const headingId = section.title ? `${section.id}-heading` : undefined;
+const headingLevel = section.title ? 'h3' : 'h2';
+
+// The full case list gets role, technologies and a category filter.
+const detailed = variant === 'rows' && section.selection === 'all';
+const categories = [...new Map(projects.map((project) => [project.category.slug, project.category])).values()].map((category) => ({
+  ...category,
+  count: projects.filter((project) => project.category.slug === category.slug).length,
+}));
+const showFilter = detailed && categories.length > 1;
 ---
 
 {
   projects.length > 0 && (
-    <SectionWrapper id={section.id} tone="muted" labelledBy={headingId}>
-      <Container>
+    <SectionWrapper id={section.id} labelledBy={headingId}>
+      <Container class="flex flex-col gap-10">
         {(section.title || section.intro) && (
-          <div class="mb-10 max-w-2xl">
+          <div class="flex max-w-[40rem] flex-col gap-4">
             {section.title && (
-              <h2 id={headingId} class="text-3xl font-bold">
+              <h2 id={headingId} class="text-heading">
                 {section.title}
               </h2>
             )}
-            {section.intro && <p class="mt-3 text-lg text-muted">{section.intro}</p>}
+            {section.intro && <p class="text-lead text-secondary-text">{section.intro}</p>}
           </div>
         )}
 
-        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <li>
-              <ProjectCard project={project} headingLevel={section.title ? 'h3' : 'h2'} compact={compact} />
-            </li>
-          ))}
-        </ul>
+        {variant === 'rows' ? (
+          <div data-case-list>
+            {showFilter && (
+              // Hidden until the script below runs: without JavaScript every case is shown.
+              <div role="group" aria-label="Filtrera case" class="mb-8 flex flex-wrap gap-2" data-case-filter hidden>
+                {[{ slug: '', label: 'Alla', count: projects.length }, ...categories].map((category) => (
+                  <button
+                    type="button"
+                    data-filter={category.slug}
+                    aria-pressed={category.slug === '' ? 'true' : 'false'}
+                    class="min-h-11 cursor-pointer rounded-control border-[1.5px] border-border-control bg-surface px-4.5 py-2.5 text-meta font-semibold text-foreground hover:border-foreground aria-pressed:border-foreground aria-pressed:bg-surface-inverse aria-pressed:text-white"
+                  >
+                    {category.label} ({category.count})
+                  </button>
+                ))}
+              </div>
+            )}
+            <div class="flex flex-col border-b border-border">
+              {projects.map((project, index) => (
+                <CaseRow project={project} headingLevel={headingLevel} detailed={detailed} first={index === 0} />
+              ))}
+            </div>
+            <p class="sr-only" aria-live="polite" data-case-status />
+          </div>
+        ) : (
+          <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project) => (
+              <li>
+                <ProjectCard project={project} headingLevel={headingLevel} compact={variant === 'compact'} />
+              </li>
+            ))}
+          </ul>
+        )}
 
         {section.action && (
-          <div class="mt-10">
+          <div>
             <Button href={section.action.href} variant={section.action.variant ?? 'secondary'} external={section.action.external}>
               {section.action.label}
             </Button>
@@ -51,3 +87,29 @@ const headingId = section.title ? `${section.id}-heading` : undefined;
     </SectionWrapper>
   )
 }
+
+<script>
+  // Category filter for the case list: progressive enhancement, no framework.
+  for (const list of document.querySelectorAll<HTMLElement>('[data-case-list]')) {
+    const filter = list.querySelector<HTMLElement>('[data-case-filter]');
+    if (!filter) continue;
+    const buttons = [...filter.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
+    const rows = [...list.querySelectorAll<HTMLElement>('article[data-category]')];
+    const status = list.querySelector<HTMLElement>('[data-case-status]');
+
+    filter.hidden = false;
+    filter.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+      if (!button) return;
+      const selected = button.dataset.filter ?? '';
+      for (const candidate of buttons) candidate.setAttribute('aria-pressed', String(candidate === button));
+      let shown = 0;
+      for (const row of rows) {
+        const visible = selected === '' || row.dataset.category === selected;
+        row.hidden = !visible;
+        if (visible) shown += 1;
+      }
+      if (status) status.textContent = `Visar ${shown} case`;
+    });
+  }
+</script>

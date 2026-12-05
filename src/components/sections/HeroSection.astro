@@ -1,39 +1,49 @@
 ---
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
 import Button from '@/components/ui/Button.astro';
+import ContentImage from '@/components/ui/ContentImage.astro';
 import Container from '@/components/ui/Container.astro';
-import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import type { BreadcrumbItem } from '@/lib/seo/jsonld';
 import type { HeroSection } from '@/types/sections';
 
 interface Props {
   section: HeroSection;
   /** The first hero on a page carries the page's <h1>. */
   isPageHeading: boolean;
+  /** Shown above the heading when the hero opens a sub page. */
+  breadcrumbs?: BreadcrumbItem[];
+  /** Site availability line, shown in the split variant. */
+  availability?: string;
 }
 
-const { section, isPageHeading } = Astro.props;
+const { section, isPageHeading, breadcrumbs = [], availability } = Astro.props;
 const variant = section.variant ?? 'centered';
 const Heading = isPageHeading ? 'h1' : 'h2';
 const headingId = `${section.id}-heading`;
-const isSplit = variant === 'split' && section.image;
+const image = variant === 'split' ? section.image : undefined;
+const actions = section.actions ?? [];
+// The index variant lists its actions as jump links beside the text.
+const buttons = variant === 'index' ? [] : actions;
+const jumpLinks = variant === 'index' ? actions : [];
 ---
 
-<SectionWrapper id={section.id} tone="muted" labelledBy={headingId}>
+<section id={section.id} aria-labelledby={headingId} data-surface="paper" class="scroll-mt-6 bg-background">
   <Container
-    width={isSplit ? 'site' : 'narrow'}
-    class={isSplit ? 'grid items-center gap-10 md:grid-cols-2' : 'text-center'}
+    class:list={[
+      'flex flex-wrap gap-x-16 gap-y-8',
+      image ? 'items-stretch pt-10 pb-16' : 'pt-14 pb-16 sm:pb-22',
+      variant === 'index' && 'items-end',
+    ]}
   >
-    <div>
+    <div class:list={['flex min-w-0 flex-col justify-center gap-6', image ? 'flex-[1.25_1_35rem] gap-7' : 'flex-[1.4_1_35rem]']}>
+      {breadcrumbs.length > 1 && <Breadcrumb items={breadcrumbs} />}
+      {section.eyebrow && <p class="text-lg font-medium text-muted">{section.eyebrow}</p>}
+      <Heading id={headingId} class:list={['text-display', !image && 'max-w-[12ch]']}>{section.title}</Heading>
+      {section.description && <p class="max-w-[32em] text-lead text-secondary-text">{section.description}</p>}
       {
-        section.eyebrow && (
-          <p class="mb-3 text-sm font-semibold tracking-wide text-primary uppercase">{section.eyebrow}</p>
-        )
-      }
-      <Heading id={headingId} class="text-4xl font-bold sm:text-5xl">{section.title}</Heading>
-      {section.description && <p class="mt-5 text-lg text-muted">{section.description}</p>}
-      {
-        section.actions && section.actions.length > 0 && (
-          <div class:list={['mt-8 flex flex-wrap gap-3', !isSplit && 'justify-center']}>
-            {section.actions.map((action) => (
+        buttons.length > 0 && (
+          <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+            {buttons.map((action) => (
               <Button href={action.href} variant={action.variant} external={action.external}>
                 {action.label}
               </Button>
@@ -41,20 +51,49 @@ const isSplit = variant === 'split' && section.image;
           </div>
         )
       }
+      {
+        variant === 'split' && availability && (
+          <p class="flex items-center gap-2.5 text-meta text-muted">
+            <span class="size-2.5 shrink-0 rounded-full bg-success" aria-hidden="true" />
+            {availability}
+          </p>
+        )
+      }
     </div>
+
     {
-      isSplit && section.image && (
-        <img
-          src={section.image.url}
-          alt={section.image.alt}
-          width={section.image.width}
-          height={section.image.height}
-          class="w-full rounded-lg"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
+      image && (
+        <div class="min-h-[22rem] max-w-[30rem] min-w-0 flex-[1_1_23.75rem] overflow-hidden rounded-[var(--radius-sm)_var(--radius-feature)_var(--radius-sm)_var(--radius-sm)] bg-photo sm:min-h-[32.5rem]">
+          <ContentImage
+            image={image}
+            width={480}
+            sizes="(min-width: 64rem) 480px, 100vw"
+            class="block size-full object-cover object-[50%_20%]"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      )
+    }
+
+    {
+      jumpLinks.length > 0 && (
+        <nav aria-label="På den här sidan" class="min-w-0 flex-[1_1_17.5rem] border-t-2 border-foreground">
+          <ul>
+            {jumpLinks.map((link) => (
+              <li class="border-b border-border">
+                <a
+                  href={link.href}
+                  class="flex min-h-11 items-baseline justify-between gap-4 py-4 text-body-lg font-semibold text-foreground no-underline hover:text-primary hover:underline"
+                >
+                  {link.label}
+                  {link.note && <span class="font-normal text-muted">{link.note}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )
     }
   </Container>
-</SectionWrapper>
+</section>

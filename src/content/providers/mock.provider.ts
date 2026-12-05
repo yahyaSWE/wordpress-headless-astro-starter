@@ -1,6 +1,7 @@
-import type { Navigation, Page, Post, Project, Service, SiteSettings } from '@/types/content';
+import type { Navigation, Offer, Page, Post, Project, Service, SiteSettings } from '@/types/content';
 import { HOMEPAGE_SLUG, mockPages } from '../mock/pages';
 import { mockNavigation } from '../mock/navigation';
+import { mockOffers } from '../mock/offers';
 import { mockPosts } from '../mock/posts';
 import { mockProjects } from '../mock/projects';
 import { mockServices } from '../mock/services';
@@ -9,6 +10,7 @@ import { ContentSourceError } from '../errors';
 import {
   assertUniqueSlugs,
   validateNavigation,
+  validateOffer,
   validatePage,
   validatePost,
   validateProject,
@@ -25,6 +27,8 @@ export interface MockContentData {
   navigation: unknown;
   settings: unknown;
   services: unknown[];
+  /** Optional so older test data without offers keeps working. */
+  offers?: unknown[];
   projects: unknown[];
 }
 
@@ -35,6 +39,7 @@ const defaultData: MockContentData = {
   navigation: mockNavigation,
   settings: mockSiteSettings,
   services: mockServices,
+  offers: mockOffers,
   projects: mockProjects,
 };
 
@@ -90,6 +95,12 @@ export class MockContentProvider implements ContentProvider {
     const services = this.data.services.map((service) => validateService(service));
     assertUniqueSlugs(services, 'service');
     return services;
+  }
+
+  async getOffers(): Promise<Offer[]> {
+    const offers = (this.data.offers ?? []).map((offer) => validateOffer(offer));
+    assertUniqueSlugs(offers, 'offer');
+    return offers.sort((a, b) => a.order - b.order);
   }
 
   async getProjects(): Promise<Project[]> {

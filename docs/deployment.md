@@ -11,6 +11,9 @@
 - `404.html` — configure the host to serve it for missing paths
   (Apache: `ErrorDocument 404 /404.html`; Nginx: `error_page 404 /404.html;`)
 - `robots.txt`, `sitemap-index.xml`, `sitemap-0.xml`
+- `_redirects` — Cloudflare Pages redirects (`/tjanster/` → `/erbjudande/`, 301)
+- CMS images are downloaded and optimized into `_astro/` at build time
+  (`image.domains` = the `WORDPRESS_URL` host), so no HTML links to the CMS
 - `_astro/` — hashed assets; cache with `Cache-Control: public, max-age=31536000, immutable`
 - HTML: short cache or `no-cache` with revalidation
 
@@ -56,7 +59,7 @@ GitHub → repo → Settings → Secrets and variables → Actions:
 
 The `headless-integration` plugin (≥ 1.2.0, `publish.php`) sends
 `repository_dispatch` (`wordpress-content-updated`) to GitHub when published
-pages, projects or services change (publish, update, unpublish, trash), when
+pages, projects, services or offers change (publish, update, unpublish, trash), when
 project categories/tags, menus, the front page or the "Webbplatsinställningar"
 options page change. Drafts, autosaves and revisions are ignored. At most one
 request per 60 s; later changes inside the window are sent as one batched

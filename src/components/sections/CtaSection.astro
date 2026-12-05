@@ -1,9 +1,13 @@
 ---
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
-import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import type { CtaSection } from '@/types/sections';
 
+/**
+ * Contact call to action. `emphasis` is the blue contact panel from the
+ * design (anchor it with the section id "kontakt"); `default` is a quieter
+ * row on the page background.
+ */
 interface Props {
   section: CtaSection;
 }
@@ -13,28 +17,35 @@ const emphasis = section.variant === 'emphasis';
 const headingId = `${section.id}-heading`;
 ---
 
-<SectionWrapper id={section.id} tone={emphasis ? 'primary' : 'muted'} labelledBy={headingId}>
-  <Container class="text-center">
-    <h2 id={headingId} class:list={['text-3xl font-bold', emphasis && 'text-on-primary']}>
-      {section.title}
-    </h2>
-    {
-      section.description && (
-        <p class:list={['mx-auto mt-4 max-w-2xl text-lg', emphasis ? 'opacity-90' : 'text-muted']}>
-          {section.description}
-        </p>
-      )
-    }
-    {
-      section.actions.length > 0 && (
-        <div class="mt-8 flex flex-wrap justify-center gap-3">
-          {section.actions.map((action) => (
-            <Button href={action.href} variant={action.variant} external={action.external} inverse={emphasis}>
-              {action.label}
-            </Button>
-          ))}
-        </div>
-      )
-    }
+<section id={section.id} aria-labelledby={headingId} data-surface="paper" class="scroll-mt-6 bg-background py-section">
+  <Container>
+    <div
+      class:list={[
+        'flex flex-wrap items-end justify-between gap-x-14 gap-y-8 rounded-md',
+        emphasis ? 'bg-primary px-6 py-12 text-on-primary sm:px-14 sm:py-18' : 'border-t-2 border-foreground pt-10',
+      ]}
+    >
+      <h2 id={headingId} class:list={['max-w-[15ch] min-w-0 flex-[1_1_35rem]', emphasis ? 'text-callout' : 'text-heading']}>
+        {section.title}
+      </h2>
+      <div class="flex min-w-0 flex-[0_1_22.5rem] flex-col items-start gap-5">
+        {
+          section.description && (
+            <p class:list={['text-body-lg', emphasis ? 'text-on-primary-muted' : 'text-secondary-text']}>{section.description}</p>
+          )
+        }
+        {
+          section.actions.length > 0 && (
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+              {section.actions.map((action) => (
+                <Button href={action.href} variant={action.variant} external={action.external} inverse={emphasis}>
+                  {action.label}
+                </Button>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
   </Container>
-</SectionWrapper>
+</section>

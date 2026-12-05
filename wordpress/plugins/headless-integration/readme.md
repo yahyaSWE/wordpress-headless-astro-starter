@@ -12,9 +12,10 @@ Returns only these allow-listed fields from the JetEngine options page
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "company_name": "string",
   "tagline": "string",
+  "availability": "string",
   "contact_email": "string",
   "contact_phone": "string",
   "seo_title_template": "string (should contain %s)",
@@ -22,9 +23,13 @@ Returns only these allow-listed fields from the JetEngine options page
   "seo_default_image": { "url": "string", "alt": "string", "width": 0, "height": 0 },
   "global_cta": { "label": "string", "url": "string" },
   "structured_data_type": "Organization | Person",
-  "social_links": [{ "platform": "linkedin", "url": "https://…" }]
+  "social_links": [{ "platform": "linkedin", "url": "https://…" }],
+  "front_page_id": 0
 }
 ```
+
+Version history: 2 added `front_page_id`, 3 added `availability`
+(plugin 1.3.0; option field `availability` on the options page).
 
 Empty text fields are `""`; `seo_default_image` and `global_cta` are `null`
 when not set. All values are sanitized in PHP; the Astro side validates again.

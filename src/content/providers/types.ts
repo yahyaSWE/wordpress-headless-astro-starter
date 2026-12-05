@@ -1,4 +1,4 @@
-import type { Navigation, Page, Post, Project, Service, SiteSettings } from '@/types/content';
+import type { Navigation, Offer, Page, Post, Project, Service, SiteSettings } from '@/types/content';
 
 /**
  * Read-only access to published content. Every implementation returns the
@@ -21,6 +21,8 @@ export interface ContentProvider {
   getSiteSettings(): Promise<SiteSettings>;
   /** All services in display order. */
   getServices(): Promise<Service[]>;
+  /** All offers (ways to engage) in display order. */
+  getOffers(): Promise<Offer[]>;
   /** All published projects, sorted by `order`. */
   getProjects(): Promise<Project[]>;
   getProject(slug: string): Promise<Project | null>;

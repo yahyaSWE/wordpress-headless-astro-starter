@@ -4,7 +4,7 @@ export const mockServices: Service[] = [
   {
     id: 'service-headless-commerce',
     slug: 'headless-commerce',
-    title: 'Headless commerce',
+    title: 'Headless e-handel',
     summary:
       'E-handel där handelsplattform och butiksfront är frikopplade, så att köpupplevelsen kan vara snabb och skräddarsydd och delarna kan bytas utan att börja om.',
     highlights: [
@@ -13,7 +13,10 @@ export const mockServices: Service[] = [
       'Integrationer mot betalning och affärssystem',
       'Drift och vidareutveckling av befintliga e-handlar',
     ],
-    technologies: ['Medusa.js', 'Next.js', 'Astro', 'Klarna', 'ERP-integrationer'],
+    technologies: ['Medusa.js', 'Next.js', 'Astro', 'Klarna'],
+    lead: 'Butik och storefront frikopplade, så köpupplevelsen blir snabb och kan formas fritt.',
+    description:
+      'Plattformsval och arkitektur, storefront i Next.js eller Astro, betalning och frakt, samt drift och vidareutveckling av befintliga butiker.',
   },
   {
     id: 'service-headless-cms',
@@ -27,12 +30,15 @@ export const mockServices: Service[] = [
       'Payload CMS för nya plattformar',
       'Statiskt genererade webbplatser som är snabba och säkra',
     ],
-    technologies: ['WordPress', 'JetEngine', 'Payload', 'Astro', 'Next.js'],
+    technologies: ['WordPress', 'Payload', 'Astro'],
+    lead: 'Behåll WordPress som redaktörerna kan, med en snabb och säker frontend.',
+    description:
+      'Innehållsmodell för projekt, tjänster och andra sidtyper, frontend i Astro med fokus på hastighet och SEO. Den här sajten är byggd så.',
   },
   {
     id: 'service-integrations',
     slug: 'integrationer',
-    title: 'Integrationer och plattformar',
+    title: 'Integrationer och MCP',
     summary:
       'System som pratar med varandra – från affärssystem och CRM till inloggning, signering och support – så att data flödar utan dubbelarbete.',
     highlights: [
@@ -41,7 +47,10 @@ export const mockServices: Service[] = [
       'Kundportaler med inloggning, dokument och support',
       'Skräddarsydda backoffice- och adminpaneler',
     ],
-    technologies: ['React', 'Node.js', 'Prisma', 'BankID', 'Chatwoot'],
+    technologies: ['ERP', 'PIM', 'DAM', 'CRM', 'sök'],
+    lead: 'System som pratar med varandra tar bort dubbelarbete.',
+    description:
+      'Koppling mellan e-handel, affärssystem och produktdata, och MCP-servrar som gör era system tillgängliga för AI-assistenter.',
   },
   {
     id: 'service-ai-automation',
@@ -55,6 +64,9 @@ export const mockServices: Service[] = [
       'AI-stöd byggt på egen kunskapsbas (RAG)',
       'Automatiserade flöden för leads och administration',
     ],
-    technologies: ['MCP', 'Claude', 'Python', 'RAG'],
+    technologies: ['Lokala modeller vid känslig data'],
+    lead: 'Praktiska verktyg som tar bort manuellt arbete.',
+    description:
+      'Kartläggning av manuella flöden, AI-verktyg anpassade efter er process och koppling till befintliga system.',
   },
 ];

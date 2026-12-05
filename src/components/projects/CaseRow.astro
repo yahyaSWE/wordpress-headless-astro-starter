@@ -1,0 +1,60 @@
+---
+import { projectPath } from '@/lib/utils/url';
+import type { Project } from '@/types/content';
+
+/**
+ * One project as a full-width case row. `detailed` adds the role,
+ * technologies and a "read the case" link (the full case list).
+ */
+interface Props {
+  project: Project;
+  headingLevel?: 'h2' | 'h3';
+  detailed?: boolean;
+  first?: boolean;
+}
+
+const { project, headingLevel: Heading = 'h3', detailed = false, first = false } = Astro.props;
+const href = projectPath(project.slug);
+const subtitle = [project.category.label, project.industry].filter(Boolean).join(' · ');
+---
+
+<article
+  data-category={project.category.slug}
+  class:list={[
+    'flex flex-wrap gap-x-12 gap-y-4 py-9',
+    detailed && 'gap-y-5 py-10',
+    first || detailed ? 'border-t-2 border-foreground' : 'border-t border-border',
+  ]}
+>
+  <div class="flex min-w-0 flex-[1_1_18.75rem] flex-col gap-2">
+    <Heading class="text-title">
+      <a href={href} class="text-foreground no-underline hover:text-primary hover:underline">{project.title}</a>
+    </Heading>
+    <p class="text-meta text-muted">{subtitle}</p>
+    {
+      detailed && project.role && (
+        <p class="mt-1.5 self-start rounded-md bg-secondary px-3 py-1.5 text-[0.9375rem] font-semibold text-on-secondary">
+          Min roll: {project.role}
+        </p>
+      )
+    }
+  </div>
+  <div class="flex min-w-0 flex-[2_1_30rem] flex-col gap-3">
+    <p class="text-body-lg text-secondary-text">{project.excerpt ?? project.summary}</p>
+    {
+      project.outcome && (
+        <p class="text-body-lg leading-normal">
+          <strong>Resultat:</strong> {project.outcome}
+        </p>
+      )
+    }
+    {detailed && project.tags.length > 0 && <p class="text-meta text-muted">{project.tags.join(', ')}</p>}
+    {
+      detailed && (
+        <a href={href} class="self-start py-2.5 text-body font-semibold">
+          Läs hela caset<span class="sr-only">: {project.title}</span>
+        </a>
+      )
+    }
+  </div>
+</article>

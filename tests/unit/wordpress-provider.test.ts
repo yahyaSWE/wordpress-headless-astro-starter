@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import offersFixture from '../fixtures/wordpress/offers.json';
 import projectsFixture from '../fixtures/wordpress/projects.json';
 import servicesFixture from '../fixtures/wordpress/services.json';
 import { ContentSourceError } from '@/content/errors';
@@ -10,6 +11,7 @@ function fixtureServer(overrides: Partial<Record<string, unknown[]>> = {}) {
   const routes: Record<string, unknown[]> = {
     '/wp-json/wp/v2/projects': projectsFixture,
     '/wp-json/wp/v2/services': servicesFixture,
+    '/wp-json/wp/v2/offers': offersFixture,
     ...overrides,
   };
   return vi.fn(async (input: URL | RequestInfo) => {
@@ -28,6 +30,26 @@ function provider(fetchMock: ReturnType<typeof fixtureServer>, warn = vi.fn()) {
 }
 
 describe('WordPressContentProvider', () => {
+  it('loads offers from the real response, sorted by menu order', async () => {
+    const warn = vi.fn();
+    const offers = await provider(fixtureServer(), warn).getOffers();
+
+    expect(warn).not.toHaveBeenCalled();
+    expect(offers.map((offer) => [offer.slug, offer.tone, offer.showServices])).toEqual([
+      ['som-cto', 'dark', false],
+      ['som-utvecklare', 'light', true],
+    ]);
+    expect(offers[0]).toMatchObject({
+      price: '850–1 200 kr/h',
+      actionLabel: 'Prata om CTO-rollen',
+      points: expect.arrayContaining(['Teknisk strategi och plattformsval']),
+    });
+    expect(offers[0]!.responsibilities[0]).toEqual({
+      title: 'Teknisk strategi',
+      description: 'Vart ni ska, vad som byggs först och vad som kan vänta.',
+    });
+  });
+
   it('loads projects sorted by order with embedded terms requested', async () => {
     const fetchMock = fixtureServer();
     const projects = await provider(fetchMock).getProjects();

@@ -1,9 +1,10 @@
 import type { z } from 'zod';
-import type { Navigation, Page, Post, Project, Service, SiteSettings } from '@/types/content';
+import type { Navigation, Offer, Page, Post, Project, Service, SiteSettings } from '@/types/content';
 import type { PageSection } from '@/types/sections';
 import { ContentValidationError } from './errors';
 import {
   navigationSchema,
+  offerSchema,
   pageShellSchema,
   postSchema,
   projectSchema,
@@ -99,6 +100,10 @@ export function validateSiteSettings(input: unknown): SiteSettings {
 
 export function validateService(input: unknown): Service {
   return parseOrThrow(serviceSchema, input, 'service');
+}
+
+export function validateOffer(input: unknown): Offer {
+  return parseOrThrow(offerSchema, input, 'offer');
 }
 
 export function validateProject(input: unknown): Project {

@@ -9,25 +9,67 @@
   --color-primary: var(--brand-primary);
   --color-primary-hover: var(--brand-primary-hover);
   --color-on-primary: var(--brand-on-primary);
+  --color-on-primary-muted: var(--text-on-primary-muted);
   --color-secondary: var(--brand-secondary);
   --color-on-secondary: var(--brand-on-secondary);
-  --color-accent: var(--brand-accent);
+  --color-marker: var(--brand-marker);
+  --color-on-marker: var(--brand-on-marker);
 
   --color-background: var(--surface-background);
+  --color-surface: var(--surface-raised);
   --color-surface-muted: var(--surface-muted);
   --color-surface-inverse: var(--surface-inverse);
+  --color-surface-inverse-raised: var(--surface-inverse-raised);
+  --color-photo: var(--surface-photo);
   --color-foreground: var(--text-default);
+  --color-secondary-text: var(--text-secondary);
   --color-muted: var(--text-muted);
   --color-inverse: var(--text-inverse);
+  --color-inverse-muted: var(--text-inverse-muted);
+  --color-inverse-subtle: var(--text-inverse-subtle);
+  --color-inverse-link: var(--text-inverse-link);
   --color-border: var(--border-default);
+  --color-border-control: var(--border-control);
+  --color-border-inverse: var(--border-inverse);
+  --color-border-inverse-subtle: var(--border-inverse-subtle);
   --color-focus: var(--focus-ring);
+  --color-success: var(--state-success);
 
   --font-body: var(--typeface-body);
   --font-heading: var(--typeface-heading);
 
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--type-display-leading);
+  --text-display--letter-spacing: var(--type-display-tracking);
+  --text-heading-xl: var(--type-heading-xl);
+  --text-heading-xl--line-height: var(--type-heading-xl-leading);
+  --text-heading-xl--letter-spacing: var(--type-heading-xl-tracking);
+  --text-callout: var(--type-callout);
+  --text-callout--line-height: var(--type-callout-leading);
+  --text-callout--letter-spacing: var(--type-callout-tracking);
+  --text-heading: var(--type-heading);
+  --text-heading--line-height: var(--type-heading-leading);
+  --text-heading--letter-spacing: var(--type-heading-tracking);
+  --text-title-lg: var(--type-title-lg);
+  --text-title-lg--line-height: 1.05;
+  --text-title-lg--letter-spacing: var(--type-title-lg-tracking);
+  --text-title: var(--type-title);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: var(--type-title-tracking);
+  --text-lead: var(--type-lead);
+  --text-lead--line-height: 1.55;
+  --text-body-lg: var(--type-body-lg);
+  --text-body-lg--line-height: 1.55;
+  --text-body: var(--type-body);
+  --text-body--line-height: 1.55;
+  --text-meta: var(--type-meta);
+  --text-meta--line-height: 1.45;
+
   --radius-sm: var(--shape-radius-sm);
   --radius-md: var(--shape-radius-md);
+  --radius-control: var(--shape-radius-control);
   --radius-lg: var(--shape-radius-lg);
+  --radius-feature: var(--shape-radius-feature);
   --shadow-sm: var(--elevation-sm);
   --shadow-md: var(--elevation-md);
 
@@ -44,21 +86,31 @@
 
   body {
     @apply bg-background font-body text-foreground antialiased;
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-heading text-foreground;
-    line-height: 1.2;
+    @apply font-heading font-bold;
+    line-height: 1.15;
     text-wrap: balance;
+  }
+
+  a {
+    color: var(--brand-primary);
+    text-underline-offset: 4px;
+  }
+
+  a:hover {
+    color: var(--text-default);
   }
 
   :focus-visible {
     outline: 3px solid var(--focus-ring);
-    outline-offset: 2px;
+    outline-offset: 3px;
+    border-radius: var(--shape-radius-sm);
   }
 
   img {
@@ -66,19 +118,32 @@
   }
 }
 
+/*
+ * Sections on the paper background directly after another paper section
+ * (hero, case list, contact panel …) share the previous section's bottom
+ * spacing instead of doubling it. Bands (white, dark) keep their padding.
+ */
+/* Unlayered on purpose: it must override the py-section utility. */
+[data-surface='paper'] + [data-surface='paper'] {
+  padding-top: 0;
+}
+
 /* Typography for trusted or sanitized HTML from the content source. */
 @layer components {
+  .prose-content {
+    color: var(--text-secondary);
+  }
   .prose-content > * + * {
     margin-top: 1em;
   }
   .prose-content h2 {
-    @apply mt-10 text-2xl font-semibold;
+    @apply mt-12 text-title text-foreground;
   }
   .prose-content h3 {
-    @apply mt-8 text-xl font-semibold;
+    @apply mt-8 text-[1.375rem] text-foreground;
   }
   .prose-content a {
-    @apply text-primary underline underline-offset-2;
+    @apply underline;
   }
   .prose-content ul {
     @apply list-disc pl-6;

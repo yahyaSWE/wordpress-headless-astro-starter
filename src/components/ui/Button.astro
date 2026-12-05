@@ -1,32 +1,51 @@
 ---
 import type { ButtonVariant } from '@/types/content';
 
+/**
+ * Link styled as a button. Content buttons use `primary` (filled) or
+ * `secondary` (text link); `inverse` adapts both for dark or blue
+ * backgrounds (yellow marker button, light text link). `ink` is the dark
+ * header button. Button text never contains arrows (design rule).
+ */
 interface Props {
   href: string;
-  variant?: ButtonVariant;
-  /** Use on dark (primary-tone) backgrounds. */
+  variant?: ButtonVariant | 'ink';
+  /** On dark (ink) or blue (primary) backgrounds. */
   inverse?: boolean;
+  size?: 'md' | 'sm';
   external?: boolean;
   class?: string;
 }
 
-const { href, variant = 'primary', inverse = false, external = false, class: className } = Astro.props;
+const { href, variant = 'primary', inverse = false, size = 'md', external = false, class: className } = Astro.props;
 
-const variants = {
-  primary: inverse
-    ? 'bg-on-primary text-primary hover:bg-secondary'
-    : 'bg-primary text-on-primary hover:bg-primary-hover',
-  secondary: inverse
-    ? 'border border-current text-on-primary hover:bg-white/10'
-    : 'border border-primary text-primary hover:bg-secondary',
-} as const;
+const isTextLink = variant === 'secondary';
+
+const variantClasses = (() => {
+  if (variant === 'ink') return 'bg-surface-inverse text-inverse hover:bg-primary hover:text-on-primary';
+  if (variant === 'secondary')
+    return inverse
+      ? 'text-marker underline hover:text-inverse'
+      : 'text-foreground underline decoration-2 hover:text-primary';
+  return inverse
+    ? 'bg-marker font-bold text-on-marker hover:bg-surface hover:text-on-marker'
+    : 'bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary';
+})();
+
+const sizeClasses = isTextLink
+  ? 'min-h-11 py-3 text-body'
+  : size === 'sm'
+    ? 'min-h-11 rounded-control px-5 py-3 text-meta'
+    : 'min-h-14 rounded-lg px-7 py-4 text-body';
 ---
 
 <a
   href={href}
   class:list={[
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 font-semibold no-underline transition-colors duration-150',
-    variants[variant],
+    'inline-flex items-center gap-2 font-semibold transition-colors duration-150',
+    !isTextLink && 'justify-center no-underline',
+    sizeClasses,
+    variantClasses,
     className,
   ]}
   {...external && { target: '_blank', rel: 'noopener noreferrer' }}

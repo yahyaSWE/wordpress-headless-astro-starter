@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Navigation, NavigationItem, Post, Project, Service, SiteSettings } from '@/types/content';
+import type { Navigation, NavigationItem, Offer, Post, Project, Service, SiteSettings } from '@/types/content';
 import { buttonSchema, hrefSchema, linkSchema, mediaAssetSchema, seoSchema } from './common';
 
 /** Full path without leading/trailing slashes; "" is not allowed. */
@@ -79,6 +79,7 @@ export const siteSettingsSchema: z.ZodType<SiteSettings> = z.object({
   organizationNumber: z.string().optional(),
   structuredDataType: z.enum(['Organization', 'Person']).optional(),
   tagline: z.string().optional(),
+  availability: z.string().optional(),
 });
 
 /** Single path segment. */
@@ -91,6 +92,26 @@ export const serviceSchema: z.ZodType<Service> = z.object({
   summary: z.string().min(1),
   highlights: z.array(z.string().min(1)),
   technologies: z.array(z.string().min(1)),
+  lead: z.string().optional(),
+  description: z.string().optional(),
+});
+
+export const offerSchema: z.ZodType<Offer> = z.object({
+  id: z.string().min(1),
+  slug: segmentSlugSchema,
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  lead: z.string().optional(),
+  points: z.array(z.string().min(1)),
+  price: z.string().optional(),
+  priceNote: z.string().optional(),
+  responsibilities: z.array(z.object({ title: z.string().min(1), description: z.string() })),
+  fits: z.array(z.string().min(1)),
+  note: z.string().optional(),
+  actionLabel: z.string().optional(),
+  tone: z.enum(['dark', 'light']),
+  showServices: z.boolean(),
+  order: z.number().int(),
 });
 
 export const projectSchema: z.ZodType<Project> = z.object({
@@ -101,7 +122,10 @@ export const projectSchema: z.ZodType<Project> = z.object({
   category: z.object({ slug: segmentSlugSchema, label: z.string().min(1) }),
   tags: z.array(z.string().min(1)),
   industry: z.string().optional(),
+  excerpt: z.string().optional(),
+  role: z.string().optional(),
   challenge: z.string().optional(),
+  solution: z.string().optional(),
   highlights: z.array(z.string().min(1)),
   outcome: z.string().optional(),
   links: z.array(linkSchema),

@@ -13,8 +13,8 @@ const headingId = section.title ? `${section.id}-heading` : undefined;
 
 <SectionWrapper id={section.id} labelledBy={headingId}>
   <Container width={section.variant === 'narrow' ? 'narrow' : 'site'}>
-    {section.title && <h2 id={headingId} class="mb-6 text-3xl font-bold">{section.title}</h2>}
+    {section.title && <h2 id={headingId} class="mb-6 text-heading">{section.title}</h2>}
     {/* Trusted (mock) or provider-sanitized HTML only — see src/types/sections.ts. */}
-    <div class="prose-content text-lg" set:html={section.html} />
+    <div class="prose-content text-body-lg" set:html={section.html} />
   </Container>
 </SectionWrapper>
