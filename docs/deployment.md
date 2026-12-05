@@ -68,5 +68,7 @@ token is a fine-grained GitHub token for this repository only, with
 **Contents: Read and write**. The settings page shows the last dispatch
 status and a "Publicera webbplatsen nu" button (also in the admin bar).
 
-Not verified yet: the plugin's publishing code has only been syntax-checked;
-it is verified once installed and configured on the real site.
+Verified 2026-12-05: plugin 1.2.0 installed and configured; "Publicera
+webbplatsen nu" triggered `repository_dispatch`, and the Deploy run built from
+WordPress and deployed to Cloudflare Pages (`https://headless-2mm.pages.dev`).
+Automatic triggers on content changes use the same request.
