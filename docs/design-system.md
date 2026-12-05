@@ -65,7 +65,7 @@ components) for every foreground/background pair you change.
 | `layout/Footer` | Dark footer: name, tagline, footer + legal links, copyright line |
 | `services/ServiceRows` | Services as rows (name + technologies, lead + description) |
 | `projects/CaseRow`, `projects/ProjectCard` | Project as case row (with a folded corner in the project's `accent` color, `--case-*` tokens) / card |
-| Header logo | "JB" in the Nabla color font (OFL 1.1), subset to J and B (`public/fonts/nabla-jb.woff2`, utility `font-logo`). Shown when no logo image is set in site settings |
+| Header logo | Only "JB" (company name as screen-reader text) in the Nabla color font (OFL 1.1), subset to J and B (`public/fonts/nabla-jb.woff2`, utility `font-logo`). Shown when no logo image is set in site settings |
 
 Section variants used by the design: hero `split` / `index` / `centered`,
 features `facts` / `split` / `columns` / `steps`, `offers` `panels` /

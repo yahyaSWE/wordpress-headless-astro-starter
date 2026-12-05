@@ -31,7 +31,8 @@ const isCurrent = (href: string) =>
             <span class="font-logo text-[2.75rem] leading-none" aria-hidden="true">
               JB
             </span>
-            {settings.companyName}
+            {/* The initials are the visible logo; the name stays for screen readers. */}
+            <span class="sr-only">{settings.companyName}</span>
           </>
         )
       }
