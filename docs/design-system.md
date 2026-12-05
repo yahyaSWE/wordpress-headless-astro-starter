@@ -66,6 +66,7 @@ components) for every foreground/background pair you change.
 | `services/ServiceRows` | Services as rows (name + technologies, lead + description) |
 | `projects/CaseRow`, `projects/ProjectCard` | Project as case row (with a folded corner in the project's `accent` color, `--case-*` tokens) / card |
 | Header logo | Only "JB" (company name as screen-reader text) in the Nabla color font (OFL 1.1), subset to J and B (`public/fonts/nabla-jb.woff2`, utility `font-logo`). Shown when no logo image is set in site settings |
+| Favicons | `public/favicon.svg` (JB from Nabla's SVG glyph table, colors kept), `favicon.ico` (16/32/48 PNG) and `apple-touch-icon.png` (180, paper background), rendered with sharp |
 
 Section variants used by the design: hero `split` / `index` / `centered`,
 features `facts` / `split` / `columns` / `steps`, `offers` `panels` /
