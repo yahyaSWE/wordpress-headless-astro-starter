@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Navigation, NavigationItem, Offer, Post, Project, Service, SiteSettings } from '@/types/content';
+import { projectAccents, type Navigation, type NavigationItem, type Offer, type Post, type Project, type Service, type SiteSettings } from '@/types/content';
 import { buttonSchema, hrefSchema, linkSchema, mediaAssetSchema, seoSchema } from './common';
 
 /** Full path without leading/trailing slashes; "" is not allowed. */
@@ -130,6 +130,7 @@ export const projectSchema: z.ZodType<Project> = z.object({
   outcome: z.string().optional(),
   links: z.array(linkSchema),
   image: mediaAssetSchema.optional(),
+  accent: z.enum(projectAccents).optional(),
   featured: z.boolean(),
   order: z.number().int(),
   seo: seoSchema,

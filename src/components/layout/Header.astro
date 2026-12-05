@@ -1,6 +1,7 @@
 ---
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
+import Monogram from './Monogram.astro';
 import type { NavigationItem, SiteSettings } from '@/types/content';
 
 interface Props {
@@ -22,13 +23,16 @@ const cta = settings.globalCta;
   <Container class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-5">
     <a
       href="/"
-      class="flex min-h-11 items-center text-[1.3125rem] font-bold tracking-[-0.02em] text-foreground no-underline hover:text-primary"
+      class="flex min-h-11 items-center gap-3 text-[1.3125rem] font-bold tracking-[-0.02em] text-foreground no-underline hover:text-primary"
     >
       {
         settings.logo ? (
           <img src={settings.logo.url} alt={settings.companyName} width={settings.logo.width} height={settings.logo.height} class="h-8 w-auto" />
         ) : (
-          settings.companyName
+          <>
+            <Monogram class="h-12 w-auto" />
+            {settings.companyName}
+          </>
         )
       }
     </a>

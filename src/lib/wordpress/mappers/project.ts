@@ -1,4 +1,4 @@
-import type { Link, Project } from '@/types/content';
+import { projectAccents, type Link, type Project, type ProjectAccent } from '@/types/content';
 import type { WpProject } from '../schemas';
 import { isExternalHref } from '@/lib/utils/url';
 import {
@@ -37,6 +37,7 @@ export function mapWordPressProject(raw: WpProject): Partial<Project> {
     outcome: optionalText(raw.meta.project_outcome),
     links: mapLinks(raw.meta.project_links),
     image: raw.featured_media > 0 ? embeddedImage(raw._embedded) : undefined,
+    accent: toAccent(raw.meta.project_color),
     featured: switcherToBoolean(raw.meta.project_featured),
     order: raw.menu_order,
     seo: {},
@@ -51,4 +52,10 @@ function mapLinks(value: WpProject['meta']['project_links']): Link[] {
     if (!label || !href) return [];
     return [{ label, href, external: isExternalHref(href) }];
   });
+}
+
+/** Select field "Färg"; unknown or empty values mean no colored corner. */
+function toAccent(value: string): ProjectAccent | undefined {
+  const key = value.trim().toLowerCase();
+  return (projectAccents as readonly string[]).includes(key) ? (key as ProjectAccent) : undefined;
 }

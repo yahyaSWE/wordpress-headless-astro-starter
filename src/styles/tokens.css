@@ -42,6 +42,14 @@
   --focus-ring: #2541d4;
   --state-success: #1b8a4e;
 
+  /* Case colors (folded corner on case rows; chosen per project in the CMS) */
+  --case-red: #d64933;
+  --case-orange: #ee8434;
+  --case-beige: #e2d2b0;
+  --case-blue: #5b7bf0;
+  --case-green: #3e9e6e;
+  --case-purple: #8c6bd8;
+
   /* Typography */
   --typeface-body: 'Familjen Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --typeface-heading: var(--typeface-body);

@@ -61,6 +61,7 @@ export const wpProjectSchema = z.object({
     project_excerpt: z.string().optional().default(''),
     project_role: z.string().optional().default(''),
     project_solution: z.string().optional().default(''),
+    project_color: z.string().optional().default(''),
   }),
   _embedded: embeddedSchema,
 });

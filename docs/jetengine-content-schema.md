@@ -118,6 +118,7 @@ Supports: title, featured image, page attributes. No archive. All fields
 | Min roll | `project_role` | Text | no | string | `role` |
 | Lösningen | `project_solution` | Textarea | no | string | `solution` |
 | Kort text för case-listan | `project_excerpt` | Textarea | no | string | `excerpt` (falls back to summary) |
+| Färg (hörn i case-listan) | `project_color` | Select: red, orange, beige, blue, green, purple; placeholder "Ingen färg" | no | string | `accent` (folded corner on case rows; unknown values ignored) |
 | Utvalt projekt | `project_featured` | Switcher | no | **string** | `featured: boolean` (explicit conversion) |
 | Det här byggdes | `project_highlights` | Repeater (`text`) | no | object | `highlights: string[]` |
 | Länkar | `project_links` | Repeater (`label`, `url`) | no | object | `links: Link[]`, `external: true` for http(s) |

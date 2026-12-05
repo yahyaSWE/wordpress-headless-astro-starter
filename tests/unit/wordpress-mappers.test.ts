@@ -79,6 +79,16 @@ describe('mapWordPressProject', () => {
     ]);
   });
 
+  it('maps the color select to a known accent and ignores unknown values', () => {
+    const raw = rawProjects.find((item) => item.slug === 'garageexperten')!;
+    const withColor = (value: string) =>
+      validateProject(mapWordPressProject({ ...raw, meta: { ...raw.meta, project_color: value } })).accent;
+    expect(withColor('orange')).toBe('orange');
+    expect(withColor(' Beige ')).toBe('beige');
+    expect(withColor('#ff0000')).toBeUndefined();
+    expect(withColor('')).toBeUndefined();
+  });
+
   it('has no image when featured_media is 0', () => {
     expect(project('joart-commerce').image).toBeUndefined();
   });

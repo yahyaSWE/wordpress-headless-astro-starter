@@ -177,6 +177,10 @@ export interface ProjectCategory {
   label: string;
 }
 
+/** Predefined case colors (the folded corner on case rows). Mapped to tokens, never free CSS. */
+export const projectAccents = ['red', 'orange', 'beige', 'blue', 'green', 'purple'] as const;
+export type ProjectAccent = (typeof projectAccents)[number];
+
 /** Reference or completed project. Future JetEngine CPT "projects". */
 export interface Project {
   id: string;
@@ -204,6 +208,8 @@ export interface Project {
   /** Public links (live site, app stores). Never private repositories. */
   links: Link[];
   image?: MediaAsset;
+  /** Color of the folded corner on case rows. Omitted means no corner. */
+  accent?: ProjectAccent;
   /** Shown in "featured" project grids. */
   featured: boolean;
   /** Ascending sort order. */

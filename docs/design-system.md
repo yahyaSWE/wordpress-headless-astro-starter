@@ -64,7 +64,8 @@ components) for every foreground/background pair you change.
 | `layout/Header` | Name, primary nav and global CTA; wraps on narrow screens (no menu button) |
 | `layout/Footer` | Dark footer: name, tagline, footer + legal links, copyright line |
 | `services/ServiceRows` | Services as rows (name + technologies, lead + description) |
-| `projects/CaseRow`, `projects/ProjectCard` | Project as case row / card |
+| `projects/CaseRow`, `projects/ProjectCard` | Project as case row (with a folded corner in the project's `accent` color, `--case-*` tokens) / card |
+| `layout/Monogram` | JB monogram logo in the header: inline SVG outlines from Great Vibes (OFL 1.1), `currentColor`. Shown when no logo image is set in site settings |
 
 Section variants used by the design: hero `split` / `index` / `centered`,
 features `facts` / `split` / `columns` / `steps`, `offers` `panels` /

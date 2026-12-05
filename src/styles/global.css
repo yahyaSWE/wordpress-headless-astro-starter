@@ -128,6 +128,30 @@
   padding-top: 0;
 }
 
+/*
+ * Folded ("dog-eared") page corner in a case row's top-left corner. The row
+ * sets --fold to one of the --case-* tokens. The cut-away half matches the
+ * page background, the flap is the case color with a darker crease.
+ */
+@layer components {
+  .case-fold {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 2rem;
+    height: 2rem;
+    background: linear-gradient(
+      135deg,
+      var(--surface-background) 0 50%,
+      color-mix(in srgb, var(--fold) 72%, var(--text-default)) 50%,
+      var(--fold) 100%
+    );
+    border-bottom-right-radius: var(--shape-radius-sm);
+    box-shadow: 3px 3px 6px -3px rgb(22 27 51 / 0.35);
+    pointer-events: none;
+  }
+}
+
 /* Typography for trusted or sanitized HTML from the content source. */
 @layer components {
   .prose-content {
