@@ -76,6 +76,26 @@ features `facts` / `split` / `columns` / `steps`, `offers` `panels` /
 Further primitives (Input, Select, Tabs, Modal, …) are added when a feature
 needs them.
 
+## Motion
+
+All motion lives in `src/styles/global.css` (section "Motion") and uses the
+tokens `--duration-fast/base/slow` and `--ease-out`. Rules: only `opacity`,
+`transform`, `clip-path` and small sizes are animated; everything is wrapped
+in `prefers-reduced-motion: no-preference` (plus the global reduce override),
+and content is always visible without support.
+
+| Effect | Where | How |
+|---|---|---|
+| Hero entrance | `HeroSection` (`.enter`, `.enter-no-fade`, `.enter-reveal`) | Staggered rise (`--enter-step` × 70 ms); the H1 only moves, so LCP is not delayed; the photo is revealed with `clip-path` |
+| Availability pulse | `.status-dot` | Ring pulses three times after load |
+| Case corner peel | `.case-row` + `.case-fold` | Corner grows 32 → 44 px with a deeper shadow on hover/focus |
+| Title underline | `.draw-underline` | Underline drawn left to right on row hover/focus |
+| Page transition | `@view-transition` + `view-transition-name: case-<slug>` | The case title morphs into the case page heading (Chrome, Edge, Safari 18+) |
+| Case filter | `ProjectGridSection` script | `document.startViewTransition` moves rows; instant without support or with reduced motion |
+| Scroll reveals | `.reveal`, `.step-rule` | CSS scroll-driven animations (`animation-timeline: view()`), no JavaScript |
+| Logo depth | `.font-logo` | Nabla `EDPT` axis 100 → 200 on hover (variable subset, `public/fonts/nabla-jb.woff2`) |
+| Button press / focus | `.press`, `:focus-visible` | 1 px press; focus outline glides out |
+
 ## Accessibility baseline
 
 - Skip link to `#main`; landmarks (`header`, `nav` with labels, `main`, `footer`).

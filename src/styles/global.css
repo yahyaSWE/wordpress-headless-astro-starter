@@ -162,6 +162,31 @@
     border-bottom-right-radius: var(--shape-radius-sm);
     box-shadow: 3px 3px 6px -3px rgb(22 27 51 / 0.35);
     pointer-events: none;
+    transition:
+      width var(--duration-base) var(--ease-out),
+      height var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  /* The corner lifts like a page when the row is hovered or focused. */
+  .case-row:hover .case-fold,
+  .case-row:focus-within .case-fold {
+    width: 2.75rem;
+    height: 2.75rem;
+    box-shadow: 5px 5px 10px -4px rgb(22 27 51 / 0.4);
+  }
+
+  /* Underline drawn from left to right under the case title. */
+  .draw-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition: background-size var(--duration-base) var(--ease-out);
+  }
+  .case-row:hover .draw-underline,
+  .draw-underline:focus-visible {
+    background-size: 100% 2px;
   }
 }
 
@@ -190,6 +215,146 @@
   }
 }
 
+/*
+ * Motion. Everything below is progressive: without support, or with
+ * prefers-reduced-motion, content is simply shown in its final state.
+ * Only opacity, transform, clip-path and a few small sizes are animated.
+ */
+
+/* Logo: the Nabla extrusion depth (EDPT axis, 0–200) deepens on hover. */
+.font-logo {
+  font-variation-settings: 'EDPT' 100;
+  transition: font-variation-settings var(--duration-slow) var(--ease-out);
+}
+a:hover > .font-logo,
+a:focus-visible > .font-logo {
+  font-variation-settings: 'EDPT' 200;
+}
+
+/* Status dot ("Tar in uppdrag"): a ring pulses outwards three times. */
+.status-dot {
+  position: relative;
+}
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  opacity: 0;
+}
+
+/* Step lines ("Så går det till") are drawn as a pseudo element. */
+.step-rule {
+  position: relative;
+}
+.step-rule::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--text-default);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cross-document view transitions (Chrome, Edge, Safari 18+). */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 380ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  /* Hero entrance: one short, staggered rise. The H1 is not faded, so it
+     counts as painted immediately (LCP). */
+  .enter {
+    animation: enter-rise var(--duration-slow) var(--ease-out) both;
+    animation-delay: calc(var(--enter-step, 0) * 70ms);
+  }
+  .enter-no-fade {
+    animation: enter-shift var(--duration-slow) var(--ease-out) both;
+  }
+  .enter-reveal {
+    animation: enter-reveal 760ms var(--ease-out) both;
+    animation-delay: 120ms;
+  }
+
+  .status-dot::after {
+    animation: dot-ping 1.6s var(--ease-out) 900ms 3;
+  }
+
+  /* Button press and an outline that glides out on focus. */
+  .press:active {
+    transform: translateY(1px);
+  }
+  :focus-visible {
+    animation: focus-in var(--duration-fast) var(--ease-out);
+  }
+
+  /* Scroll-driven reveals (no JavaScript). Elements already in view at
+     load are past their range and fully visible. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .step-rule::before {
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes enter-shift {
+  from {
+    transform: translateY(10px);
+  }
+}
+@keyframes enter-reveal {
+  from {
+    clip-path: inset(100% 0 0 0 round var(--shape-radius-sm));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--shape-radius-sm) var(--shape-radius-feature) var(--shape-radius-sm) var(--shape-radius-sm));
+  }
+}
+@keyframes dot-ping {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+@keyframes focus-in {
+  from {
+    outline-offset: 0;
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -198,5 +363,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

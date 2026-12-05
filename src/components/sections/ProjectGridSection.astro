@@ -103,13 +103,27 @@ const showFilter = detailed && categories.length > 1;
       if (!button) return;
       const selected = button.dataset.filter ?? '';
       for (const candidate of buttons) candidate.setAttribute('aria-pressed', String(candidate === button));
-      let shown = 0;
-      for (const row of rows) {
-        const visible = selected === '' || row.dataset.category === selected;
-        row.hidden = !visible;
-        if (visible) shown += 1;
+
+      const apply = () => {
+        let shown = 0;
+        for (const row of rows) {
+          const visible = selected === '' || row.dataset.category === selected;
+          row.hidden = !visible;
+          if (visible) shown += 1;
+        }
+        if (status) status.textContent = `Visar ${shown} case`;
+      };
+
+      // Rows glide to their new positions where View Transitions are
+      // supported and motion is allowed; otherwise the list updates at once.
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || reduceMotion) {
+        apply();
+        return;
       }
-      if (status) status.textContent = `Visar ${shown} case`;
+      rows.forEach((row, index) => (row.style.viewTransitionName = `case-row-${index}`));
+      const transition = document.startViewTransition(apply);
+      transition.finished.finally(() => rows.forEach((row) => (row.style.viewTransitionName = '')));
     });
   }
 </script>

@@ -93,4 +93,6 @@
   /* Motion */
   --duration-fast: 150ms;
   --duration-base: 250ms;
+  --duration-slow: 520ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

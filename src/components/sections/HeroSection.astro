@@ -37,12 +37,18 @@ const jumpLinks = variant === 'index' ? actions : [];
   >
     <div class:list={['flex min-w-0 flex-col justify-center gap-6', image ? 'flex-[1.25_1_35rem] gap-7' : 'flex-[1.4_1_35rem]']}>
       {breadcrumbs.length > 1 && <Breadcrumb items={breadcrumbs} />}
-      {section.eyebrow && <p class="text-lg font-medium text-muted">{section.eyebrow}</p>}
-      <Heading id={headingId} class:list={['text-display', !image && 'max-w-[12ch]']}>{section.title}</Heading>
-      {section.description && <p class="max-w-[32em] text-lead text-secondary-text">{section.description}</p>}
+      {section.eyebrow && <p class="enter text-lg font-medium text-muted" style="--enter-step: 1">{section.eyebrow}</p>}
+      <Heading id={headingId} class:list={['enter-no-fade text-display', !image && 'max-w-[12ch]']}>{section.title}</Heading>
+      {
+        section.description && (
+          <p class="enter max-w-[32em] text-lead text-secondary-text" style="--enter-step: 2">
+            {section.description}
+          </p>
+        )
+      }
       {
         buttons.length > 0 && (
-          <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+          <div class="enter flex flex-wrap items-center gap-x-7 gap-y-3" style="--enter-step: 3">
             {buttons.map((action) => (
               <Button href={action.href} variant={action.variant} external={action.external}>
                 {action.label}
@@ -53,8 +59,8 @@ const jumpLinks = variant === 'index' ? actions : [];
       }
       {
         variant === 'split' && availability && (
-          <p class="flex items-center gap-2.5 text-meta text-muted">
-            <span class="size-2.5 shrink-0 rounded-full bg-success" aria-hidden="true" />
+          <p class="enter flex items-center gap-2.5 text-meta text-muted" style="--enter-step: 4">
+            <span class="status-dot size-2.5 shrink-0 rounded-full bg-success" aria-hidden="true" />
             {availability}
           </p>
         )
@@ -63,7 +69,7 @@ const jumpLinks = variant === 'index' ? actions : [];
 
     {
       image && (
-        <div class="min-h-[22rem] max-w-[30rem] min-w-0 flex-[1_1_23.75rem] overflow-hidden rounded-[var(--radius-sm)_var(--radius-feature)_var(--radius-sm)_var(--radius-sm)] bg-photo sm:min-h-[32.5rem]">
+        <div class="enter-reveal min-h-[22rem] max-w-[30rem] min-w-0 flex-[1_1_23.75rem] overflow-hidden rounded-[var(--radius-sm)_var(--radius-feature)_var(--radius-sm)_var(--radius-sm)] bg-photo sm:min-h-[32.5rem]">
           <ContentImage
             image={image}
             width={480}
@@ -78,7 +84,7 @@ const jumpLinks = variant === 'index' ? actions : [];
 
     {
       jumpLinks.length > 0 && (
-        <nav aria-label="På den här sidan" class="min-w-0 flex-[1_1_17.5rem] border-t-2 border-foreground">
+        <nav aria-label="På den här sidan" class="enter min-w-0 flex-[1_1_17.5rem] border-t-2 border-foreground" style="--enter-step: 3">
           <ul>
             {jumpLinks.map((link) => (
               <li class="border-b border-border">

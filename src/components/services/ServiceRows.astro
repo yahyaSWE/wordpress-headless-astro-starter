@@ -16,7 +16,7 @@ const { services, headingLevel: Heading = 'h3' } = Astro.props;
       <article
         id={`tjanst-${service.slug}`}
         class:list={[
-          'flex scroll-mt-6 flex-wrap gap-x-12 gap-y-4 py-9',
+          'reveal flex scroll-mt-6 flex-wrap gap-x-12 gap-y-4 py-9',
           index === 0 ? 'border-t-2 border-foreground' : 'border-t border-border',
         ]}
       >

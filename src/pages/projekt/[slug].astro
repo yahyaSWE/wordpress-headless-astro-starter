@@ -54,7 +54,7 @@ const hasSolution = Boolean(project.solution) || project.highlights.length > 0;
       <Container class="flex flex-col gap-6 pt-14 pb-16">
         <Breadcrumb items={breadcrumbs} />
         <p class="text-body text-muted">{project.category.label}</p>
-        <h1 class="max-w-[14ch] text-display">{project.title}</h1>
+        <h1 class="max-w-[14ch] text-display" style={`view-transition-name: case-${project.slug}`}>{project.title}</h1>
         <p class="max-w-[34em] text-[1.3125rem] leading-[1.55] text-secondary-text">{project.summary}</p>
       </Container>
     </header>

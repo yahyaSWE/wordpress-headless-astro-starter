@@ -27,7 +27,7 @@ const tone = variant === 'split' || variant === 'steps' ? 'raised' : 'default';
           )}
           <ul class="grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-x-10 gap-y-6">
             {section.items.map((item) => (
-              <li class="text-body leading-[1.45]">
+              <li class="reveal text-body leading-[1.45]">
                 <strong class="block text-xl tracking-[-0.01em]">{item.title}</strong>
                 <span class="text-muted">{item.description}</span>
               </li>
@@ -76,7 +76,7 @@ const tone = variant === 'split' || variant === 'steps' ? 'raised' : 'default';
             {variant === 'steps' ? (
               <ol class="grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-8">
                 {section.items.map((item, index) => (
-                  <li class="flex flex-col gap-2.5 border-t-2 border-foreground pt-5">
+                  <li class="step-rule reveal flex flex-col gap-2.5 pt-5">
                     <span class="text-body font-bold text-primary" aria-hidden="true">
                       {index + 1}
                     </span>

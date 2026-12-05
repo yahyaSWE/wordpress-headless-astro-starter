@@ -22,15 +22,16 @@ const subtitle = [project.category.label, project.industry].filter(Boolean).join
   data-category={project.category.slug}
   style={project.accent ? `--fold: var(--case-${project.accent})` : undefined}
   class:list={[
-    'relative flex flex-wrap gap-x-12 gap-y-4 py-9',
+    'case-row reveal relative flex flex-wrap gap-x-12 gap-y-4 py-9',
     detailed && 'gap-y-5 py-10',
     first || detailed ? 'border-t-2 border-foreground' : 'border-t border-border',
   ]}
 >
   {project.accent && <span class="case-fold" aria-hidden="true" />}
   <div class="flex min-w-0 flex-[1_1_18.75rem] flex-col gap-2">
-    <Heading class="text-title">
-      <a href={href} class="text-foreground no-underline hover:text-primary hover:underline">{project.title}</a>
+    {/* view-transition-name: the title morphs into the case page heading. */}
+    <Heading class="text-title" style={`view-transition-name: case-${project.slug}`}>
+      <a href={href} class="draw-underline text-foreground no-underline hover:text-primary">{project.title}</a>
     </Heading>
     <p class="text-meta text-muted">{subtitle}</p>
     {
