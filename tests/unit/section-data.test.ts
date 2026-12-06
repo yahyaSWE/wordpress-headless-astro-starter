@@ -13,6 +13,8 @@ const project = (slug: string, featured: boolean): Project => ({
   tags: [],
   highlights: [],
   links: [],
+  gallery: [],
+  showImageInList: false,
   featured,
   order: 0,
   seo: {},

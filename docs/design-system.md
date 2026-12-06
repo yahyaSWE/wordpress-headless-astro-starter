@@ -64,7 +64,8 @@ components) for every foreground/background pair you change.
 | `layout/Header` | Logo, name and primary nav; wraps on narrow screens (no menu button). The global CTA from site settings is not shown in the header; it is the fallback for contact links |
 | `layout/Footer` | Dark footer: name, tagline, footer + legal links, copyright line |
 | `services/ServiceRows` | Services as rows (name + technologies, lead + description) |
-| `projects/CaseRow`, `projects/ProjectCard` | Project as case row (with a folded corner in the project's `accent` color, `--case-*` tokens) / card |
+| `projects/CaseRow`, `projects/ProjectCard` | Project as case row (with a folded corner in the project's `accent` color, `--case-*` tokens; optional 16:10 thumbnail of the cover when `showImageInList`) / card |
+| `projects/ZoomableImage`, `projects/CaseLightbox` | Case images: a link to a large build-optimized version (works without JavaScript) that opens in a native `<dialog>` lightbox with alt text and caption. The case page shows the cover (featured image, else first gallery image) and the rest of the gallery under "Bilder" |
 | Header logo | Only "JB" (company name as screen-reader text) in the Nabla color font (OFL 1.1), subset to J and B (`public/fonts/nabla-jb.woff2`, utility `font-logo`). Shown when no logo image is set in site settings |
 | Favicons | `public/favicon.svg` (JB from Nabla's SVG glyph table, colors kept), `favicon.ico` (16/32/48 PNG) and `apple-touch-icon.png` (180, paper background), rendered with sharp |
 

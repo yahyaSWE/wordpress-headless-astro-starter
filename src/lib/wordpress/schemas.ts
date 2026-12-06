@@ -62,6 +62,9 @@ export const wpProjectSchema = z.object({
     project_role: z.string().optional().default(''),
     project_solution: z.string().optional().default(''),
     project_color: z.string().optional().default(''),
+    // Gallery field, value format "Media ID": ["50", …], empty [] (verified).
+    project_gallery: z.union([z.array(z.union([z.string(), z.number()])), z.literal('')]).optional().default([]),
+    project_list_image: z.string().optional().default(''),
   }),
   _embedded: embeddedSchema,
 });
@@ -105,6 +108,23 @@ export const wpOfferSchema = z.object({
 });
 
 export type WpProject = z.infer<typeof wpProjectSchema>;
+
+/**
+ * GET /wp/v2/media?include=…&_fields=id,source_url,alt_text,caption,media_details
+ * (verified; raw example in tests/fixtures/wordpress/media.json).
+ */
+export const wpMediaSchema = z.object({
+  id: z.number(),
+  source_url: z.string(),
+  alt_text: z.string().optional().default(''),
+  caption: z.object({ rendered: z.string() }).optional(),
+  media_details: z
+    .object({ width: z.number().optional(), height: z.number().optional() })
+    .partial()
+    .optional(),
+});
+
+export type WpMedia = z.infer<typeof wpMediaSchema>;
 export type WpService = z.infer<typeof wpServiceSchema>;
 export type WpOffer = z.infer<typeof wpOfferSchema>;
 export type WpRepeater = z.infer<typeof wpRepeaterSchema>;

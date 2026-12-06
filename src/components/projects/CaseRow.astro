@@ -1,4 +1,5 @@
 ---
+import ContentImage from '@/components/ui/ContentImage.astro';
 import { projectPath } from '@/lib/utils/url';
 import type { Project } from '@/types/content';
 
@@ -16,6 +17,8 @@ interface Props {
 const { project, headingLevel: Heading = 'h3', detailed = false, first = false } = Astro.props;
 const href = projectPath(project.slug);
 const subtitle = [project.category.label, project.industry].filter(Boolean).join(' · ');
+// Optional thumbnail, switched on per project ("Visa bild i case-listan").
+const thumbnail = project.showImageInList ? (project.image ?? project.gallery[0]) : undefined;
 ---
 
 <article
@@ -60,4 +63,18 @@ const subtitle = [project.category.label, project.industry].filter(Boolean).join
       )
     }
   </div>
+  {
+    thumbnail && (
+      // Decorative duplicate of the title link: hidden from assistive tech and the tab order.
+      <a href={href} tabindex="-1" aria-hidden="true" class="group block min-w-0 flex-[1_1_12rem] self-start overflow-hidden rounded-md border border-border sm:max-w-[15rem]">
+        <ContentImage
+          image={thumbnail}
+          alt=""
+          width={384}
+          sizes="(min-width: 40rem) 15rem, 100vw"
+          class="block aspect-[16/10] w-full object-cover transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] group-hover:scale-[1.02] motion-reduce:transition-none"
+        />
+      </a>
+    )
+  }
 </article>

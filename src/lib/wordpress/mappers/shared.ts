@@ -116,3 +116,9 @@ export function splitLines(value: string): string[] {
     .map((line) => line.trim())
     .filter((line) => line !== '');
 }
+
+/** Media IDs from a JetEngine gallery field ("Media ID" format); invalid entries are dropped. */
+export function galleryIds(value: (string | number)[] | ''): number[] {
+  if (!Array.isArray(value)) return [];
+  return value.map((id) => Number(id)).filter((id) => Number.isInteger(id) && id > 0);
+}

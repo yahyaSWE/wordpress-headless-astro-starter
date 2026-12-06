@@ -1,8 +1,9 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import CtaSection from '@/components/sections/CtaSection.astro';
+import CaseLightbox from '@/components/projects/CaseLightbox.astro';
+import ZoomableImage from '@/components/projects/ZoomableImage.astro';
 import Breadcrumb from '@/components/ui/Breadcrumb.astro';
-import ContentImage from '@/components/ui/ContentImage.astro';
 import Container from '@/components/ui/Container.astro';
 import { content } from '@/content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -37,7 +38,7 @@ const breadcrumbs: BreadcrumbItem[] = [
   ...(projectsPage ? [{ label: projectsPage.title, href: pagePath(projectsPage.slug) }] : []),
   { label: project.title, href: projectPath(project.slug) },
 ];
-const seo = { description: project.summary, image: project.image, ...project.seo };
+const seo = { description: project.summary, image: project.image ?? project.gallery[0], ...project.seo };
 
 const facts = [
   { label: 'Bransch', value: project.industry },
@@ -46,6 +47,12 @@ const facts = [
   { label: 'Resultat', value: project.outcome && project.outcome.charAt(0).toUpperCase() + project.outcome.slice(1) },
 ].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
 const hasSolution = Boolean(project.solution) || project.highlights.length > 0;
+
+// The cover is the featured image, else the first gallery image (not repeated below).
+const cover = project.image ?? project.gallery[0];
+const gallery = project.image ? project.gallery : project.gallery.slice(1);
+const [galleryLead, ...galleryRest] = gallery;
+const hasImages = Boolean(cover) || gallery.length > 0;
 ---
 
 <BaseLayout seo={seo} title={project.title} type="article" jsonLd={[breadcrumbJsonLd(breadcrumbs, site)]}>
@@ -62,15 +69,19 @@ const hasSolution = Boolean(project.solution) || project.highlights.length > 0;
     <div class="bg-surface py-section">
       <Container class="flex flex-col gap-12">
         {
-          project.image && (
-            <div class="overflow-hidden rounded-md bg-secondary px-4 pt-6 sm:px-16 sm:pt-12">
-              <ContentImage
-                image={project.image}
-                width={1008}
-                sizes="(min-width: 75rem) 1008px, 90vw"
-                class="block w-full rounded-t-[0.625rem] bg-surface shadow-md"
-              />
-            </div>
+          cover && (
+            <figure class="flex flex-col gap-3">
+              <div class="overflow-hidden rounded-md bg-secondary px-4 pt-6 sm:px-16 sm:pt-12">
+                <ZoomableImage
+                  image={cover}
+                  width={1008}
+                  sizes="(min-width: 75rem) 1008px, 90vw"
+                  imageClass="block w-full rounded-t-[0.625rem] bg-surface shadow-md"
+                  loading="eager"
+                />
+              </div>
+              {cover.caption && <figcaption class="text-meta text-muted">{cover.caption}</figcaption>}
+            </figure>
           )
         }
 
@@ -114,6 +125,40 @@ const hasSolution = Boolean(project.solution) || project.highlights.length > 0;
                 </section>
               )}
             </div>
+          )
+        }
+
+        {
+          galleryLead && (
+            <section aria-labelledby="bilder" class="flex flex-col gap-6">
+              <h2 id="bilder" class="text-2xl">
+                Bilder
+              </h2>
+              <figure class="reveal flex flex-col gap-3">
+                <ZoomableImage
+                  image={galleryLead}
+                  width={1136}
+                  sizes="(min-width: 75rem) 1136px, 92vw"
+                  imageClass="block w-full rounded-md border border-border"
+                />
+                {galleryLead.caption && <figcaption class="text-meta text-muted">{galleryLead.caption}</figcaption>}
+              </figure>
+              {galleryRest.length > 0 && (
+                <div class="grid gap-6 sm:grid-cols-2">
+                  {galleryRest.map((image) => (
+                    <figure class="reveal flex flex-col gap-3">
+                      <ZoomableImage
+                        image={image}
+                        width={556}
+                        sizes="(min-width: 75rem) 556px, (min-width: 40rem) 46vw, 92vw"
+                        imageClass="block w-full rounded-md border border-border"
+                      />
+                      {image.caption && <figcaption class="text-meta text-muted">{image.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </section>
           )
         }
 
@@ -162,4 +207,5 @@ const hasSolution = Boolean(project.solution) || project.highlights.length > 0;
   </article>
 
   {contactCta && <CtaSection section={contactCta} />}
+  {hasImages && <CaseLightbox />}
 </BaseLayout>

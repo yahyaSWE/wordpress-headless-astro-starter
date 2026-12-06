@@ -130,6 +130,8 @@ export const projectSchema: z.ZodType<Project> = z.object({
   outcome: z.string().optional(),
   links: z.array(linkSchema),
   image: mediaAssetSchema.optional(),
+  gallery: z.array(mediaAssetSchema),
+  showImageInList: z.boolean(),
   accent: z.enum(projectAccents).optional(),
   featured: z.boolean(),
   order: z.number().int(),

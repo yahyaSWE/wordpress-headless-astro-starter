@@ -1,0 +1,51 @@
+---
+/**
+ * Lightbox for case images: a native <dialog> (focus trap, Esc to close and
+ * backdrop come from the browser). Links with [data-lightbox] open in it;
+ * without JavaScript they open the image itself.
+ */
+---
+
+<dialog
+  data-case-lightbox
+  aria-label="Bild i större format"
+  class="m-auto max-h-[92vh] max-w-[min(92vw,80rem)] overflow-visible bg-transparent p-0 backdrop:bg-surface-inverse/85"
+>
+  <figure class="flex flex-col items-center gap-3">
+    <img data-lightbox-image alt="" class="max-h-[80vh] w-auto max-w-full rounded-md bg-surface shadow-md" />
+    <figcaption data-lightbox-caption class="max-w-[48rem] text-center text-meta text-inverse" hidden></figcaption>
+  </figure>
+  <form method="dialog" class="absolute -top-14 right-0">
+    <button
+      type="submit"
+      class="press inline-flex min-h-11 cursor-pointer items-center rounded-control bg-surface px-4 text-meta font-semibold text-foreground hover:bg-marker"
+    >
+      Stäng
+    </button>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-case-lightbox]');
+  const image = dialog?.querySelector<HTMLImageElement>('[data-lightbox-image]');
+  const caption = dialog?.querySelector<HTMLElement>('[data-lightbox-caption]');
+
+  if (dialog && image && caption && typeof dialog.showModal === 'function') {
+    document.addEventListener('click', (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-lightbox]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = link.dataset.alt ?? '';
+      caption.textContent = link.dataset.caption ?? '';
+      caption.hidden = !link.dataset.caption;
+      dialog.showModal();
+    });
+
+    // A click on the backdrop (outside the image) closes the dialog.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => image.removeAttribute('src'));
+  }
+</script>

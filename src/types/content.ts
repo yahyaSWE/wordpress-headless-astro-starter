@@ -12,6 +12,8 @@ export interface MediaAsset {
   alt: string;
   width?: number;
   height?: number;
+  /** Optional caption shown under the image (plain text). */
+  caption?: string;
 }
 
 export interface Link {
@@ -207,7 +209,12 @@ export interface Project {
   outcome?: string;
   /** Public links (live site, app stores). Never private repositories. */
   links: Link[];
+  /** Cover image (WordPress featured image). */
   image?: MediaAsset;
+  /** Images that show the work, in editor order. */
+  gallery: MediaAsset[];
+  /** Show a thumbnail (cover, else first gallery image) in case lists. */
+  showImageInList: boolean;
   /** Color of the folded corner on case rows. Omitted means no corner. */
   accent?: ProjectAccent;
   /** Shown in "featured" project grids. */

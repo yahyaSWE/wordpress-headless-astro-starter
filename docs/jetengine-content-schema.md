@@ -122,7 +122,9 @@ Supports: title, featured image, page attributes. No archive. All fields
 | Utvalt projekt | `project_featured` | Switcher | no | **string** | `featured: boolean` (explicit conversion) |
 | Det här byggdes | `project_highlights` | Repeater (`text`) | no | object | `highlights: string[]` |
 | Länkar | `project_links` | Repeater (`label`, `url`) | no | object | `links: Link[]`, `external: true` for http(s) |
-| (core) Featured image | `featured_media` | core | no | integer (media id) | `image: MediaAsset` (needs `_embed` or media lookup) |
+| Bilder (galleri) | `project_gallery` | Gallery, value format "Media ID" | no | array of id strings (`["50"]`, empty `[]`) | `gallery: MediaAsset[]` in editor order; resolved with one `GET /wp/v2/media?include=…` per 100 ids; missing ids are skipped with a warning. Alt text and caption come from the media library |
+| Visa bild i case-listan | `project_list_image` | Switcher | no | **string** | `showImageInList: boolean` (thumbnail of the cover in the case list) |
+| (core) Featured image | `featured_media` | core | no | integer (media id) | `image: MediaAsset` (needs `_embed` or media lookup); the case page cover, else the first gallery image |
 | (core) Order | `menu_order` | core | no | integer | `order` |
 | Category | taxonomy `project_category` | hierarchical | yes (editorial) | term ids | first term → `{ slug, label }` |
 | Tags | taxonomy `project_tag` | flat | no | term ids | term names → `tags: string[]` |

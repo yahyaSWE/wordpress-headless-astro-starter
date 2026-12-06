@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import mediaFixture from '../fixtures/wordpress/media.json';
 import offersFixture from '../fixtures/wordpress/offers.json';
 import projectsFixture from '../fixtures/wordpress/projects.json';
 import servicesFixture from '../fixtures/wordpress/services.json';
@@ -67,6 +68,29 @@ describe('WordPressContentProvider', () => {
     expect(await wp.getProject('finns-inte')).toBeNull();
     await wp.getProjects();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not request media when no project has a gallery', async () => {
+    const fetchMock = fixtureServer();
+    await provider(fetchMock).getProjects();
+    const paths = fetchMock.mock.calls.map(([input]) => new URL(String(input)).pathname);
+    expect(paths).not.toContain('/wp-json/wp/v2/media');
+  });
+
+  it('resolves gallery IDs through the media endpoint', async () => {
+    const withGallery = projectsFixture.map((item) =>
+      item.slug === 'garageexperten' ? { ...item, meta: { ...item.meta, project_gallery: ['50', '77'] } } : item,
+    );
+    const fetchMock = fixtureServer({ '/wp-json/wp/v2/projects': withGallery, '/wp-json/wp/v2/media': mediaFixture });
+    const warn = vi.fn();
+    const project = (await provider(fetchMock, warn).getProjects()).find((item) => item.slug === 'garageexperten');
+
+    expect(project?.gallery).toEqual([
+      { url: 'https://cms.example.test/wp-content/uploads/2026/12/founder-johan-VPiyoI8O.jpg', alt: '', width: 800, height: 800 },
+    ]);
+    const mediaUrl = fetchMock.mock.calls.map(([input]) => new URL(String(input))).find((url) => url.pathname.endsWith('/media'));
+    expect(mediaUrl?.searchParams.get('include')).toBe('50,77');
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('gallery image 77 was not found'));
   });
 
   it('loads services', async () => {

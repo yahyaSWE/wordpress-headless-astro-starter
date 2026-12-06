@@ -20,6 +20,7 @@ export const mediaAssetSchema: z.ZodType<MediaAsset> = z.object({
   alt: z.string(),
   width: z.number().int().positive().optional(),
   height: z.number().int().positive().optional(),
+  caption: z.string().optional(),
 });
 
 export const linkSchema: z.ZodType<Link> = z.object({

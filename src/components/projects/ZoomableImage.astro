@@ -1,0 +1,47 @@
+---
+import { getImage } from 'astro:assets';
+import ContentImage from '@/components/ui/ContentImage.astro';
+import type { MediaAsset } from '@/types/content';
+
+/**
+ * An image that opens larger in the case lightbox (see CaseLightbox). The
+ * link points at a large, build-optimized version, so without JavaScript it
+ * still opens the full image.
+ */
+interface Props {
+  image: MediaAsset;
+  /** Rendered width in CSS pixels at the largest layout size. */
+  width: number;
+  sizes?: string;
+  class?: string;
+  imageClass?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { image, width, sizes, class: className, imageClass, loading = 'lazy' } = Astro.props;
+const LARGE = 2000;
+
+async function largeUrl(asset: MediaAsset): Promise<string> {
+  if (!/^https?:\/\//i.test(asset.url)) return asset.url;
+  if (asset.width && asset.height) {
+    const w = Math.min(asset.width, LARGE);
+    const result = await getImage({ src: asset.url, width: w, height: Math.round((w * asset.height) / asset.width), format: 'webp' });
+    return result.src;
+  }
+  const result = await getImage({ src: asset.url, inferSize: true, format: 'webp' });
+  return result.src;
+}
+
+const href = await largeUrl(image);
+---
+
+<a
+  href={href}
+  data-lightbox
+  data-alt={image.alt}
+  data-caption={image.caption}
+  class:list={['block cursor-zoom-in focus-visible:outline-offset-4', className]}
+>
+  <ContentImage image={image} width={width} sizes={sizes} class={imageClass} loading={loading} />
+  <span class="sr-only">(visa större)</span>
+</a>

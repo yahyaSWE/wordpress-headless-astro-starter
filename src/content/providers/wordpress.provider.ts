@@ -1,7 +1,9 @@
 import type { z } from 'zod';
-import type { Navigation, Offer, Page, Post, Project, Service, SiteSettings } from '@/types/content';
+import type { MediaAsset, Navigation, Offer, Page, Post, Project, Service, SiteSettings } from '@/types/content';
+import { galleryIds } from '@/lib/wordpress/mappers/shared';
 import type { WordPressClient } from '@/lib/wordpress/client';
-import { wpEndpoints } from '@/lib/wordpress/endpoints';
+import { WP_MAX_PER_PAGE, wpEndpoints } from '@/lib/wordpress/endpoints';
+import { mapWordPressMedia } from '@/lib/wordpress/mappers/media';
 import { mapWordPressNavigation } from '@/lib/wordpress/mappers/navigation';
 import { mapWordPressOffer } from '@/lib/wordpress/mappers/offer';
 import { buildPagePaths, mapWordPressPage } from '@/lib/wordpress/mappers/page';
@@ -9,6 +11,7 @@ import { mapWordPressProject } from '@/lib/wordpress/mappers/project';
 import { mapWordPressService } from '@/lib/wordpress/mappers/service';
 import { mapWordPressSiteSettings } from '@/lib/wordpress/mappers/site-settings';
 import {
+  wpMediaSchema,
   wpNavigationSchema,
   wpOfferSchema,
   wpPageSchema,
@@ -98,12 +101,46 @@ export class WordPressContentProvider implements ContentProvider {
         order: 'asc',
         _embed: 'wp:term,wp:featuredmedia',
       })
-      .then((items) => {
-        const projects = this.normalizeEntries('project', items, wpProjectSchema, mapWordPressProject, validateProject);
+      .then(async (items) => {
+        const mediaById = await this.getGalleryMedia(items);
+        const projects = this.normalizeEntries(
+          'project',
+          items,
+          wpProjectSchema,
+          (raw) => mapWordPressProject(raw, mediaById),
+          validateProject,
+        );
         assertUniqueSlugs(projects, 'project');
         return projects.sort((a, b) => a.order - b.order);
       });
     return this.projectsRequest;
+  }
+
+  /** Loads every gallery image of the given projects with one request per 100 IDs. */
+  private async getGalleryMedia(items: unknown[]): Promise<Map<number, MediaAsset>> {
+    const ids = new Set<number>();
+    for (const item of items) {
+      const raw = wpProjectSchema.safeParse(item);
+      if (raw.success) galleryIds(raw.data.meta.project_gallery).forEach((id) => ids.add(id));
+    }
+    const mediaById = new Map<number, MediaAsset>();
+    const all = [...ids];
+    for (let start = 0; start < all.length; start += WP_MAX_PER_PAGE) {
+      const chunk = all.slice(start, start + WP_MAX_PER_PAGE);
+      const media = await this.client.getAll(wpEndpoints.media, {
+        include: chunk.join(','),
+        _fields: 'id,source_url,alt_text,caption,media_details',
+      });
+      for (const item of media) {
+        const raw = wpMediaSchema.safeParse(item);
+        if (raw.success) mediaById.set(raw.data.id, mapWordPressMedia(raw.data));
+        else this.warn(`skipped gallery image ${describe(item)}: unexpected response shape`);
+      }
+    }
+    for (const id of ids) {
+      if (!mediaById.has(id)) this.warn(`gallery image ${id} was not found (deleted or not public)`);
+    }
+    return mediaById;
   }
 
   async getProject(slug: string): Promise<Project | null> {

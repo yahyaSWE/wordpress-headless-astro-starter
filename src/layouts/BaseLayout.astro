@@ -4,6 +4,7 @@ import '@fontsource/familjen-grotesk/500.css';
 import '@fontsource/familjen-grotesk/600.css';
 import '@fontsource/familjen-grotesk/700.css';
 import '@/styles/global.css';
+import { getImage } from 'astro:assets';
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
@@ -37,6 +38,20 @@ const resolvedSeo = resolveSeo({
   type,
   isHomepage,
 });
+
+// A CMS image is downloaded and resized at build time, like every other CMS
+// image, so og:image never links to the CMS host (the deploy check fails on that).
+const OG_WIDTH = 1200;
+const ogImage = resolvedSeo.image;
+if (ogImage && /^https?:\/\//i.test(ogImage.url)) {
+  const width = Math.min(ogImage.width ?? OG_WIDTH, OG_WIDTH);
+  const height = ogImage.width && ogImage.height ? Math.round((width * ogImage.height) / ogImage.width) : undefined;
+  const result = height
+    ? await getImage({ src: ogImage.url, width, height, format: 'jpg' })
+    : await getImage({ src: ogImage.url, inferSize: true, format: 'jpg' });
+  const size = { width: Number(result.attributes.width) || undefined, height: Number(result.attributes.height) || undefined };
+  resolvedSeo.image = { ...ogImage, ...size, absoluteUrl: new URL(result.src, site).href };
+}
 ---
 
 <!doctype html>

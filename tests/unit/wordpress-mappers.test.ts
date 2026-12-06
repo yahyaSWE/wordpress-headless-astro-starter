@@ -1,18 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import projectsFixture from '../fixtures/wordpress/projects.json';
+import mediaFixture from '../fixtures/wordpress/media.json';
 import servicesFixture from '../fixtures/wordpress/services.json';
 import { validateProject, validateService } from '@/content/validation';
+import { mapWordPressMedia } from '@/lib/wordpress/mappers/media';
 import { mapWordPressProject } from '@/lib/wordpress/mappers/project';
 import { mapWordPressService } from '@/lib/wordpress/mappers/service';
 import {
   decodeEntities,
   embeddedImage,
+  galleryIds,
   optionalText,
   repeaterRows,
   repeaterTexts,
   switcherToBoolean,
 } from '@/lib/wordpress/mappers/shared';
-import { wpProjectSchema, wpServiceSchema } from '@/lib/wordpress/schemas';
+import { wpMediaSchema, wpProjectSchema, wpServiceSchema } from '@/lib/wordpress/schemas';
 
 /** Real responses from the development installation (host replaced). */
 const rawProjects = projectsFixture.map((item) => wpProjectSchema.parse(item));
@@ -89,6 +92,26 @@ describe('mapWordPressProject', () => {
     expect(withColor('')).toBeUndefined();
   });
 
+  it('resolves gallery IDs in editor order and skips IDs without media', () => {
+    const raw = rawProjects.find((item) => item.slug === 'garageexperten')!;
+    const media = new Map([
+      [50, { url: 'https://cms.example.test/a.jpg', alt: 'A', width: 800, height: 600 }],
+      [51, { url: 'https://cms.example.test/b.jpg', alt: '', caption: 'Bildtext' }],
+    ]);
+    const mapped = validateProject(
+      mapWordPressProject({ ...raw, meta: { ...raw.meta, project_gallery: ['51', '404', '50'], project_list_image: 'true' } }, media),
+    );
+    expect(mapped.gallery.map((image) => image.url)).toEqual(['https://cms.example.test/b.jpg', 'https://cms.example.test/a.jpg']);
+    expect(mapped.gallery[0]?.caption).toBe('Bildtext');
+    expect(mapped.showImageInList).toBe(true);
+  });
+
+  it('has an empty gallery and no list image for the real fixtures', () => {
+    for (const slug of ['joart-commerce', 'garageexperten', 'offertdirekt']) {
+      expect(project(slug)).toMatchObject({ gallery: [], showImageInList: false });
+    }
+  });
+
   it('has no image when featured_media is 0', () => {
     expect(project('joart-commerce').image).toBeUndefined();
   });
@@ -141,5 +164,33 @@ describe('shared helpers', () => {
       }),
     ).toEqual({ url: 'https://cms.example.test/a.png', alt: 'A & B', width: 800, height: 600 });
     expect(embeddedImage({ 'wp:featuredmedia': [{ code: 'rest_forbidden' }] })).toBeUndefined();
+  });
+});
+
+describe('mapWordPressMedia', () => {
+  it('maps the real media response', () => {
+    const raw = wpMediaSchema.parse(mediaFixture[0]);
+    expect(mapWordPressMedia(raw)).toEqual({
+      url: 'https://cms.example.test/wp-content/uploads/2026/12/founder-johan-VPiyoI8O.jpg',
+      alt: '',
+      width: 800,
+      height: 800,
+    });
+  });
+
+  it('turns the caption HTML into plain text', () => {
+    const raw = wpMediaSchema.parse({
+      ...mediaFixture[0],
+      alt_text: 'Kassa &amp; varukorg',
+      caption: { rendered: '<p>Ny <em>kassa</em> &#8211; mobil</p>\n' },
+    });
+    expect(mapWordPressMedia(raw)).toMatchObject({ alt: 'Kassa & varukorg', caption: 'Ny kassa – mobil' });
+  });
+});
+
+describe('galleryIds', () => {
+  it('reads string and number IDs and treats "" as empty', () => {
+    expect(galleryIds(['50', 7, 'x', '0'])).toEqual([50, 7]);
+    expect(galleryIds('')).toEqual([]);
   });
 });

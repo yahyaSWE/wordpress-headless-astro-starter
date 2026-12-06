@@ -35,7 +35,9 @@
           "text": "Payload som valfritt CMS för redaktionellt innehåll"
         }
       },
-      "project_links": ""
+      "project_links": "",
+      "project_gallery": [],
+      "project_list_image": "false"
     },
     "project_tag": [
       10,
@@ -311,7 +313,9 @@
           "text": "Betalning med Klarna"
         }
       },
-      "project_links": ""
+      "project_links": "",
+      "project_gallery": [],
+      "project_list_image": "false"
     },
     "project_tag": [
       5,
@@ -599,7 +603,9 @@
           "label": "Offertdirekt på Google Play",
           "url": "https://play.google.com/store/apps/details?id=com.offertdirekt.app&amp;hl=sv"
         }
-      }
+      },
+      "project_gallery": [],
+      "project_list_image": "false"
     },
     "project_tag": [
       7,
