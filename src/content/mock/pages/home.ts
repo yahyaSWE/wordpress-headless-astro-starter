@@ -19,7 +19,7 @@ export const homePage: Page = {
       type: 'hero',
       variant: 'split',
       eyebrow: 'Johan Blomdahl, Jönköping',
-      title: 'CTO när du behöver riktning. Utvecklare när det ska byggas.',
+      title: 'Från teknisk strategi till färdig lösning',
       description:
         'Jag hjälper e-handlare och växande företag med tekniken – som inhyrd CTO eller som den som bygger den headless-lösningen. Ofta både och.',
       actions: [
