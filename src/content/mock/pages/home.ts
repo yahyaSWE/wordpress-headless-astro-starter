@@ -24,7 +24,7 @@ export const homePage: Page = {
         'Jag hjälper e-handlare och växande företag med tekniken – som inhyrd CTO eller som den som bygger den headless-lösningen. Ofta både och.',
       actions: [
         { label: 'Boka ett samtal', href: '#kontakt', variant: 'primary' },
-        { label: 'Se hur jag kan hjälpa', href: '#erbjudande', variant: 'secondary' },
+        { label: 'Se hur jag kan hjälpa', href: '/erbjudande/', variant: 'secondary' },
       ],
       image: {
         url: '/images/johan.jpg',
@@ -44,12 +44,14 @@ export const homePage: Page = {
       id: 'fakta',
       type: 'features',
       variant: 'facts',
-      title: 'I korthet',
+      title: 'Specialiteter',
       items: [
-        { title: 'CTO på CFW Nordic', description: 'i dag, vid sidan av konsultuppdragen' },
-        { title: 'PSM-certifierad', description: 'agil coach och projektledare' },
-        { title: 'ERP i grunden', description: 'bakgrund i Odoo-implementationer' },
-        { title: 'Runt 3 MSEK på 4 månader', description: 'för Garageexpertens nya e-handel' },
+        { title: 'Headless Commerce', description: 'Medusa.js och Next.js, kopplat till ERP och betalning' },
+        { title: 'Headless CMS', description: 'WordPress och Payload som innehållskälla för snabba sajter' },
+        { title: 'AI-drivna plattformar', description: 'RAG och lokala modeller i riktiga produktflöden' },
+        { title: 'IT-projektledning', description: 'PSM-certifierad, agil coach och projektledare' },
+        { title: 'CTO och strategi', description: 'teknisk riktning och plattformsval, i dag CTO på CFW Nordic' },
+        { title: 'MCP', description: 'kopplar egna system till AI-assistenter som Claude' },
       ],
     },
     {
