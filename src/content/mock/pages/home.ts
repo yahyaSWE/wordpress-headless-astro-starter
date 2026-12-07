@@ -50,7 +50,7 @@ export const homePage: Page = {
         { title: 'Headless CMS', description: 'WordPress och Payload som innehållskälla för snabba sajter' },
         { title: 'AI-drivna plattformar', description: 'RAG och lokala modeller i riktiga produktflöden' },
         { title: 'IT-projektledning', description: 'PSM-certifierad, agil coach och projektledare' },
-        { title: 'CTO och strategi', description: 'teknisk riktning och plattformsval, i dag CTO på CFW Nordic' },
+        { title: 'CTO och strategi', description: 'teknisk riktning och plattformsval' },
         { title: 'MCP', description: 'kopplar egna system till AI-assistenter som Claude' },
       ],
     },
