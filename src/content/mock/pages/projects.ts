@@ -18,6 +18,16 @@ export const projectsPage: Page = {
       description: 'E-handlar, plattformar och appar där jag har haft ansvar för tekniken, byggt lösningen eller båda.',
     },
     {
+      id: 'siffror',
+      type: 'features',
+      variant: 'facts',
+      title: 'I siffror',
+      items: [
+        { title: '20+ webbplatser', description: 'företagssajter, e-handlar och kundportaler' },
+        { title: '14 appar och system', description: 'varav 8 mobilappar' },
+      ],
+    },
+    {
       id: 'alla-case',
       type: 'project-grid',
       variant: 'rows',
