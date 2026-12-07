@@ -1,6 +1,7 @@
 ---
 import Container from '@/components/ui/Container.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import { contactChannels } from '@/lib/utils/contact';
 import type { SiteSettings } from '@/types/content';
 import type { ContactSection } from '@/types/sections';
 
@@ -11,28 +12,7 @@ interface Props {
 
 const { section, settings } = Astro.props;
 const headingId = `${section.id}-heading`;
-const { email, phone } = settings.contact;
-
-const platformLabels: Record<SiteSettings['socialLinks'][number]['platform'], string> = {
-  facebook: 'Facebook',
-  instagram: 'Instagram',
-  linkedin: 'LinkedIn',
-  youtube: 'YouTube',
-  x: 'X',
-  tiktok: 'TikTok',
-  other: 'Webb',
-};
-
-const channels = [
-  email && { label: 'E-post', value: email, href: `mailto:${email}`, external: false },
-  phone && { label: 'Telefon', value: phone, href: `tel:${phone.replace(/[^\d+]/g, '')}`, external: false },
-  ...settings.socialLinks.map((link) => ({
-    label: platformLabels[link.platform],
-    value: link.label ?? platformLabels[link.platform],
-    href: link.url,
-    external: true,
-  })),
-].filter((channel) => Boolean(channel)) as { label: string; value: string; href: string; external: boolean }[];
+const channels = contactChannels(settings);
 ---
 
 <SectionWrapper id={section.id} labelledBy={headingId}>
