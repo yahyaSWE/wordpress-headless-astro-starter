@@ -91,6 +91,7 @@ and content is always visible without support.
 | Availability pulse | `.status-dot` | Ring pulses three times after load |
 | Case corner peel | `.case-row` + `.case-fold` | Corner grows 32 → 44 px with a deeper shadow on hover/focus |
 | Title underline | `.draw-underline` | Underline drawn left to right on row hover/focus |
+| Text link marker | `.marker-link` (secondary `Button`, links in CMS HTML) | Blue underline at rest; on hover/focus a yellow marker sweeps in behind the dark text (yellow text on paper would fail contrast) |
 | Page transition | `@view-transition` + `view-transition-name: case-<slug>` | The case title morphs into the case page heading (Chrome, Edge, Safari 18+) |
 | Case filter | `ProjectGridSection` script | `document.startViewTransition` moves rows; instant without support or with reduced motion |
 | Scroll reveals | `.reveal`, `.step-rule` | CSS scroll-driven animations (`animation-timeline: view()`), no JavaScript |

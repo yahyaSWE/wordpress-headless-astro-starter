@@ -188,6 +188,36 @@
   .draw-underline:focus-visible {
     background-size: 100% 2px;
   }
+
+  /*
+   * Text links on light backgrounds: a blue underline at rest; on hover a
+   * yellow marker sweeps in behind the text from the left. The text stays
+   * dark on the marker (yellow text on paper would be unreadable).
+   */
+  .marker-link,
+  .prose-content a {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    background-image: linear-gradient(var(--color-marker), var(--color-marker));
+    background-repeat: no-repeat;
+    background-position: 0 50%;
+    background-size: 0% 1.3em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition:
+      background-size var(--duration-base) var(--ease-out),
+      text-decoration-color var(--duration-base) var(--ease-out);
+  }
+  .marker-link:hover,
+  .marker-link:focus-visible,
+  .prose-content a:hover,
+  .prose-content a:focus-visible {
+    color: var(--color-on-marker);
+    text-decoration-color: var(--color-on-marker);
+    background-size: 100% 1.3em;
+  }
 }
 
 /* Typography for trusted or sanitized HTML from the content source. */
@@ -203,9 +233,6 @@
   }
   .prose-content h3 {
     @apply mt-8 text-[1.375rem] text-foreground;
-  }
-  .prose-content a {
-    @apply underline;
   }
   .prose-content ul {
     @apply list-disc pl-6;

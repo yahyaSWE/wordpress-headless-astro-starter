@@ -26,7 +26,7 @@ const variantClasses = (() => {
   if (variant === 'secondary')
     return inverse
       ? 'text-marker underline hover:text-inverse'
-      : 'text-foreground underline decoration-2 hover:text-primary';
+      : 'marker-link text-foreground';
   return inverse
     ? 'bg-marker font-bold text-on-marker hover:bg-surface hover:text-on-marker'
     : 'bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary';
@@ -42,8 +42,9 @@ const sizeClasses = isTextLink
 <a
   href={href}
   class:list={[
-    'press inline-flex items-center gap-2 font-semibold transition-colors duration-150',
-    !isTextLink && 'justify-center no-underline',
+    'press inline-flex items-center gap-2 font-semibold',
+    // Text links animate through .marker-link; a transition utility here would override it.
+    !isTextLink && 'justify-center no-underline transition-colors duration-150',
     sizeClasses,
     variantClasses,
     className,
