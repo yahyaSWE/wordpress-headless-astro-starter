@@ -6,7 +6,7 @@ export const mockOffers: Offer[] = [
     id: 'offer-cto',
     slug: 'cto',
     title: 'Som CTO',
-    summary: 'Teknisk ledning på deltid – utan att anställa. Jag tar ansvar för riktningen så att du kan fokusera på affären.',
+    summary: 'Teknisk ledning på deltid, utan att anställa. Du kan ta in mig som CTO, projektledare eller rådgivare. Jag tar ansvar för riktningen så att du kan fokusera på affären.',
     lead: 'Teknisk ledning på deltid, utan att anställa. Jag kliver in i ledningsgruppen, tar ansvar för tekniken och ser till att rätt saker byggs i rätt ordning.',
     points: [
       'Teknisk strategi och plattformsval',
@@ -18,7 +18,7 @@ export const mockOffers: Offer[] = [
     priceNote: 'Lägre timpris ju längre uppdraget är.',
     responsibilities: [
       { title: 'Teknisk strategi', description: 'Vart ni ska, vad som byggs först och vad som kan vänta.' },
-      { title: 'Plattform och arkitektur', description: 'Rätt e-handel, CMS och affärssystem – och hur de hänger ihop.' },
+      { title: 'Plattform och arkitektur', description: 'Rätt e-handel, CMS och affärssystem, och hur de hänger ihop.' },
       { title: 'Leverantörer', description: 'Kravställning, upphandling och uppföljning av byråer och utvecklare.' },
       { title: 'Team och arbetssätt', description: 'Coachning av utvecklare och agila rutiner som fungerar i vardagen.' },
     ],
@@ -37,7 +37,7 @@ export const mockOffers: Offer[] = [
     id: 'offer-utvecklare',
     slug: 'utvecklare',
     title: 'Som utvecklare',
-    summary: 'Jag bygger det vi har bestämt – snabbt, stabilt och så att det går att bygga vidare på.',
+    summary: 'Jag bygger det vi har bestämt: snabbt, stabilt och så att det går att bygga vidare på.',
     lead: 'Jag bygger headless: e-handeln, innehållet och affärssystemen hålls isär och pratar via API:er. Det blir snabbare sajter och delar som kan bytas utan att allt rivs.',
     points: [
       'Headless e-handel med Medusa.js och Next.js',
