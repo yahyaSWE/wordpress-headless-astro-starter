@@ -15,6 +15,7 @@ export const platformLabels: Record<SocialLink['platform'], string> = {
   youtube: 'YouTube',
   x: 'X',
   tiktok: 'TikTok',
+  github: 'GitHub',
   other: 'Webb',
 };
 

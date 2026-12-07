@@ -18,6 +18,7 @@ export const mockSiteSettings: SiteSettings = {
       url: 'https://www.linkedin.com/in/johan-blomdahl-359515235/',
       label: 'Johan Blomdahl på LinkedIn',
     },
+    { platform: 'github', url: 'https://github.com/yahyaSWE' },
   ],
   defaultSeo: {
     titleTemplate: '%s | Johan Blomdahl',

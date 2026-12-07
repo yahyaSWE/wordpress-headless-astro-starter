@@ -2,7 +2,7 @@ import type { SiteSettings, SocialLink } from '@/types/content';
 import type { WpSiteSettings } from '../schemas';
 import { decodeEntities, optionalText } from './shared';
 
-const knownPlatforms = ['facebook', 'instagram', 'linkedin', 'youtube', 'x', 'tiktok'] as const;
+const knownPlatforms = ['facebook', 'instagram', 'linkedin', 'youtube', 'x', 'tiktok', 'github'] as const;
 
 /**
  * Maps the plugin's site-settings response to SiteSettings (validated by the

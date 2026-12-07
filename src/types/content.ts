@@ -85,7 +85,7 @@ export interface OpeningHours {
 }
 
 export interface SocialLink {
-  platform: 'facebook' | 'instagram' | 'linkedin' | 'youtube' | 'x' | 'tiktok' | 'other';
+  platform: 'facebook' | 'instagram' | 'linkedin' | 'youtube' | 'x' | 'tiktok' | 'github' | 'other';
   url: string;
   label?: string;
 }

@@ -73,7 +73,7 @@ exposes them via authenticated `/wp/v2/settings` — see
 | Global knapp – länk | `global_cta_url` | Text | no | `globalCta.href` (validated link) |
 | Typ av aktör | `structured_data_type` | Select: `Organization` (default), `Person` | no | `structuredDataType` |
 | Tillgänglighet | `availability` | Text | no | `availability` (status line in hero `split`; plugin ≥ 1.3.0, schema_version 3) |
-| Sociala medier | `social_links` | Repeater (`platform` text, `url`) | no | `socialLinks[]`; `platform` lowercased, unknown → `other` |
+| Sociala medier | `social_links` | Repeater (`platform` text, `url`) | no | `socialLinks[]`; `platform` lowercased (facebook, instagram, linkedin, youtube, x, tiktok, github), unknown → `other` |
 
 Not yet modelled in WordPress: addresses, opening hours, logo, legal links,
 organization number. Add when needed (the Astro model already supports them).

@@ -52,6 +52,11 @@ describe('mapWordPressSiteSettings', () => {
     ]);
   });
 
+  it('recognizes GitHub, also when typed with capitals', () => {
+    const settings = map({ ...live, social_links: [{ platform: 'GitHub', url: 'https://github.com/example' }] });
+    expect(settings.socialLinks).toEqual([{ platform: 'github', url: 'https://github.com/example' }]);
+  });
+
   it('handles an unfilled options page: empty strings, null image and CTA', () => {
     const settings = map({
       ...contract,

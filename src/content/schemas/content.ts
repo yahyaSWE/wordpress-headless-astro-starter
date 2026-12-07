@@ -64,7 +64,7 @@ export const siteSettingsSchema: z.ZodType<SiteSettings> = z.object({
   openingHours: z.array(z.object({ days: z.string().min(1), hours: z.string().min(1) })),
   socialLinks: z.array(
     z.object({
-      platform: z.enum(['facebook', 'instagram', 'linkedin', 'youtube', 'x', 'tiktok', 'other']),
+      platform: z.enum(['facebook', 'instagram', 'linkedin', 'youtube', 'x', 'tiktok', 'github', 'other']),
       url: z.url({ protocol: /^https?$/ }),
       label: z.string().optional(),
     }),
