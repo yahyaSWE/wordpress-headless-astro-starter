@@ -1,4 +1,6 @@
 ---
+import { siteConfig } from '@/config/site';
+import { resolveButtonLink } from '@/lib/utils/booking';
 import type { ButtonVariant } from '@/types/content';
 
 /**
@@ -6,6 +8,7 @@ import type { ButtonVariant } from '@/types/content';
  * `secondary` (text link); `inverse` adapts both for dark or blue
  * backgrounds (yellow marker button, light text link). `ink` is the dark
  * header button. Button text never contains arrows (design rule).
+ * "Boka ett samtal" buttons always link to the booking page (siteConfig).
  */
 interface Props {
   href: string;
@@ -17,7 +20,15 @@ interface Props {
   class?: string;
 }
 
-const { href, variant = 'primary', inverse = false, size = 'md', external = false, class: className } = Astro.props;
+const { variant = 'primary', inverse = false, size = 'md', class: className } = Astro.props;
+
+const content = await Astro.slots.render('default');
+const text = content.replace(/<[^>]*>/g, '');
+const { href, external } = resolveButtonLink(
+  text,
+  { href: Astro.props.href, external: Astro.props.external ?? false },
+  siteConfig.bookingUrl,
+);
 
 const isTextLink = variant === 'secondary';
 
@@ -51,6 +62,6 @@ const sizeClasses = isTextLink
   ]}
   {...external && { target: '_blank', rel: 'noopener noreferrer' }}
 >
-  <slot />
+  <Fragment set:html={content} />
   {external && <span class="sr-only">(öppnas i ny flik)</span>}
 </a>
