@@ -1,0 +1,39 @@
+---
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import Container from '@/components/ui/Container.astro';
+import { content } from '@/content';
+import { Configurator, demoCatalog } from '@/features/configurator';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo/jsonld';
+
+const settings = await content.getSiteSettings();
+const site = Astro.site ?? new URL(Astro.url.origin);
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Start', href: '/' },
+  { label: 'Konfigurator', href: '/konfigurator/' },
+];
+const seo = {
+  title: 'Bygg ditt projekt',
+  description: 'Välj hemsida, app eller system, lägg till funktioner och se projektet växa i 3D med ett uppskattat pris och en tidsplan.',
+};
+---
+
+<BaseLayout seo={seo} title="Bygg ditt projekt" jsonLd={[breadcrumbJsonLd(breadcrumbs, site)]}>
+  <header data-surface="paper" class="bg-background">
+    <Container class="flex flex-col gap-5 pt-14 pb-10">
+      <Breadcrumb items={breadcrumbs} />
+      <h1 class="max-w-[14ch] text-heading-xl">Bygg ditt projekt</h1>
+      <p class="max-w-[38em] text-lead text-secondary-text">
+        Välj vad du vill bygga och lägg till funktioner. Modellen växer i 3D och priset räknas om direkt. Dela länken eller skicka
+        konfigurationen till mig.
+      </p>
+    </Container>
+  </header>
+
+  <section data-surface="paper" aria-label="Konfigurator" class="bg-background pb-section">
+    <Container>
+      {/* The configurator is the page's main content, so it hydrates on load. Three.js is split out and loaded by the island. */}
+      <Configurator client:load catalog={demoCatalog} recipientEmail={settings.contact.email} />
+    </Container>
+  </section>
+</BaseLayout>

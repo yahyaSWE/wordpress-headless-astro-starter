@@ -15,8 +15,9 @@ consultancy site (headless commerce and headless CMS) with services and a
 project portfolio and two offers (CTO, developer). All content can come from
 WordPress + JetEngine (`CONTENT_SOURCE=wordpress`); mock data stays as the
 default for development. Design: the "Förslag 1" handoff (see
-`docs/design-system.md`). Do not start configurator, pricing or quotes without
-requirements. The WordPress content model is documented in
+`docs/design-system.md`). A project configurator demo with example prices
+lives at `/konfigurator/` (`docs/configurator.md`); do not extend pricing or
+quotes beyond it without requirements. The WordPress content model is documented in
 `docs/jetengine-content-schema.md`.
 
 Content rule: project and business facts come from the owner. Never invent
@@ -27,7 +28,8 @@ clients, years, results or links; never link private repositories.
 - Astro 7 (static output), TypeScript (strict, `noUncheckedIndexedAccess`)
 - Tailwind CSS 4 via `@tailwindcss/vite`; design tokens in `src/styles/tokens.css`
 - Familjen Grotesk via `@fontsource/familjen-grotesk` (self-hosted)
-- React 19 for interactive islands only (none exist yet)
+- React 19 for interactive islands only (the configurator)
+- Three.js for the configurator's 3D view only (lazy-loaded on that page)
 - Zod 4 for runtime validation of content
 - Vitest for unit tests
 - Not used: ACF, Elementor, JetEngine listings/templates for rendering
@@ -78,6 +80,8 @@ src/
   layouts/         BaseLayout (html/head/header/footer), PageLayout (sections)
   pages/           index, [...slug] (generic pages), projekt/[slug], 404, robots.txt
 public/_redirects  Cloudflare Pages redirects (/tjanster/ → /erbjudande/)
+  features/
+    configurator/  Project configurator demo: catalog, rules, pricing, sharing, 3D scene, React island
   styles/          global.css (Tailwind + token mapping), tokens.css
 wordpress/plugins/headless-integration/  Read-only REST endpoints + publish trigger to GitHub; PHP
 .github/workflows/ ci.yml (mock build on every push), deploy.yml (WordPress build → Cloudflare Pages)

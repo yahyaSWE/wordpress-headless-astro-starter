@@ -1,13 +1,13 @@
 /**
  * Per-project feature switches. Enable a feature only once it is implemented;
  * a flag should gate routes, navigation and dependencies for that feature.
- * None of these features exists yet in the Phase 1 foundation.
+ * configurator and pricingEngine: the /konfigurator/ demo (demo prices).
  */
 export const features = {
   blog: false,
   productCatalog: false,
-  configurator: false,
-  pricingEngine: false,
+  configurator: true,
+  pricingEngine: true,
   quoteRequests: false,
 } as const satisfies Record<string, boolean>;
 

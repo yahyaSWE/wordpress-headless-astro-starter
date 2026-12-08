@@ -90,7 +90,7 @@ yet, because nothing needs them:
 
 | Path | Created when |
 |---|---|
-| `src/features/{catalog,configurator,pricing,quotes,search,forms}` | Phase 2–3 feature work |
+| `src/features/{catalog,pricing,quotes,search,forms}` | Phase 2–3 feature work (`configurator` exists, see `docs/configurator.md`) |
 | `src/components/interactive/` | First React island |
 | `src/types/{products,pricing,quotes}.ts` | Product catalog / Phase 3 |
 | `src/layouts/BlogLayout.astro`, `src/pages/blogg/` | Blog is required |
