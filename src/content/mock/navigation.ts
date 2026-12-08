@@ -4,7 +4,6 @@ export const mockNavigation: Navigation = {
   primary: [
     { label: 'Erbjudande', href: '/erbjudande/' },
     { label: 'Case', href: '/projekt/' },
-    { label: 'Konfigurator', href: '/konfigurator/' },
     { label: 'Om mig', href: '/#om' },
   ],
   footer: [

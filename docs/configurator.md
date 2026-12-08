@@ -71,5 +71,6 @@ tests/unit/configurator.test.ts
 - Without WebGL the page still works: lists, price and sending do not depend
   on the scene. `prefers-reduced-motion` turns off the growing wires, data
   pulses and floating cards.
-- The menu link is in the mock navigation; with `CONTENT_SOURCE=wordpress` it
-  must be added to the WordPress menu.
+- The menu link is added in code (`withFeatureLinks` in
+  `src/lib/utils/navigation.ts`) while `features.configurator` is on, so it
+  shows with any content source; a CMS menu that already links it is kept.

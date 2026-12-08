@@ -9,10 +9,12 @@ import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import SeoHead from '@/components/seo/SeoHead.astro';
+import { isFeatureEnabled } from '@/config/features';
 import { siteConfig } from '@/config/site';
 import { content } from '@/content';
 import type { JsonLd as JsonLdData } from '@/lib/seo/jsonld';
 import { resolveSeo } from '@/lib/seo/resolve';
+import { withFeatureLinks } from '@/lib/utils/navigation';
 import type { ResolvedSeo, SEO } from '@/types/seo';
 
 interface Props {
@@ -74,7 +76,7 @@ if (ogImage && /^https?:\/\//i.test(ogImage.url)) {
     >
       Hoppa till innehållet
     </a>
-    <Header settings={settings} items={navigation.primary} />
+    <Header settings={settings} items={withFeatureLinks(navigation.primary, isFeatureEnabled('configurator'))} />
     <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
